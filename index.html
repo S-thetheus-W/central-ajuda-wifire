@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+
+<head>
+
+    <!-- Configuração de caracteres e responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Nome da página -->
+    <title>Central de Ajuda - WiFire Serviços</title>
+
+    <!-- Ícone da aba do navegador -->
+    <link rel="icon" type="image/png" href="imagens/logoicon.png">
+
+    <!-- Fonte principal -->
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Biblioteca de ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <!-- Main.js -->
+    <script src="js/main.js"></script>
+
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+    <div class="header-container">
+
+        <div class="logo-area">
+            <img src="imagens/logo prototipo.png" alt="Logo WiFire" class="logo">
+        </div>
+
+        <div class="language-selector">
+            <span class="material-symbols-outlined">public</span>
+            <span>PT-BR</span>
+        </div>
+
+    </div>
+
+</header>
+
+    <main>
+
+        <!-- HERO / ÁREA PRINCIPAL DE BUSCA -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <h1 class="hero-title">
+                    Como podemos ajudar?
+                </h1>
+
+                <p class="hero-description">
+                    Busque tutoriais, guias e respostas para todas as suas dúvidas.
+                </p>
+
+                <!-- Barra de pesquisa -->
+                <form class="search-container" action="pages/busca.html">
+
+    <span class="material-symbols-outlined search-icon">
+        search
+    </span>
+
+    <input
+        type="text"
+        class="search-input"
+        name="q"
+        placeholder="Busque por um assunto ou palavra-chave"
+    >
+
+    <button class="search-button" type="submit">
+        Buscar
+    </button>
+
+</form>
+
+                <!-- Assuntos populares -->
+                <div class="popular-topics">
+
+                    <span class="topics-label">
+                        Assuntos populares:
+                    </span>
+
+                    <a href="pages/categoria.html?categoria=autenticacao" class="topic-pill">
+                             Autenticação
+                    </a>
+
+                    <a href="pages/categoria.html?categoria=roteadores" class="topic-pill">
+                        Roteadores
+                    </a>
+
+                    <a href="pages/categoria.html?categoria=lgpd" class="topic-pill">
+                        LGPD
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="categories-section">
+
+            <div class="section-container">
+
+                <h2 class="section-title">
+                    Explore por categoria
+                </h2>
+
+                <div class="categories-grid" id="home-categories-grid">
+                  <!-- Categorias carregadas pelo JavaScript -->
+                </div>
+
+                  
+
+            </div>
+
+
+        </section>
+
+        <!-- ARTIGOS -->
+        <section class="articles-section">
+
+            <div class="section-container">
+
+                <div class="articles-grid">
+
+                    <!-- Artigos recentes -->
+                   <div class="article-column">
+ 
+                        <h2 class="section-title">
+                            Artigos mais recentes
+                        </h2>
+
+                        <ul class="articles-list" id="home-recent-articles"></ul>
+
+                        <button class="dark-button">
+                            Ver todos os artigos
+                        </button>
+
+                    </div>
+
+                    <!-- Artigos populares -->
+                    <div class="article-column">
+
+                        <h2 class="section-title">
+                            Artigos mais populares
+                        </h2>
+
+                        <ul class="articles-list" id="home-popular-articles"></ul>
+
+                        <button class="dark-button">
+                            Ver tópicos populares
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ÁREA DE SUPORTE -->
+        <section class="cta-section">
+
+            <div class="section-container">
+
+                <div class="cta-box">
+
+                    <div class="cta-content">
+
+                        <h2>
+                            Ainda precisa de ajuda?
+                        </h2>
+
+                        <p>
+                            <strong>
+                            Nossa equipe está pronta para atender você<br>
+                             via chat ou ticket de suporte.
+                            </strong>
+                        </p>
+
+                        <button
+                             class="cta-button"
+                             id="support-button"
+                             data-action="open-ticket">
+                             Falar com suporte
+                          </button>
+
+                    </div>
+
+                    <!-- Equipe online -->
+                    <div class="support-team">
+
+                        <span class="support-title">
+                            Online agora para ajudar:
+                        </span>
+
+                        <div class="support-users">
+
+                            <div class="support-user">
+                                <img src="imagens/Thiago henrique wifire.png" alt="Thiago">
+                                <span>Thiago</span>
+                            </div>
+
+                            <div class="support-user">
+                                <img src="imagens/Paulo lopes wifire.jpg" alt="Paulo">
+                                <span>Paulo</span>
+                            </div>
+
+                            <div class="support-user">
+                                <img src="imagens/Willian herdy wifire.png" alt="Willian">
+                                <span>Willian</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- Marca -->
+            <div class="footer-brand">
+
+                <h2>WiFire</h2>
+
+                <p>
+                    <strong>
+                    Sua plataforma completa de inteligência e<br>
+                     relacionamento via Wi-Fi.<br>
+                    Transformando conexões em resultados.
+                    </strong>
+                </p>
+
+            </div>
+
+            <!-- Contato -->
+            <div class="footer-contact">
+
+                <span class="footer-label">
+                    Conecte-se conosco
+                </span>
+
+                <div class="footer-icons">
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">language</span>
+                    </a>
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">forum</span>
+                    </a>
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">alternate_email</span>
+                    </a>
+
+                </div>
+
+                <div class="footer-info">
+
+                    <p>
+                        Atendimento comercial e suporte:
+                    </p>
+
+                    <span>
+                        atendimento@wifire.me
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Parte inferior -->
+        <div class="footer-bottom">
+
+            <span>
+                © 2024 Wifire. All rights reserved.
+            </span>
+
+            <span>
+                Versão 4.2.1
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO CHAT -->
+    <button
+    class="chat-button"
+    id="chat-button"
+    data-action="open-chat"
+>
+    <span class="material-symbols-outlined">chat</span>
+    Chat Online
+    </button>
+
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formas de Autenticação - Central de Ajuda WiFire</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="header-container">
+
+            <div class="logo-area">
+                <a href="../index.html">
+                    <img src="../imagens/logo prototipo.png" alt="Logo WiFire" class="logo">
+                </a>
+            </div>
+
+            <div class="language-selector">
+                <span class="material-symbols-outlined">public</span>
+                <span>PT-BR</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- BREADCRUMB -->
+        <section class="category-breadcrumb-section">
+
+            <div class="section-container">
+
+                <div class="breadcrumb">
+                    <a href="../index.html">Início</a>
+                    <span class="material-symbols-outlined">chevron_right</span>
+                    <span id="category-breadcrumb-name">Formas de Autenticação</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HERO DA CATEGORIA -->
+        <section class="category-hero-section">
+
+            <div class="section-container">
+
+                <div class="category-hero-box">
+
+                    <div class="category-hero-icon">
+                        <span class="material-symbols-outlined" id="category-icon">lock</span>
+                    </div>
+
+                    <h1 id="category-title">Formas de Autenticação</h1>
+
+                    <span class="category-count" id="category-count">
+                       0 artigos disponíveis
+                    </span>
+
+                    <p id="category-description">
+                        Encontre guias e tutoriais sobre os métodos de acesso disponíveis na plataforma WiFire.
+                    </p>
+
+                    <div class="category-search-container">
+
+                        <span class="material-symbols-outlined category-search-icon">
+                            search
+                        </span>
+
+                        <input
+                          type="text"
+                          class="category-search-input"
+                          id="category-search-input"
+                          placeholder="Buscar artigos nesta categoria">
+
+                        <button class="category-search-button" id="category-search-button" type="button">
+                            Buscar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTEÚDO DA CATEGORIA -->
+        <section class="category-content-section">
+
+            <div class="section-container">
+
+                <div class="category-layout">
+
+                    <!-- LISTA DE ARTIGOS -->
+                    <div class="category-articles-list" id="category-articles-list">
+                         <!-- Artigos carregados pelo JavaScript -->
+                    </div>
+
+                            <div class="load-more-wrapper">
+                                <button class="load-more-button">
+                                    Carregar mais artigos
+                                            <span class="material-symbols-outlined">expand_more</span>
+                                </button>
+                        </div>
+
+                    <!-- SIDEBAR -->
+                    <aside class="category-sidebar">
+
+                        <div class="sidebar-box">
+
+                            <h3>Categorias relacionadas</h3>
+
+                            <ul id="category-related-list"></ul>
+
+                        </div>
+
+                        <div class="sidebar-box">
+
+                            <h3>Artigos populares</h3>
+
+                            <ul id="category-popular-list"></ul>
+
+                        </div>
+
+                        <div class="sidebar-box">
+
+                            <h3>Últimas atualizações</h3>
+
+                            <ul id="category-updated-list"></ul>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h2>WiFire</h2>
+
+                <p>
+                    <strong>
+                    Sua plataforma completa de inteligência e<br>
+                    relacionamento via Wi-Fi.<br>
+                    Transformando conexões em resultados.
+                    </strong>
+                </p>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <span class="footer-label">
+                    Conecte-se conosco
+                </span>
+
+                <div class="footer-icons">
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">language</span>
+                    </a>
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">forum</span>
+                    </a>
+
+                    <a href="#">
+                        <span class="material-symbols-outlined">alternate_email</span>
+                    </a>
+
+                </div>
+
+                <div class="footer-info">
+
+                    <p>
+                        Atendimento comercial e suporte:
+                    </p>
+
+                    <span>
+                        atendimento@wifire.me
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2024 Wifire. All rights reserved.
+            </span>
+
+            <span>
+                Versão 4.2.1
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO CHAT -->
+    <button class="chat-button">
+
+        <span class="material-symbols-outlined">
+            chat
+        </span>
+
+        Chat Online
+
+    </button>
+
+    <script src="../js/main.js"></script>
+
+</body>
+
+</html>

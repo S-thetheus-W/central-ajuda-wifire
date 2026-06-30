@@ -1,0 +1,268 @@
+{
+  "categorias": [
+    {
+      "id": "base-conhecimento",
+      "nome": "Base de Conhecimento",
+      "icone": "folder",
+      "descricao": "Tutoriais completos e guias passo a passo para configurar sua conta."
+    },
+    {
+      "id": "roteadores",
+      "nome": "Tipos de Roteadores",
+      "icone": "router",
+      "descricao": "Lista de dispositivos compatíveis e guias de firmware otimizados."
+    },
+    {
+      "id": "autenticacao",
+      "nome": "Formas de Autenticação",
+      "icone": "lock",
+      "descricao": "Configurações de login social, vouchers, SMS, CPF e acesso de visitantes."
+    },
+    {
+      "id": "marketing",
+      "nome": "Marketing & Insights",
+      "icone": "bar_chart",
+      "descricao": "Análises, relatórios e estratégias para acompanhar o comportamento dos usuários."
+    },
+    {
+      "id": "lgpd",
+      "nome": "LGPD - Privacidade",
+      "icone": "shield",
+      "descricao": "Informações sobre conformidade, privacidade e segurança de dados dos usuários."
+    },
+    {
+      "id": "faq",
+      "nome": "Perguntas Frequentes",
+      "icone": "quiz",
+      "descricao": "Respostas rápidas para as dúvidas mais comuns dos clientes."
+    }
+  ],
+  "artigos": [
+    {
+      "id": "login-social",
+      "titulo": "Como configurar Login Social",
+      "categoria": "Formas de Autenticação",
+      "categoriaId": "autenticacao",
+      "resumo": "Aprenda a configurar métodos de autenticação por redes sociais no ambiente WiFire.",
+      "atualizado": "há 2 dias",
+      "tempoLeitura": "4 min de leitura",
+      "popular": true,
+      "conteudo": {
+        "introducao": "O Login Social permite que os usuários acessem a rede utilizando contas de plataformas como Facebook, Google ou Apple. Esse método reduz a fricção no cadastro e melhora a experiência do cliente no portal de acesso.",
+        "antesDeComecar": [
+          "Acesso de administrador ao painel WiFire.",
+          "Ambiente hotspot já configurado.",
+          "Conta ativa na plataforma social que deseja integrar.",
+          "Domínio da página de login devidamente configurado."
+        ],
+        "passoAPasso": [
+          "Acesse o painel WiFire.",
+          "Entre no ambiente desejado.",
+          "Vá até o menu Hotspot.",
+          "Acesse a área de Formas de Autenticação.",
+          "Ative a opção Login Social.",
+          "Selecione as redes sociais permitidas.",
+          "Salve as alterações e realize um teste de acesso."
+        ],
+        "dica": "Para uma experiência mais fluida, utilize redes sociais que o público do estabelecimento já costuma acessar no dia a dia.",
+        "proximosPassos": "Após configurar o Login Social, você pode revisar outras formas de autenticação disponíveis, como voucher, SMS e CPF."
+      },
+      "faq": [
+        {
+          "pergunta": "O botão de login social não aparece",
+          "resposta": "Verifique se o Login Social está habilitado na área de Formas de Autenticação e confirme se as credenciais da plataforma social foram configuradas corretamente."
+        },
+        {
+          "pergunta": "Erro ao autenticar com a conta social",
+          "resposta": "Confirme se as chaves de integração estão corretas e se o domínio configurado é o mesmo utilizado pelo portal de acesso."
+        },
+        {
+          "pergunta": "O usuário é redirecionado para a tela inicial",
+          "resposta": "Revise as configurações de redirecionamento do portal e teste o acesso utilizando uma janela anônima."
+        }
+      ],
+      "relacionados": ["voucher", "sms", "cpf"]
+    },
+    {
+      "id": "voucher",
+      "titulo": "Como configurar Voucher",
+      "categoria": "Formas de Autenticação",
+      "categoriaId": "autenticacao",
+      "resumo": "Veja como criar vouchers de acesso para visitantes e clientes da rede hotspot.",
+      "atualizado": "há 1 semana",
+      "tempoLeitura": "5 min de leitura",
+      "popular": true,
+      "conteudo": {
+        "introducao": "O voucher permite liberar acesso temporário à rede por meio de códigos gerados no painel WiFire.",
+        "antesDeComecar": [
+          "Acesso ao painel WiFire.",
+          "Ambiente hotspot ativo.",
+          "Perfil de acesso previamente definido."
+        ],
+        "passoAPasso": [
+          "Acesse o painel WiFire.",
+          "Entre no ambiente desejado.",
+          "Vá até Hotspot.",
+          "Acesse a opção Vouchers.",
+          "Crie um novo lote de vouchers.",
+          "Defina validade, quantidade e perfil de acesso.",
+          "Salve e distribua os códigos gerados."
+        ],
+        "dica": "Use nomes claros para os lotes de voucher, como evento, loja ou campanha.",
+        "proximosPassos": "Após criar vouchers, acompanhe os acessos nos relatórios do ambiente."
+      },
+      "faq": [
+        {
+          "pergunta": "O voucher não funciona",
+          "resposta": "Confirme se o código ainda está válido e se o lote não atingiu o limite de uso."
+        },
+        {
+          "pergunta": "O cliente usou o voucher, mas não navegou",
+          "resposta": "Verifique o perfil de acesso vinculado e as regras de banda configuradas."
+        }
+      ],
+      "relacionados": ["login-social", "sms", "cpf"]
+    },
+    {
+      "id": "sms",
+      "titulo": "Como configurar autenticação por SMS",
+      "categoria": "Formas de Autenticação",
+      "categoriaId": "autenticacao",
+      "resumo": "Entenda como habilitar validação por SMS para usuários que acessam a rede.",
+      "atualizado": "há 1 mês",
+      "tempoLeitura": "4 min de leitura",
+      "popular": false,
+      "conteudo": {
+        "introducao": "A autenticação por SMS valida o acesso do usuário por meio de um código enviado ao telefone informado.",
+        "antesDeComecar": [
+          "Ambiente hotspot configurado.",
+          "Permissão para editar formas de autenticação.",
+          "Serviço de envio de SMS disponível."
+        ],
+        "passoAPasso": [
+          "Acesse o painel WiFire.",
+          "Entre no ambiente desejado.",
+          "Vá até Hotspot.",
+          "Abra Formas de Autenticação.",
+          "Ative a opção SMS.",
+          "Configure os campos obrigatórios.",
+          "Salve e realize um teste."
+        ],
+        "dica": "Utilize mensagens curtas e objetivas para evitar dúvidas no momento do acesso.",
+        "proximosPassos": "Acompanhe nos relatórios se os usuários estão concluindo a validação corretamente."
+      },
+      "faq": [
+        {
+          "pergunta": "O SMS não chega",
+          "resposta": "Confira se o número informado está correto e se há disponibilidade no serviço de envio."
+        }
+      ],
+      "relacionados": ["login-social", "voucher", "cpf"]
+    },
+    {
+      "id": "cpf",
+      "titulo": "Como configurar autenticação por CPF",
+      "categoria": "Formas de Autenticação",
+      "categoriaId": "autenticacao",
+      "resumo": "Configure o acesso com CPF para identificar usuários no portal de autenticação.",
+      "atualizado": "há 3 meses",
+      "tempoLeitura": "3 min de leitura",
+      "popular": false,
+      "conteudo": {
+        "introducao": "A autenticação por CPF permite identificar usuários por meio de um dado simples e comum no cadastro.",
+        "antesDeComecar": [
+          "Acesso ao painel WiFire.",
+          "Portal de autenticação ativo.",
+          "Política de privacidade revisada."
+        ],
+        "passoAPasso": [
+          "Acesse o painel WiFire.",
+          "Entre no ambiente desejado.",
+          "Vá até Hotspot.",
+          "Acesse Formas de Autenticação.",
+          "Ative a opção CPF.",
+          "Defina se o campo será obrigatório.",
+          "Salve as configurações."
+        ],
+        "dica": "Garanta que a coleta de dados esteja alinhada com as políticas de privacidade do estabelecimento.",
+        "proximosPassos": "Revise os relatórios de cadastro para validar se os dados estão sendo coletados corretamente."
+      },
+      "faq": [
+        {
+          "pergunta": "O CPF informado é recusado",
+          "resposta": "Verifique se a validação de formato está ativa e se o usuário digitou apenas números."
+        }
+      ],
+      "relacionados": ["login-social", "voucher", "lgpd-login-social"]
+    },
+    {
+      "id": "lgpd-login-social",
+      "titulo": "LGPD e o Login Social",
+      "categoria": "LGPD - Privacidade",
+      "categoriaId": "lgpd",
+      "resumo": "Entenda como lidar com dados coletados via login social de forma adequada.",
+      "atualizado": "há 3 dias",
+      "tempoLeitura": "6 min de leitura",
+      "popular": true,
+      "conteudo": {
+        "introducao": "O uso de Login Social pode envolver coleta de dados pessoais. Por isso, é importante manter clareza sobre quais informações são solicitadas e como serão utilizadas.",
+        "antesDeComecar": [
+          "Revise os termos de uso do portal.",
+          "Confira a política de privacidade do estabelecimento.",
+          "Garanta que a coleta de dados seja necessária para a finalidade definida."
+        ],
+        "passoAPasso": [
+          "Mapeie os dados coletados no login social.",
+          "Informe o usuário sobre a finalidade da coleta.",
+          "Evite solicitar dados desnecessários.",
+          "Mantenha os textos de aceite visíveis no portal.",
+          "Revise periodicamente as configurações."
+        ],
+        "dica": "Quanto mais clara for a comunicação com o usuário, menor a chance de dúvidas sobre privacidade.",
+        "proximosPassos": "Revise os demais métodos de autenticação para garantir consistência na coleta de dados."
+      },
+      "faq": [
+        {
+          "pergunta": "O Login Social exige consentimento?",
+          "resposta": "A necessidade depende da finalidade da coleta e da política adotada pelo controlador dos dados."
+        }
+      ],
+      "relacionados": ["login-social", "cpf", "politica-privacidade"]
+    },
+    {
+      "id": "primeiros-passos",
+      "titulo": "Primeiros passos com o WiFire",
+      "categoria": "Base de Conhecimento",
+      "categoriaId": "base-conhecimento",
+      "resumo": "Conheça os primeiros ajustes para começar a utilizar a plataforma WiFire.",
+      "atualizado": "há 2 semanas",
+      "tempoLeitura": "7 min de leitura",
+      "popular": true,
+      "conteudo": {
+        "introducao": "Este guia apresenta os primeiros passos para configurar e utilizar a plataforma WiFire.",
+        "antesDeComecar": [
+          "Tenha acesso ao painel WiFire.",
+          "Confirme quais ambientes serão configurados.",
+          "Verifique as permissões do seu usuário."
+        ],
+        "passoAPasso": [
+          "Acesse o painel.",
+          "Revise os dados do estabelecimento.",
+          "Configure o hotspot.",
+          "Defina formas de autenticação.",
+          "Teste o acesso de um usuário.",
+          "Acompanhe os primeiros relatórios."
+        ],
+        "dica": "Comece com uma configuração simples e evolua conforme a necessidade do cliente.",
+        "proximosPassos": "Depois da configuração inicial, revise relatórios e campanhas."
+      },
+      "faq": [
+        {
+          "pergunta": "Preciso configurar tudo no primeiro acesso?",
+          "resposta": "Não. O ideal é começar pelo essencial e evoluir conforme o uso."
+        }
+      ],
+      "relacionados": ["login-social", "voucher", "relatorios-acesso"]
+    }
+  ]
+}

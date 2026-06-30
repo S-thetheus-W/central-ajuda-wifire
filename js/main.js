@@ -1,0 +1,622 @@
+let quantidadeArtigosCategoria = 5;
+let quantidadeResultadosBusca = 5;
+function getBasePath() {
+    const estaDentroDePages = window.location.pathname.includes("/pages/");
+    return estaDentroDePages ? "../" : "";
+}
+
+async function carregarDados() {
+    const basePath = getBasePath();
+
+    try {
+        const resposta = await fetch(`${basePath}data/artigos.json`);
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao carregar artigos.json");
+        }
+
+        const dados = await resposta.json();
+        return dados;
+
+    } catch (erro) {
+        console.error("Erro ao carregar os dados da Central:", erro);
+        return null;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    const dados = await carregarDados();
+
+    if (!dados) {
+        return;
+    }
+
+console.log("Dados carregados com sucesso:", dados);
+
+renderizarResultadosBusca(dados);
+renderizarCategoria(dados);
+renderizarArtigo(dados);
+renderizarCategoriasHome(dados);
+renderizarArtigosRecentesHome(dados);
+renderizarArtigosPopularesHome(dados);
+inicializarIntegracoes();});
+
+/* -------------------------------------------------------*/
+
+function pegarParametroUrl(nome) {
+    const parametros = new URLSearchParams(window.location.search);
+    return parametros.get(nome);
+}
+
+function normalizarTexto(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+function buscarArtigos(artigos, termo) {
+    if (!termo) {
+        return artigos;
+    }
+
+    const termoNormalizado = normalizarTexto(termo);
+
+    return artigos.filter((artigo) => {
+        const textoCompleto = `
+            ${artigo.titulo}
+            ${artigo.resumo}
+            ${artigo.categoria}
+        `;
+
+        return normalizarTexto(textoCompleto).includes(termoNormalizado);
+    });
+}
+
+function renderizarResultadosBusca(dados) {
+    const listaResultados = document.getElementById("search-results-list");
+
+    if (!listaResultados) {
+        return;
+    }
+
+    const termo = pegarParametroUrl("q") || "Login Social";
+    const resultados = buscarArtigos(dados.artigos, termo);
+
+    const tituloBusca = document.querySelector(".search-results-header h1 span");
+    const textoQuantidade = document.querySelector(".search-results-header p strong");
+    const inputBusca = document.querySelector(".search-results-bar input");
+
+    if (tituloBusca) {
+        tituloBusca.textContent = `"${termo}"`;
+    }
+
+    if (textoQuantidade) {
+        textoQuantidade.textContent = `${resultados.length} resultados encontrados.`;
+    }
+
+    if (inputBusca) {
+        inputBusca.value = termo;
+    }
+
+    if (resultados.length === 0) {
+        listaResultados.innerHTML = `
+            <div class="no-results-box">
+                <span class="material-symbols-outlined">search_off</span>
+                <h2>Nenhum resultado encontrado</h2>
+                <p>Não encontramos conteúdos relacionados à sua pesquisa.</p>
+
+                <ul>
+                    <li>Verifique a ortografia</li>
+                    <li>Utilize termos mais genéricos</li>
+                    <li>Navegue pelas categorias disponíveis</li>
+                </ul>
+
+                <a href="../index.html">Voltar para a Central</a>
+            </div>
+        `;
+        return;
+    }
+
+    const resultadosVisiveis = resultados.slice(0, quantidadeResultadosBusca);
+    listaResultados.innerHTML = resultadosVisiveis.map((artigo) => {
+        return `
+            <a href="artigo.html?id=${artigo.id}" class="search-result-card">
+                <div class="search-result-icon">
+                    <span class="material-symbols-outlined">description</span>
+                </div>
+
+                <div class="search-result-content">
+                    <div class="search-result-top">
+                        <h2>${artigo.titulo}</h2>
+                        <span>${artigo.atualizado}</span>
+                    </div>
+
+                    <p>${artigo.resumo}</p>
+
+                    <small>Categoria: ${artigo.categoria}</small>
+                </div>
+            </a>
+        `;
+    }).join("");
+
+    if (quantidadeResultadosBusca < resultados.length) {
+    listaResultados.innerHTML += `
+        <button class="search-load-more-button" id="search-load-more-button">
+            Carregar mais resultados
+            <span class="material-symbols-outlined">expand_more</span>
+        </button>
+    `;
+
+    const botaoCarregarMaisBusca = document.getElementById("search-load-more-button");
+
+    botaoCarregarMaisBusca.onclick = () => {
+        quantidadeResultadosBusca += 5;
+        renderizarResultadosBusca(dados);
+    };
+}
+
+const searchRelatedCategories = document.getElementById("search-related-categories");
+const searchPopularTags = document.getElementById("search-popular-tags");
+const searchPopularArticles = document.getElementById("search-popular-articles");
+
+if (searchRelatedCategories) {
+    searchRelatedCategories.innerHTML = dados.categorias
+        .slice(0, 4)
+        .map(categoria => `
+            <li>
+                <a href="categoria.html?categoria=${categoria.id}">
+                    ${categoria.nome}
+                </a>
+            </li>
+        `)
+        .join("");
+}
+
+if (searchPopularTags) {
+    const tags = ["Login Social", "Voucher", "WhatsApp", "SMS"];
+
+    searchPopularTags.innerHTML = tags
+        .map(tag => `
+            <a href="busca.html?q=${encodeURIComponent(tag)}">${tag}</a>
+        `)
+        .join("");
+}
+
+if (searchPopularArticles) {
+    const artigosPopulares = dados.artigos
+        .filter(artigo => artigo.popular)
+        .slice(0, 3);
+
+    searchPopularArticles.innerHTML = artigosPopulares
+        .map(artigo => `
+            <li>
+                <a href="artigo.html?id=${artigo.id}">
+                    ${artigo.titulo}
+                </a>
+            </li>
+        `)
+        .join("");
+}
+}
+
+/* -------------------------------------------------------*/
+
+function renderizarCategoria(dados) {
+    const listaCategoria = document.getElementById("category-articles-list");
+
+    if (!listaCategoria) {
+        return;
+    }
+
+    const categoriaId = pegarParametroUrl("categoria") || "autenticacao";
+    const categoria = dados.categorias.find((item) => item.id === categoriaId);
+
+    if (!categoria) {
+        listaCategoria.innerHTML = "<p>Categoria não encontrada.</p>";
+        return;
+    }
+
+    const artigosDaCategoria = dados.artigos.filter((artigo) => {
+        return artigo.categoriaId === categoriaId;
+    });
+
+    const inputBuscaCategoria = document.getElementById("category-search-input");
+    const termoBuscaCategoria = inputBuscaCategoria ? inputBuscaCategoria.value.trim() : "";
+
+    const artigosFiltradosCategoria = termoBuscaCategoria
+        ? buscarArtigos(artigosDaCategoria, termoBuscaCategoria)
+        : artigosDaCategoria;
+
+    const breadcrumbNome = document.getElementById("category-breadcrumb-name");
+    const iconeCategoria = document.getElementById("category-icon");
+    const tituloCategoria = document.getElementById("category-title");
+    const contadorCategoria = document.getElementById("category-count");
+    const descricaoCategoria = document.getElementById("category-description");
+    const relatedList = document.getElementById("category-related-list");
+    const popularList = document.getElementById("category-popular-list");
+    const updatedList = document.getElementById("category-updated-list");
+
+    if (breadcrumbNome) breadcrumbNome.textContent = categoria.nome;
+    if (iconeCategoria) iconeCategoria.textContent = categoria.icone;
+    if (tituloCategoria) tituloCategoria.textContent = categoria.nome;
+    if (contadorCategoria) {
+        contadorCategoria.textContent = `${artigosFiltradosCategoria.length} artigos disponíveis`;
+    }
+    if (descricaoCategoria) descricaoCategoria.textContent = categoria.descricao;
+
+    if (artigosFiltradosCategoria.length === 0) {
+        listaCategoria.innerHTML = `
+            <div class="no-results-box">
+                <span class="material-symbols-outlined">search_off</span>
+                <h2>Nenhum artigo encontrado</h2>
+                <p>Não encontramos artigos relacionados à sua busca nesta categoria.</p>
+            </div>
+        `;
+    } else {
+        const artigosVisiveis = artigosFiltradosCategoria.slice(0, quantidadeArtigosCategoria);
+
+        listaCategoria.innerHTML = artigosVisiveis.map((artigo) => {
+            return `
+                <a href="artigo.html?id=${artigo.id}" class="category-article-card">
+                    <div class="article-card-icon">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+
+                    <div class="article-card-content">
+                        <h3>${artigo.titulo}</h3>
+                        <p>${artigo.resumo}</p>
+                        <span>Atualizado ${artigo.atualizado}</span>
+                    </div>
+                </a>
+            `;
+        }).join("");
+    }
+
+    const botaoCarregarMais = document.querySelector(".load-more-button");
+
+    if (botaoCarregarMais) {
+        if (quantidadeArtigosCategoria >= artigosFiltradosCategoria.length) {
+            botaoCarregarMais.style.display = "none";
+        } else {
+            botaoCarregarMais.style.display = "flex";
+
+            botaoCarregarMais.onclick = () => {
+                quantidadeArtigosCategoria += 5;
+                renderizarCategoria(dados);
+            };
+        }
+    }
+
+    const botaoBuscaCategoria = document.getElementById("category-search-button");
+
+    if (inputBuscaCategoria && botaoBuscaCategoria) {
+        botaoBuscaCategoria.onclick = () => {
+            quantidadeArtigosCategoria = 5;
+            renderizarCategoria(dados);
+        };
+
+        inputBuscaCategoria.onkeydown = (evento) => {
+            if (evento.key === "Enter") {
+                evento.preventDefault();
+                quantidadeArtigosCategoria = 5;
+                renderizarCategoria(dados);
+            }
+        };
+    }
+
+    if (relatedList) {
+        const categoriasRelacionadas = dados.categorias
+            .filter(cat => cat.id !== categoriaId)
+            .slice(0, 4);
+
+        relatedList.innerHTML = categoriasRelacionadas
+            .map(cat => `
+                <li>
+                    <a href="categoria.html?categoria=${cat.id}">
+                        ${cat.nome}
+                    </a>
+                </li>
+            `)
+            .join("");
+    }
+
+    if (popularList) {
+        const populares = dados.artigos
+            .filter(artigo => artigo.popular)
+            .slice(0, 3);
+
+        popularList.innerHTML = populares
+            .map(artigo => `
+                <li>
+                    <a href="artigo.html?id=${artigo.id}">
+                        ${artigo.titulo}
+                    </a>
+                </li>
+            `)
+            .join("");
+    }
+
+    if (updatedList) {
+        const atualizados = [...dados.artigos].slice(0, 3);
+
+        updatedList.innerHTML = atualizados
+            .map(artigo => `
+                <li>
+                    <a href="artigo.html?id=${artigo.id}">
+                        ${artigo.titulo}
+                    </a>
+                </li>
+            `)
+            .join("");
+    }
+}
+
+/* -------------------------------------------------------*/
+
+function renderizarArtigo(dados) {
+    const articleContent = document.getElementById("article-content");
+
+    if (!articleContent) {
+        return;
+    }
+
+    const artigoId = pegarParametroUrl("id") || "login-social";
+    const artigo = dados.artigos.find((item) => item.id === artigoId);
+
+    if (!artigo) {
+        articleContent.innerHTML = `
+            <h2>Artigo não encontrado</h2>
+            <p>O artigo solicitado não existe ou foi removido.</p>
+        `;
+        return;
+    }
+
+    document.title = `${artigo.titulo} - Central de Ajuda WiFire`;
+
+    const articleTitle = document.getElementById("article-title");
+    const articleSummary = document.getElementById("article-summary");
+    const articleCategory = document.getElementById("article-category");
+    const articleUpdated = document.getElementById("article-updated");
+    const articleReadingTime = document.getElementById("article-reading-time");
+    const relatedArticlesList = document.getElementById("related-articles-list");
+    const articleNavigation = document.getElementById("article-navigation");
+
+    if (articleTitle) articleTitle.textContent = artigo.titulo;
+    if (articleSummary) articleSummary.textContent = artigo.resumo;
+
+    const breadcrumbCategoria = document.getElementById("article-breadcrumb-category");
+const breadcrumbTitulo = document.getElementById("article-breadcrumb-title");
+
+if (breadcrumbCategoria) {
+    breadcrumbCategoria.textContent = artigo.categoria;
+    breadcrumbCategoria.href = `categoria.html?categoria=${artigo.categoriaId}`;
+}
+
+if (breadcrumbTitulo) {
+    breadcrumbTitulo.textContent = artigo.titulo;
+}
+
+    if (articleCategory) {
+        articleCategory.innerHTML = `
+            <span class="material-symbols-outlined">folder</span>
+            Categoria: ${artigo.categoria}
+        `;
+    }
+
+    if (articleUpdated) {
+        articleUpdated.innerHTML = `
+            <span class="material-symbols-outlined">update</span>
+            Atualizado ${artigo.atualizado}
+        `;
+    }
+
+    if (articleReadingTime) {
+        articleReadingTime.innerHTML = `
+            <span class="material-symbols-outlined">schedule</span>
+            ${artigo.tempoLeitura}
+        `;
+    }
+
+    if (relatedArticlesList) {
+
+    const relacionados = artigo.relacionados
+        .map(idRelacionado => {
+            return dados.artigos.find(a => a.id === idRelacionado);
+        })
+        .filter(Boolean);
+
+    relatedArticlesList.innerHTML = relacionados
+        .map(relacionado => `
+            <li>
+                <a href="artigo.html?id=${relacionado.id}">
+                    ${relacionado.titulo}
+                </a>
+            </li>
+        `)
+        .join("");
+}
+
+if (articleNavigation) {
+
+    const artigosMesmaCategoria = dados.artigos.filter(
+        a => a.categoriaId === artigo.categoriaId
+    );
+
+    const indiceAtual = artigosMesmaCategoria.findIndex(
+        a => a.id === artigo.id
+    );
+
+    const artigoAnterior = artigosMesmaCategoria[indiceAtual - 1];
+    const proximoArtigo = artigosMesmaCategoria[indiceAtual + 1];
+
+    articleNavigation.innerHTML = `
+        ${artigoAnterior ? `
+            <a href="artigo.html?id=${artigoAnterior.id}" class="article-nav-card">
+                <span>Artigo anterior</span>
+                <strong>${artigoAnterior.titulo}</strong>
+            </a>
+        ` : `<div></div>`}
+
+        ${proximoArtigo ? `
+            <a href="artigo.html?id=${proximoArtigo.id}" class="article-nav-card text-right">
+                <span>Próximo artigo</span>
+                <strong>${proximoArtigo.titulo}</strong>
+            </a>
+        ` : `<div></div>`}
+    `;
+}
+
+    articleContent.innerHTML = `
+        <p>${artigo.conteudo.introducao}</p>
+
+        <h2 id="antes-de-comecar">Antes de começar</h2>
+        <ul>
+            ${artigo.conteudo.antesDeComecar.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <h2 id="passo-a-passo">Passo a passo</h2>
+        <ol>
+            ${artigo.conteudo.passoAPasso.map(item => `<li>${item}</li>`).join("")}
+        </ol>
+
+        <div class="article-tip-box">
+            <span class="material-symbols-outlined">lightbulb</span>
+            <div>
+                <strong>Dica:</strong>
+                <p>${artigo.conteudo.dica}</p>
+            </div>
+        </div>
+
+        <h2 id="problemas-comuns">Problemas comuns</h2>
+
+        ${artigo.faq.map(item => `
+            <details class="article-faq-item">
+                <summary>
+                    <span>${item.pergunta}</span>
+                    <span class="material-symbols-outlined">expand_more</span>
+                </summary>
+
+                <div class="faq-answer">
+                    ${item.resposta}
+                </div>
+            </details>
+        `).join("")}
+
+        <h2 id="proximos-passos">Próximos passos</h2>
+        <p>${artigo.conteudo.proximosPassos}</p>
+    `;
+}
+
+/* -------------------------------------------------------*/
+
+function renderizarCategoriasHome(dados) {
+    const gridCategorias = document.getElementById("home-categories-grid");
+
+    if (!gridCategorias) {
+        return;
+    }
+
+    gridCategorias.innerHTML = dados.categorias.map(categoria => {
+        return `
+            <a href="pages/categoria.html?categoria=${categoria.id}" class="category-card">
+
+                <div class="category-icon">
+                    <span class="material-symbols-outlined">${categoria.icone}</span>
+                </div>
+
+                <div class="category-content">
+                    <h3>${categoria.nome}</h3>
+
+                    <p>${categoria.descricao}</p>
+
+                    <div class="category-link">
+                        <span>Acessar</span>
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </div>
+                </div>
+
+            </a>
+        `;
+    }).join("");
+}
+
+/* -------------------------------------------------------*/
+
+function renderizarArtigosRecentesHome(dados) {
+    const listaRecentes = document.getElementById("home-recent-articles");
+
+    if (!listaRecentes) {
+        return;
+    }
+
+    const recentes = dados.artigos.slice(0, 3);
+
+    listaRecentes.innerHTML = recentes.map(artigo => `
+        <li class="article-item">
+            <span class="material-symbols-outlined">description</span>
+            <a href="pages/artigo.html?id=${artigo.id}">
+                ${artigo.titulo}
+            </a>
+        </li>
+    `).join("");
+}
+
+/* -------------------------------------------------------*/
+
+function renderizarArtigosPopularesHome(dados) {
+    const listaPopulares = document.getElementById("home-popular-articles");
+
+    if (!listaPopulares) {
+        return;
+    }
+
+    const populares = dados.artigos
+        .filter(artigo => artigo.popular)
+        .slice(0, 3);
+
+    listaPopulares.innerHTML = populares.map(artigo => `
+        <li class="article-item">
+            <span class="material-symbols-outlined">description</span>
+            <a href="pages/artigo.html?id=${artigo.id}">
+                ${artigo.titulo}
+            </a>
+        </li>
+    `).join("");
+}
+
+/* -------------------------------------------------------*/
+
+function inicializarIntegracoes() {
+
+    const chatButton = document.getElementById("chat-button");
+
+    if (chatButton) {
+
+        chatButton.addEventListener("click", () => {
+
+            console.log("Integração futura: Oráculo");
+
+            // TODO:
+            // Integrar widget do Oráculo
+
+        });
+
+    }
+
+    const supportButton = document.getElementById("support-button");
+
+    if (supportButton) {
+
+        supportButton.addEventListener("click", () => {
+
+            console.log("Integração futura: Movidesk");
+
+            // TODO:
+            // Abrir formulário de chamados
+
+        });
+
+    }
+
+}
