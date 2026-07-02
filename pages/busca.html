@@ -15,6 +15,13 @@
 
 <body>
 
+    <div id="page-loader" class="page-loader">
+    <div class="loader-box">
+        <span class="material-symbols-outlined">wifi</span>
+        <p>Carregando Central de Ajuda...</p>
+    </div>
+    </div>
+
     <!-- CABEÇALHO -->
     <header class="header">
         <div class="header-container">
@@ -25,10 +32,15 @@
                 </a>
             </div>
 
-            <div class="language-selector">
-                <span class="material-symbols-outlined">public</span>
-                <span>PT-BR</span>
-            </div>
+            <div class="language-selector" id="language-selector">
+    <span class="material-symbols-outlined">public</span>
+
+    <select id="language-select" aria-label="Selecionar idioma">
+        <option value="pt-BR">PT-BR</option>
+        <option value="en-US">EN</option>
+        <option value="es-ES">ES</option>
+    </select>
+         </div>
 
         </div>
     </header>

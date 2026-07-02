@@ -20,6 +20,7 @@ async function carregarDados() {
 
     } catch (erro) {
         console.error("Erro ao carregar os dados da Central:", erro);
+        mostrarErroCarregamento();
         return null;
     }
 }
@@ -39,7 +40,14 @@ renderizarArtigo(dados);
 renderizarCategoriasHome(dados);
 renderizarArtigosRecentesHome(dados);
 renderizarArtigosPopularesHome(dados);
-inicializarIntegracoes();});
+inicializarIntegracoes();
+inicializarSeletorIdioma();
+
+const loader = document.getElementById("page-loader");
+
+if (loader) {
+    loader.classList.add("hidden");
+}});
 
 /* -------------------------------------------------------*/
 
@@ -101,21 +109,14 @@ function renderizarResultadosBusca(dados) {
 
     if (resultados.length === 0) {
         listaResultados.innerHTML = `
-            <div class="no-results-box">
-                <span class="material-symbols-outlined">search_off</span>
-                <h2>Nenhum resultado encontrado</h2>
-                <p>Não encontramos conteúdos relacionados à sua pesquisa.</p>
-
-                <ul>
-                    <li>Verifique a ortografia</li>
-                    <li>Utilize termos mais genéricos</li>
-                    <li>Navegue pelas categorias disponíveis</li>
-                </ul>
-
-                <a href="../index.html">Voltar para a Central</a>
-            </div>
-        `;
-        return;
+    <div class="empty-state-box">
+        <span class="material-symbols-outlined">search_off</span>
+        <h2>Nenhum resultado encontrado</h2>
+        <p>Não encontramos conteúdos relacionados à sua pesquisa.</p>
+        <a href="../index.html">Voltar para a Central</a>
+    </div>
+`;
+return;
     }
 
     const resultadosVisiveis = resultados.slice(0, quantidadeResultadosBusca);
@@ -186,7 +187,7 @@ if (searchPopularTags) {
 if (searchPopularArticles) {
     const artigosPopulares = dados.artigos
         .filter(artigo => artigo.popular)
-        .slice(0, 3);
+        .slice(0, 5);
 
     searchPopularArticles.innerHTML = artigosPopulares
         .map(artigo => `
@@ -213,9 +214,16 @@ function renderizarCategoria(dados) {
     const categoria = dados.categorias.find((item) => item.id === categoriaId);
 
     if (!categoria) {
-        listaCategoria.innerHTML = "<p>Categoria não encontrada.</p>";
-        return;
-    }
+    listaCategoria.innerHTML = `
+        <div class="empty-state-box">
+            <span class="material-symbols-outlined">folder_off</span>
+            <h2>Categoria não encontrada</h2>
+            <p>Esta categoria não existe, foi removida ou está temporariamente indisponível.</p>
+            <a href="../index.html">Voltar para a Central</a>
+        </div>
+    `;
+    return;
+}
 
     const artigosDaCategoria = dados.artigos.filter((artigo) => {
         return artigo.categoriaId === categoriaId;
@@ -247,12 +255,13 @@ function renderizarCategoria(dados) {
 
     if (artigosFiltradosCategoria.length === 0) {
         listaCategoria.innerHTML = `
-            <div class="no-results-box">
-                <span class="material-symbols-outlined">search_off</span>
-                <h2>Nenhum artigo encontrado</h2>
-                <p>Não encontramos artigos relacionados à sua busca nesta categoria.</p>
-            </div>
-        `;
+    <div class="empty-state-box">
+        <span class="material-symbols-outlined">article</span>
+        <h2>Nenhum artigo encontrado</h2>
+        <p>Não encontramos artigos relacionados à sua busca nesta categoria.</p>
+        <a href="../index.html">Voltar para a Central</a>
+    </div>
+`;
     } else {
         const artigosVisiveis = artigosFiltradosCategoria.slice(0, quantidadeArtigosCategoria);
 
@@ -324,7 +333,7 @@ function renderizarCategoria(dados) {
     if (popularList) {
         const populares = dados.artigos
             .filter(artigo => artigo.popular)
-            .slice(0, 3);
+            .slice(0, 5);
 
         popularList.innerHTML = populares
             .map(artigo => `
@@ -338,7 +347,7 @@ function renderizarCategoria(dados) {
     }
 
     if (updatedList) {
-        const atualizados = [...dados.artigos].slice(0, 3);
+        const atualizados = [...dados.artigos].slice(0, 5);
 
         updatedList.innerHTML = atualizados
             .map(artigo => `
@@ -365,12 +374,16 @@ function renderizarArtigo(dados) {
     const artigo = dados.artigos.find((item) => item.id === artigoId);
 
     if (!artigo) {
-        articleContent.innerHTML = `
+    articleContent.innerHTML = `
+        <div class="empty-state-box">
+            <span class="material-symbols-outlined">error</span>
             <h2>Artigo não encontrado</h2>
-            <p>O artigo solicitado não existe ou foi removido.</p>
-        `;
-        return;
-    }
+            <p>O conteúdo solicitado não existe, foi removido ou está temporariamente indisponível.</p>
+            <a href="../index.html">Voltar para a Central</a>
+        </div>
+    `;
+    return;
+}
 
     document.title = `${artigo.titulo} - Central de Ajuda WiFire`;
 
@@ -381,6 +394,11 @@ function renderizarArtigo(dados) {
     const articleReadingTime = document.getElementById("article-reading-time");
     const relatedArticlesList = document.getElementById("related-articles-list");
     const articleNavigation = document.getElementById("article-navigation");
+    const feedbackLike = document.getElementById("feedback-like");
+    const feedbackDislike = document.getElementById("feedback-dislike");
+    const feedbackLikeCount = document.getElementById("feedback-like-count");
+    const feedbackDislikeCount = document.getElementById("feedback-dislike-count");
+    const feedbackMessage = document.getElementById("feedback-message");
 
     if (articleTitle) articleTitle.textContent = artigo.titulo;
     if (articleSummary) articleSummary.textContent = artigo.resumo;
@@ -467,6 +485,60 @@ if (articleNavigation) {
     `;
 }
 
+/* -------------------Feedback artigos--------------------------*/
+if (feedbackLike && feedbackDislike && feedbackLikeCount && feedbackDislikeCount) {
+    const feedbackKey = `feedback-${artigo.id}`;
+    const votoSalvo = localStorage.getItem(feedbackKey);
+
+    let likes = artigo.likes || 0;
+    let dislikes = artigo.dislikes || 0;
+
+    feedbackLikeCount.textContent = likes;
+    feedbackDislikeCount.textContent = dislikes;
+
+    function bloquearFeedback() {
+        feedbackLike.disabled = true;
+        feedbackDislike.disabled = true;
+
+        feedbackLike.classList.add("feedback-disabled");
+        feedbackDislike.classList.add("feedback-disabled");
+
+        if (feedbackMessage) {
+            feedbackMessage.hidden = false;
+        }
+    }
+
+    if (votoSalvo) {
+        bloquearFeedback();
+    }
+
+    feedbackLike.onclick = () => {
+        if (localStorage.getItem(feedbackKey)) return;
+
+        likes++;
+        feedbackLikeCount.textContent = likes;
+
+        localStorage.setItem(feedbackKey, "like");
+
+        bloquearFeedback();
+
+        console.warn("Integração futura: enviar feedback positivo para API.");
+    };
+
+    feedbackDislike.onclick = () => {
+        if (localStorage.getItem(feedbackKey)) return;
+
+        dislikes++;
+        feedbackDislikeCount.textContent = dislikes;
+
+        localStorage.setItem(feedbackKey, "dislike");
+
+        bloquearFeedback();
+
+        console.warn("Integração futura: enviar feedback negativo para API.");
+    };
+}
+
     articleContent.innerHTML = `
         <p>${artigo.conteudo.introducao}</p>
 
@@ -550,7 +622,7 @@ function renderizarArtigosRecentesHome(dados) {
         return;
     }
 
-    const recentes = dados.artigos.slice(0, 3);
+    const recentes = dados.artigos.slice(0, 5);
 
     listaRecentes.innerHTML = recentes.map(artigo => `
         <li class="article-item">
@@ -573,7 +645,7 @@ function renderizarArtigosPopularesHome(dados) {
 
     const populares = dados.artigos
         .filter(artigo => artigo.popular)
-        .slice(0, 3);
+        .slice(0, 5);
 
     listaPopulares.innerHTML = populares.map(artigo => `
         <li class="article-item">
@@ -619,4 +691,47 @@ function inicializarIntegracoes() {
 
     }
 
+}
+
+const articleSupportButton = document.getElementById("article-support-button");
+
+if (articleSupportButton) {
+    articleSupportButton.addEventListener("click", () => {
+        console.warn("Integração futura: abrir chamado via Movidesk.");
+    });
+}
+
+function mostrarErroCarregamento() {
+    const loader = document.getElementById("page-loader");
+
+    if (loader) {
+        loader.innerHTML = `
+            <div class="loader-box">
+                <span class="material-symbols-outlined">wifi_off</span>
+                <p>Não foi possível carregar a Central de Ajuda.</p>
+                <small>Verifique sua conexão ou tente novamente em alguns instantes.</small>
+            </div>
+        `;
+    }
+}
+
+/* -------------------------------------------------------*/
+
+function inicializarSeletorIdioma() {
+    const languageSelect = document.getElementById("language-select");
+
+    if (!languageSelect) return;
+
+    const idiomaSalvo = localStorage.getItem("central-idioma") || "pt-BR";
+    languageSelect.value = idiomaSalvo;
+
+    languageSelect.addEventListener("change", () => {
+        const idiomaSelecionado = languageSelect.value;
+
+        localStorage.setItem("central-idioma", idiomaSelecionado);
+
+        console.warn(
+            `Integração futura: carregar textos e artigos no idioma ${idiomaSelecionado}.`
+        );
+    });
 }

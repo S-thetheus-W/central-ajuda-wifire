@@ -47,6 +47,8 @@
       "atualizado": "há 2 dias",
       "tempoLeitura": "4 min de leitura",
       "popular": true,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "O Login Social permite que os usuários acessem a rede utilizando contas de plataformas como Facebook, Google ou Apple. Esse método reduz a fricção no cadastro e melhora a experiência do cliente no portal de acesso.",
         "antesDeComecar": [
@@ -92,6 +94,8 @@
       "atualizado": "há 1 semana",
       "tempoLeitura": "5 min de leitura",
       "popular": true,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "O voucher permite liberar acesso temporário à rede por meio de códigos gerados no painel WiFire.",
         "antesDeComecar": [
@@ -132,6 +136,8 @@
       "atualizado": "há 1 mês",
       "tempoLeitura": "4 min de leitura",
       "popular": false,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "A autenticação por SMS valida o acesso do usuário por meio de um código enviado ao telefone informado.",
         "antesDeComecar": [
@@ -168,6 +174,8 @@
       "atualizado": "há 3 meses",
       "tempoLeitura": "3 min de leitura",
       "popular": false,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "A autenticação por CPF permite identificar usuários por meio de um dado simples e comum no cadastro.",
         "antesDeComecar": [
@@ -204,6 +212,8 @@
       "atualizado": "há 3 dias",
       "tempoLeitura": "6 min de leitura",
       "popular": true,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "O uso de Login Social pode envolver coleta de dados pessoais. Por isso, é importante manter clareza sobre quais informações são solicitadas e como serão utilizadas.",
         "antesDeComecar": [
@@ -238,6 +248,8 @@
       "atualizado": "há 2 semanas",
       "tempoLeitura": "7 min de leitura",
       "popular": true,
+      "likes": 0,
+      "dislikes": 0,
       "conteudo": {
         "introducao": "Este guia apresenta os primeiros passos para configurar e utilizar a plataforma WiFire.",
         "antesDeComecar": [
@@ -263,6 +275,336 @@
         }
       ],
       "relacionados": ["login-social", "voucher", "relatorios-acesso"]
+    },
+
+    {
+  "id": "roteadores-compatíveis",
+  "titulo": "Quais roteadores são compatíveis com o WiFire?",
+  "categoria": "Tipos de Roteadores",
+  "categoriaId": "roteadores",
+  "resumo": "Entenda quais tipos de roteadores e equipamentos podem ser utilizados com a plataforma WiFire.",
+  "atualizado": "há 4 dias",
+  "tempoLeitura": "4 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "A compatibilidade de roteadores depende do modelo, firmware e recursos disponíveis para autenticação e controle de acesso.",
+    "antesDeComecar": [
+      "Verifique o modelo do equipamento.",
+      "Confirme se o firmware está atualizado.",
+      "Valide se o equipamento permite configurações de hotspot ou captive portal."
+    ],
+    "passoAPasso": [
+      "Identifique o modelo do roteador.",
+      "Consulte as configurações disponíveis no equipamento.",
+      "Verifique se há suporte para redirecionamento de portal.",
+      "Confirme se o ambiente WiFire está configurado corretamente.",
+      "Realize um teste de acesso com um dispositivo cliente."
+    ],
+    "dica": "Antes de implantar em produção, sempre valide o equipamento em um ambiente de teste.",
+    "proximosPassos": "Após confirmar a compatibilidade, revise as configurações de autenticação e perfil de acesso."
+  },
+  "faq": [
+    {
+      "pergunta": "Todo roteador funciona com o WiFire?",
+      "resposta": "Não. É necessário validar se o equipamento possui os recursos necessários para integração com hotspot ou captive portal."
     }
+  ],
+  "relacionados": ["primeiros-passos", "login-social", "voucher"]
+},
+{
+  "id": "configurar-mikrotik",
+  "titulo": "Como preparar um Mikrotik para uso com WiFire",
+  "categoria": "Tipos de Roteadores",
+  "categoriaId": "roteadores",
+  "resumo": "Veja os principais cuidados antes de configurar um equipamento Mikrotik para uso com a plataforma.",
+  "atualizado": "há 1 semana",
+  "tempoLeitura": "6 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Equipamentos Mikrotik são utilizados em muitos ambientes por oferecerem recursos avançados de rede e controle de acesso.",
+    "antesDeComecar": [
+      "Tenha acesso administrativo ao Mikrotik.",
+      "Confirme a versão do RouterOS.",
+      "Verifique se há backup da configuração atual."
+    ],
+    "passoAPasso": [
+      "Acesse o equipamento.",
+      "Revise as interfaces de rede.",
+      "Confirme as configurações de DHCP.",
+      "Valide as regras de firewall.",
+      "Configure o redirecionamento necessário para o portal.",
+      "Teste o acesso com um dispositivo cliente."
+    ],
+    "dica": "Sempre faça backup antes de alterar configurações de rede em produção.",
+    "proximosPassos": "Depois da preparação, configure as formas de autenticação no painel WiFire."
+  },
+  "faq": [
+    {
+      "pergunta": "Preciso atualizar o RouterOS?",
+      "resposta": "É recomendado manter o equipamento atualizado, mas a atualização deve ser feita com cuidado e, preferencialmente, fora do horário de uso."
+    }
+  ],
+  "relacionados": ["roteadores-compatíveis", "primeiros-passos", "login-social"]
+},
+{
+  "id": "roteador-nao-redireciona",
+  "titulo": "O roteador não redireciona para a página de login",
+  "categoria": "Tipos de Roteadores",
+  "categoriaId": "roteadores",
+  "resumo": "Saiba o que verificar quando o usuário conecta na rede, mas não é direcionado para o portal WiFire.",
+  "atualizado": "há 2 semanas",
+  "tempoLeitura": "5 min de leitura",
+  "popular": false,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Quando o redirecionamento não acontece, o problema pode estar relacionado ao captive portal, DNS, regras de rede ou configuração do equipamento.",
+    "antesDeComecar": [
+      "Confirme se o dispositivo está conectado à rede correta.",
+      "Verifique se o ambiente WiFire está ativo.",
+      "Teste com mais de um navegador ou dispositivo."
+    ],
+    "passoAPasso": [
+      "Reconecte o dispositivo na rede.",
+      "Acesse um site HTTP para forçar o redirecionamento.",
+      "Verifique as regras de DNS.",
+      "Revise as configurações do captive portal.",
+      "Confirme se não há bloqueios de firewall.",
+      "Realize um novo teste de acesso."
+    ],
+    "dica": "Alguns dispositivos podem manter cache de rede. Testar em janela anônima ou limpar a rede salva pode ajudar.",
+    "proximosPassos": "Se o redirecionamento continuar falhando, revise a configuração do equipamento com o responsável técnico."
+  },
+  "faq": [
+    {
+      "pergunta": "O problema pode ser cache do celular?",
+      "resposta": "Sim. Alguns dispositivos armazenam dados da rede e podem não abrir o portal automaticamente em novos testes."
+    }
+  ],
+  "relacionados": ["roteadores-compatíveis", "configurar-mikrotik", "login-social"]
+},
+
+{
+  "id": "dashboard-marketing",
+  "titulo": "Como acompanhar o Dashboard de Marketing",
+  "categoria": "Marketing & Insights",
+  "categoriaId": "marketing",
+  "resumo": "Entenda como visualizar indicadores e informações importantes sobre os usuários conectados.",
+  "atualizado": "há 5 dias",
+  "tempoLeitura": "5 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "O Dashboard de Marketing reúne informações importantes sobre o comportamento dos usuários conectados, ajudando na análise de campanhas e estratégias.",
+    "antesDeComecar": [
+      "Tenha acesso ao painel WiFire.",
+      "Confirme se o ambiente possui dados de acesso.",
+      "Verifique se o período analisado possui movimentação."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Entre no ambiente desejado.",
+      "Abra a área de Marketing.",
+      "Visualize os indicadores disponíveis.",
+      "Analise os dados de acesso, cadastros e comportamento.",
+      "Utilize as informações para apoiar decisões comerciais."
+    ],
+    "dica": "Compare períodos diferentes para identificar mudanças no comportamento dos usuários.",
+    "proximosPassos": "Após analisar o dashboard, revise campanhas e relatórios para entender melhor os resultados."
+  },
+  "faq": [
+    {
+      "pergunta": "Por que alguns indicadores aparecem zerados?",
+      "resposta": "Isso pode acontecer quando não há dados no período selecionado ou quando o ambiente ainda não recebeu acessos suficientes."
+    }
+  ],
+  "relacionados": ["primeiros-passos", "relatorios-acesso", "campanhas-aniversario"]
+},
+{
+  "id": "campanhas-aniversario",
+  "titulo": "Como funcionam campanhas de aniversário",
+  "categoria": "Marketing & Insights",
+  "categoriaId": "marketing",
+  "resumo": "Veja como campanhas baseadas em aniversário podem ajudar no relacionamento com clientes.",
+  "atualizado": "há 1 semana",
+  "tempoLeitura": "4 min de leitura",
+  "popular": false,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Campanhas de aniversário permitem criar comunicações personalizadas para clientes em datas importantes, fortalecendo o relacionamento com o público.",
+    "antesDeComecar": [
+      "Confirme se os usuários informam data de nascimento no cadastro.",
+      "Tenha uma campanha planejada.",
+      "Revise a mensagem antes de ativar o envio."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Entre na área de Marketing.",
+      "Crie ou edite uma campanha.",
+      "Defina a regra relacionada ao aniversário.",
+      "Configure a mensagem e o período de envio.",
+      "Salve e acompanhe os resultados."
+    ],
+    "dica": "Mensagens simples e objetivas costumam gerar melhor experiência para o cliente.",
+    "proximosPassos": "Depois de ativar a campanha, acompanhe os resultados e revise a comunicação quando necessário."
+  },
+  "faq": [
+    {
+      "pergunta": "Posso enviar a campanha antes do aniversário?",
+      "resposta": "Sim, dependendo da configuração disponível, é possível programar comunicações antes, durante ou depois da data."
+    }
+  ],
+  "relacionados": ["dashboard-marketing", "primeiros-passos", "relatorios-acesso"]
+},
+{
+  "id": "relatorios-acesso",
+  "titulo": "Como acompanhar relatórios de acesso",
+  "categoria": "Marketing & Insights",
+  "categoriaId": "marketing",
+  "resumo": "Saiba como consultar informações de acesso para analisar o uso da rede pelos clientes.",
+  "atualizado": "há 2 semanas",
+  "tempoLeitura": "5 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Os relatórios de acesso ajudam a entender quando, como e com que frequência os usuários utilizam a rede Wi-Fi.",
+    "antesDeComecar": [
+      "Tenha acesso ao painel WiFire.",
+      "Selecione o ambiente correto.",
+      "Defina o período que deseja analisar."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Entre no ambiente desejado.",
+      "Abra a área de relatórios.",
+      "Selecione o tipo de relatório.",
+      "Defina filtros como período e ambiente.",
+      "Analise os dados exibidos ou exporte as informações quando necessário."
+    ],
+    "dica": "Use os filtros para encontrar informações específicas sem precisar analisar todos os dados manualmente.",
+    "proximosPassos": "Com base nos relatórios, avalie ajustes em campanhas, perfis de acesso e estratégias de relacionamento."
+  },
+  "faq": [
+    {
+      "pergunta": "Consigo exportar os relatórios?",
+      "resposta": "Dependendo do relatório, é possível exportar os dados para análise externa."
+    }
+  ],
+  "relacionados": ["dashboard-marketing", "primeiros-passos", "campanhas-aniversario"]
+},
+
+{
+  "id": "esqueci-senha",
+  "titulo": "Esqueci minha senha. Como recuperar o acesso?",
+  "categoria": "Perguntas Frequentes",
+  "categoriaId": "faq",
+  "resumo": "Veja como recuperar o acesso à plataforma caso não lembre sua senha.",
+  "atualizado": "há 2 dias",
+  "tempoLeitura": "2 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Caso não consiga acessar sua conta, é possível solicitar uma redefinição de senha diretamente na tela de login.",
+    "antesDeComecar": [
+      "Tenha acesso ao e-mail cadastrado.",
+      "Verifique sua caixa de spam caso não encontre a mensagem."
+    ],
+    "passoAPasso": [
+      "Acesse a tela de login.",
+      "Clique em 'Esqueci minha senha'.",
+      "Informe seu e-mail.",
+      "Abra o link enviado.",
+      "Cadastre uma nova senha.",
+      "Realize o login novamente."
+    ],
+    "dica": "Utilize senhas fortes e diferentes das utilizadas em outros serviços.",
+    "proximosPassos": "Após recuperar o acesso, revise seus dados de usuário e mantenha seu e-mail atualizado."
+  },
+  "faq": [
+    {
+      "pergunta": "Não recebi o e-mail de recuperação.",
+      "resposta": "Confira a caixa de spam e confirme se o endereço informado está correto."
+    }
+  ],
+  "relacionados": ["primeiros-passos", "login-social", "voucher"]
+},
+{
+  "id": "erro-login",
+  "titulo": "Não consigo acessar minha conta",
+  "categoria": "Perguntas Frequentes",
+  "categoriaId": "faq",
+  "resumo": "Confira as verificações mais comuns quando o login não funciona.",
+  "atualizado": "há 5 dias",
+  "tempoLeitura": "3 min de leitura",
+  "popular": false,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "Problemas de acesso geralmente estão relacionados a credenciais incorretas ou permissões do usuário.",
+    "antesDeComecar": [
+      "Confirme seu e-mail.",
+      "Verifique sua senha.",
+      "Teste outro navegador."
+    ],
+    "passoAPasso": [
+      "Confirme seus dados de acesso.",
+      "Limpe o cache do navegador.",
+      "Tente acessar em janela anônima.",
+      "Caso necessário, redefina sua senha.",
+      "Persistindo o problema, contate o suporte."
+    ],
+    "dica": "Evite copiar espaços em branco ao colar a senha.",
+    "proximosPassos": "Se o problema persistir, abra um chamado para nossa equipe."
+  },
+  "faq": [
+    {
+      "pergunta": "Minha conta foi bloqueada.",
+      "resposta": "Entre em contato com o administrador responsável pelo ambiente ou com o suporte da WiFire."
+    }
+  ],
+  "relacionados": ["esqueci-senha", "primeiros-passos", "login-social"]
+},
+{
+  "id": "tempo-suporte",
+  "titulo": "Qual o horário de atendimento do suporte?",
+  "categoria": "Perguntas Frequentes",
+  "categoriaId": "faq",
+  "resumo": "Conheça os canais e horários de atendimento da equipe WiFire.",
+  "atualizado": "há 1 semana",
+  "tempoLeitura": "2 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "A equipe de suporte atende em horário comercial e está disponível pelos canais oficiais da empresa.",
+    "antesDeComecar": [
+      "Tenha em mãos o nome do ambiente.",
+      "Descreva o problema com o maior número possível de detalhes."
+    ],
+    "passoAPasso": [
+      "Acesse a Central de Ajuda.",
+      "Caso não encontre a resposta, utilize o botão 'Falar com suporte'.",
+      "Informe os dados solicitados.",
+      "Aguarde o retorno da equipe."
+    ],
+    "dica": "Sempre envie prints ou vídeos quando possível para agilizar o atendimento.",
+    "proximosPassos": "Caso o problema seja recorrente, registre todas as informações para facilitar a análise."
+  },
+  "faq": [
+    {
+      "pergunta": "Posso abrir mais de um chamado?",
+      "resposta": "Sim, porém recomendamos manter todas as informações relacionadas ao mesmo problema em um único atendimento."
+    }
+  ],
+  "relacionados": ["erro-login", "primeiros-passos", "esqueci-senha"]
+}
   ]
 }

@@ -19,6 +19,8 @@
     <!-- Biblioteca de ícones -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <!-- Main.js -->
     <script src="js/main.js"></script>
 
@@ -29,6 +31,13 @@
 
 <body>
 
+    <div id="page-loader" class="page-loader">
+    <div class="loader-box">
+        <span class="material-symbols-outlined">wifi</span>
+        <p>Carregando Central de Ajuda...</p>
+    </div>
+    </div>
+
     <!-- CABEÇALHO -->
     <header class="header">
 
@@ -38,10 +47,15 @@
             <img src="imagens/logo prototipo.png" alt="Logo WiFire" class="logo">
         </div>
 
-        <div class="language-selector">
-            <span class="material-symbols-outlined">public</span>
-            <span>PT-BR</span>
-        </div>
+        <div class="language-selector" id="language-selector">
+    <span class="material-symbols-outlined">public</span>
+
+    <select id="language-select" aria-label="Selecionar idioma">
+        <option value="pt-BR">PT-BR</option>
+        <option value="en-US">EN</option>
+        <option value="es-ES">ES</option>
+    </select>
+      </div>
 
     </div>
 
@@ -143,10 +157,6 @@
 
                         <ul class="articles-list" id="home-recent-articles"></ul>
 
-                        <button class="dark-button">
-                            Ver todos os artigos
-                        </button>
-
                     </div>
 
                     <!-- Artigos populares -->
@@ -157,10 +167,6 @@
                         </h2>
 
                         <ul class="articles-list" id="home-popular-articles"></ul>
-
-                        <button class="dark-button">
-                            Ver tópicos populares
-                        </button>
 
                     </div>
 
@@ -264,19 +270,23 @@
 
                 <div class="footer-icons">
 
-                    <a href="#">
-                        <span class="material-symbols-outlined">language</span>
-                    </a>
+    <a href="https://www.facebook.com/wifire.me" target="_blank" rel="noopener noreferrer" aria-label="Facebook da WiFire">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
 
-                    <a href="#">
-                        <span class="material-symbols-outlined">forum</span>
-                    </a>
+    <a href="https://br.linkedin.com/company/wifireoficial" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da WiFire">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
 
-                    <a href="#">
-                        <span class="material-symbols-outlined">alternate_email</span>
-                    </a>
+    <a href="https://www.youtube.com/channel/UC0Loc01N4RFdsuoyCVE4E4Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da WiFire">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
 
-                </div>
+    <a href="https://www.instagram.com/wifireoficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da WiFire">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+</div>
 
                 <div class="footer-info">
 

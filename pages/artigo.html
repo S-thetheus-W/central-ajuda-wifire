@@ -17,6 +17,13 @@
 
 <body>
 
+    <div id="page-loader" class="page-loader">
+    <div class="loader-box">
+        <span class="material-symbols-outlined">wifi</span>
+        <p>Carregando Central de Ajuda...</p>
+    </div>
+    </div>
+
     <!-- CABEÇALHO -->
     <header class="header">
 
@@ -28,10 +35,15 @@
                 </a>
             </div>
 
-            <div class="language-selector">
-                <span class="material-symbols-outlined">public</span>
-                <span>PT-BR</span>
-            </div>
+            <div class="language-selector" id="language-selector">
+    <span class="material-symbols-outlined">public</span>
+
+    <select id="language-select" aria-label="Selecionar idioma">
+        <option value="pt-BR">PT-BR</option>
+        <option value="en-US">EN</option>
+        <option value="es-ES">ES</option>
+    </select>
+         </div>
 
         </div>
 
@@ -186,25 +198,47 @@
                         </div>
 
                         <!-- Este artigo ajudou -->
-                        <div class="article-feedback-box">
+            <div class="article-feedback-box">
 
-                            <h2>Este artigo ajudou?</h2>
+                    <h2>Este artigo ajudou?</h2>
 
-                            <div class="feedback-actions">
+                      <div class="feedback-actions">
 
-                                <button>
-                                    <span class="material-symbols-outlined">thumb_up</span>
-                                    Sim
-                                </button>
+                       <button
+                        id="feedback-like"
+                       class="feedback-button"
+                       type="button"
+                     >
+                      <span class="material-symbols-outlined">thumb_up</span>
 
-                                <button>
-                                    <span class="material-symbols-outlined">thumb_down</span>
-                                    Não
-                                </button>
+                      <span>Sim</span>
 
-                            </div>
+                     <strong id="feedback-like-count">0</strong>
+                   </button>
 
-                        </div>
+                   <button
+                     id="feedback-dislike"
+                     class="feedback-button"
+                     type="button"
+                   >
+                 <span class="material-symbols-outlined">thumb_down</span>
+
+                <span>Não</span>
+
+                  <strong id="feedback-dislike-count">0</strong>
+                </button>
+
+            </div>
+
+            <p
+                id="feedback-message"
+                class="feedback-message"
+                hidden
+            >
+              Obrigado pelo seu feedback!
+           </p>
+
+        </div>
 
                         <!-- Navegação entre artigos -->
                         <div class="article-navigation" id="article-navigation">
@@ -222,9 +256,15 @@
                                 </p>
                             </div>
 
-                            <button>
+                            <button
+                              id="article-support-button"
+                              class="article-support-button"
+                              data-action="open-ticket"
+                              type="button"
+                              >
+                            
                                 <span class="material-symbols-outlined">support_agent</span>
-                                Falar com suporte
+                                   Falar com suporte
                             </button>
 
                         </div>

@@ -1831,3 +1831,150 @@ main {
     font-size: 14px;
     font-weight: 700;
 }
+
+/* ================================================= */
+/* LOADING DA CENTRAL */
+/* ================================================= */
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+
+    background-color: #17263d;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+.loader-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    font-weight: 800;
+}
+
+.loader-box span {
+    font-size: 48px;
+    color: #ff4f20;
+    animation: pulseLoader 1s infinite ease-in-out;
+}
+
+@keyframes pulseLoader {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+}
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+
+    background-color: #17263d;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .35s ease, visibility .35s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ================================================= */
+/* ESTADOS VAZIOS / ERROS */
+/* ================================================= */
+
+.empty-state-box {
+    background: white;
+    border-radius: 18px;
+    padding: 42px 28px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.empty-state-box span {
+    font-size: 48px;
+    color: #ff4f20;
+    margin-bottom: 12px;
+}
+
+.empty-state-box h2 {
+    color: #17263d;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.empty-state-box p {
+    color: #3e3c3d;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.empty-state-box a {
+    display: inline-block;
+    background: #17263d;
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+/* ================================================= */
+/* FEEDBACK ARTIGOS */
+/* ================================================= */
+.feedback-message {
+    margin-top: 14px;
+    color: #17263d;
+    font-weight: 700;
+}
+
+.feedback-button:disabled,
+.feedback-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.footer-icons i {
+    font-size: 20px;
+}
+
+.language-selector select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 800;
+    color: #17263d;
+    cursor: pointer;
+    outline: none;
+}
+
+.language-selector select:hover {
+    color: #ff4f20;
+}
