@@ -2,19 +2,19 @@
   "categorias": [
     {
       "id": "base-conhecimento",
-      "nome": "Base de Conhecimento",
+      "nome": "Gestão Hotspot",
       "icone": "folder",
       "descricao": "Tutoriais completos e guias passo a passo para configurar sua conta."
     },
     {
       "id": "roteadores",
-      "nome": "Tipos de Roteadores",
+      "nome": "Manuais de Configuração",
       "icone": "router",
       "descricao": "Lista de dispositivos compatíveis e guias de firmware otimizados."
     },
     {
       "id": "autenticacao",
-      "nome": "Formas de Autenticação",
+      "nome": "Experiência de Autenticação",
       "icone": "lock",
       "descricao": "Configurações de login social, vouchers, SMS, CPF e acesso de visitantes."
     },
@@ -26,7 +26,7 @@
     },
     {
       "id": "lgpd",
-      "nome": "LGPD - Privacidade",
+      "nome": "Compliance",
       "icone": "shield",
       "descricao": "Informações sobre conformidade, privacidade e segurança de dados dos usuários."
     },
@@ -605,6 +605,152 @@
     }
   ],
   "relacionados": ["erro-login", "primeiros-passos", "esqueci-senha"]
+},
+
+{
+  "id": "como-acessar-painel",
+  "titulo": "Como acessar o painel WiFire",
+  "categoria": "Base de Conhecimento",
+  "categoriaId": "base-conhecimento",
+  "resumo": "Veja como acessar o painel WiFire e iniciar o gerenciamento do ambiente.",
+  "atualizado": "há 3 dias",
+  "tempoLeitura": "3 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "O painel WiFire é o ambiente onde são realizadas as principais configurações da plataforma, incluindo hotspot, autenticação, campanhas e relatórios.",
+    "antesDeComecar": [
+      "Tenha um usuário ativo.",
+      "Confirme o endereço de acesso ao painel.",
+      "Verifique se possui permissão para acessar o ambiente."
+    ],
+    "passoAPasso": [
+      "Acesse o endereço do painel WiFire.",
+      "Informe seu e-mail e senha.",
+      "Selecione o ambiente desejado.",
+      "Navegue pelos menus disponíveis conforme sua permissão."
+    ],
+    "dica": "Caso não encontre algum menu, verifique se seu usuário possui as permissões necessárias.",
+    "proximosPassos": "Após acessar o painel, revise as configurações iniciais do estabelecimento."
+  },
+  "faq": [
+    {
+      "pergunta": "Não vejo todos os menus no painel.",
+      "resposta": "Isso pode ocorrer por limitação de permissão do usuário. Consulte o administrador responsável."
+    }
+  ],
+  "relacionados": ["primeiros-passos", "login-social", "relatorios-acesso"]
+},
+{
+  "id": "entendendo-ambientes",
+  "titulo": "Entendendo ambientes e estabelecimentos",
+  "categoria": "Base de Conhecimento",
+  "categoriaId": "base-conhecimento",
+  "resumo": "Entenda a diferença entre ambientes, estabelecimentos e grupos dentro da plataforma.",
+  "atualizado": "há 1 semana",
+  "tempoLeitura": "4 min de leitura",
+  "popular": false,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "A organização por ambientes e estabelecimentos ajuda a separar configurações, acessos e relatórios dentro da plataforma WiFire.",
+    "antesDeComecar": [
+      "Tenha acesso ao painel WiFire.",
+      "Conheça quais unidades ou locais serão gerenciados.",
+      "Verifique se o usuário possui acesso ao grupo correto."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Identifique o grupo ou estabelecimento desejado.",
+      "Revise os ambientes vinculados.",
+      "Confira quais configurações são aplicadas em cada nível.",
+      "Utilize os filtros para localizar ambientes específicos."
+    ],
+    "dica": "Padronizar nomes de ambientes facilita muito a gestão e reduz confusão em relatórios.",
+    "proximosPassos": "Depois de entender a estrutura, revise permissões e relatórios por ambiente."
+  },
+  "faq": [
+    {
+      "pergunta": "Um grupo pode ter vários estabelecimentos?",
+      "resposta": "Sim. A estrutura pode variar conforme a operação e a forma como os ambientes foram cadastrados."
+    }
+  ],
+  "relacionados": ["primeiros-passos", "relatorios-acesso", "dashboard-marketing"]
+},
+
+{
+  "id": "politica-privacidade",
+  "titulo": "Como configurar a Política de Privacidade",
+  "categoria": "LGPD - Privacidade",
+  "categoriaId": "lgpd",
+  "resumo": "Saiba como manter a política de privacidade atualizada e disponível para os usuários.",
+  "atualizado": "há 4 dias",
+  "tempoLeitura": "4 min de leitura",
+  "popular": true,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "A Política de Privacidade informa aos usuários como seus dados são coletados, armazenados e utilizados durante o acesso à rede.",
+    "antesDeComecar": [
+      "Revise os dados coletados pelo portal.",
+      "Confirme as informações jurídicas do estabelecimento.",
+      "Tenha o texto da política atualizado."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Abra as configurações do Hotspot.",
+      "Localize a área de Política de Privacidade.",
+      "Atualize o conteúdo conforme necessário.",
+      "Salve as alterações.",
+      "Realize um teste no portal de acesso."
+    ],
+    "dica": "Revise a política sempre que houver mudanças na forma de coleta ou tratamento de dados.",
+    "proximosPassos": "Após atualizar a política, revise também os termos de uso e os métodos de autenticação."
+  },
+  "faq": [
+    {
+      "pergunta": "Posso personalizar a Política de Privacidade?",
+      "resposta": "Sim. Cada estabelecimento pode adaptar o conteúdo conforme sua necessidade e orientação jurídica."
+    }
+  ],
+  "relacionados": ["lgpd-login-social", "cpf", "primeiros-passos"]
+},
+{
+  "id": "retencao-dados",
+  "titulo": "Entenda a retenção de dados na plataforma",
+  "categoria": "LGPD - Privacidade",
+  "categoriaId": "lgpd",
+  "resumo": "Conheça como funciona a retenção de dados e boas práticas para manter a conformidade com a LGPD.",
+  "atualizado": "há 2 semanas",
+  "tempoLeitura": "5 min de leitura",
+  "popular": false,
+  "likes": 0,
+  "dislikes": 0,
+  "conteudo": {
+    "introducao": "A retenção de dados deve respeitar a finalidade da coleta e os prazos definidos pela legislação e pelas políticas internas do estabelecimento.",
+    "antesDeComecar": [
+      "Conheça a política de retenção da empresa.",
+      "Revise os dados armazenados.",
+      "Verifique obrigações legais aplicáveis."
+    ],
+    "passoAPasso": [
+      "Acesse o painel WiFire.",
+      "Revise os dados armazenados.",
+      "Verifique os prazos de retenção.",
+      "Avalie a necessidade de manter determinadas informações.",
+      "Atualize os procedimentos internos quando necessário."
+    ],
+    "dica": "Evite armazenar informações por tempo superior ao necessário para a finalidade definida.",
+    "proximosPassos": "Revise periodicamente os processos internos relacionados à privacidade e proteção de dados."
+  },
+  "faq": [
+    {
+      "pergunta": "Quem define o tempo de retenção dos dados?",
+      "resposta": "A definição depende das obrigações legais e das políticas adotadas pelo controlador dos dados."
+    }
+  ],
+  "relacionados": ["politica-privacidade", "lgpd-login-social", "cpf"]
 }
   ]
 }
