@@ -32,8 +32,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-console.log("Dados carregados com sucesso:", dados);
-
 renderizarResultadosBusca(dados);
 renderizarCategoria(dados);
 renderizarArtigo(dados);
@@ -85,8 +83,8 @@ function renderizarResultadosBusca(dados) {
     const listaResultados = document.getElementById("search-results-list");
 
     if (!listaResultados) {
-        return;
-    }
+    return;
+}
 
     const termo = pegarParametroUrl("q") || "Login Social";
     const resultados = buscarArtigos(dados.artigos, termo);
@@ -117,7 +115,8 @@ function renderizarResultadosBusca(dados) {
     </div>
 `;
 return;
-    }
+
+}
 
     const resultadosVisiveis = resultados.slice(0, quantidadeResultadosBusca);
     listaResultados.innerHTML = resultadosVisiveis.map((artigo) => {

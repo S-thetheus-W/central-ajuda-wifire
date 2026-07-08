@@ -661,7 +661,7 @@ main {
 }
 
 /* ============================= */
-/* RESPONSIVIDADE */
+/* RESPONSIVIDADE HOME */
 /* ============================= */
 
 @media (max-width: 1024px) {
@@ -678,7 +678,24 @@ main {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .hero-title {
+    font-size: 38px;
 }
+
+.hero-description {
+    font-size: 17px;
+}
+
+.articles-grid {
+    gap: 36px;
+}
+
+.footer-container {
+    flex-direction: column;
+}
+}
+
 
 @media (max-width: 768px) {
 
@@ -715,6 +732,101 @@ main {
     .support-users {
         flex-wrap: wrap;
     }
+
+    main {
+    padding-top: 82px;
+}
+
+.header-container {
+    height: 82px;
+    padding: 0 18px;
+}
+
+.logo {
+    height: 26px;
+}
+
+.hero-section {
+    min-height: auto;
+    padding: 48px 16px;
+}
+
+.hero-title {
+    font-size: 32px;
+    line-height: 1.15;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.search-input {
+    height: 62px;
+    padding-left: 52px;
+    padding-right: 20px;
+    font-size: 15px;
+}
+
+.search-icon {
+    top: 31px;
+}
+
+.search-button {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: 52px;
+}
+
+.topics-label {
+    width: 100%;
+    text-align: center;
+}
+
+.categories-section,
+.articles-section,
+.cta-section {
+    padding: 48px 0;
+}
+
+.section-title {
+    font-size: 28px;
+}
+
+.category-card {
+    padding: 22px;
+}
+
+.category-content h3 {
+    font-size: 22px;
+}
+
+.cta-box {
+    padding: 32px 22px;
+}
+
+.cta-content h2 {
+    font-size: 28px;
+}
+
+.support-user img {
+    width: 56px;
+    height: 56px;
+}
+
+.chat-button {
+    right: 18px;
+    bottom: 18px;
+    padding: 14px 20px;
+    font-size: 14px;
+}
 }
 
 
@@ -1110,6 +1222,47 @@ main {
     .category-sidebar {
         grid-template-columns: 1fr;
     }
+
+    .category-breadcrumb-section {
+    padding-top: 24px;
+}
+
+.category-hero-section {
+    padding: 16px 0 48px;
+}
+
+.category-hero-box {
+    border-radius: 18px;
+}
+
+.category-search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-search-input {
+    height: 60px;
+    padding-left: 52px;
+    padding-right: 20px;
+    font-size: 15px;
+}
+
+.category-search-icon {
+    top: 30px;
+}
+
+.category-content-section {
+    padding: 48px 0;
+}
+
+.category-articles-list {
+    gap: 14px;
+}
+
+.sidebar-box {
+    padding: 20px;
+}
 }
 
 /* Botão carregar mais */
@@ -1977,4 +2130,198 @@ main {
 
 .language-selector select:hover {
     color: #ff4f20;
+}
+
+/* ================================================= */
+/* RESPONSIVIDADE - ARTIGO */
+/* ================================================= */
+
+@media (max-width: 1024px) {
+    .article-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .article-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .article-support-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .article-page-section {
+        padding: 32px 0 56px;
+    }
+
+    .article-layout {
+        gap: 28px;
+        margin-top: 24px;
+    }
+
+    .article-header h1 {
+        font-size: 34px;
+        line-height: 1.15;
+    }
+
+    .article-header p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .article-meta {
+        gap: 12px;
+    }
+
+    .article-content-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .article-content-card h2 {
+        font-size: 24px;
+    }
+
+    .article-tip-box {
+        flex-direction: column;
+    }
+
+    .article-feedback-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 24px 20px;
+    }
+
+    .feedback-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .feedback-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .article-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .text-right {
+        text-align: left;
+    }
+
+    .article-support-box {
+        padding: 26px 20px;
+    }
+
+    .article-support-box button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .article-sidebar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .article-header h1 {
+        font-size: 30px;
+    }
+
+    .article-content-card {
+        padding: 22px 18px;
+    }
+
+    .article-content-card p,
+    .article-content-card li {
+        line-height: 1.75;
+    }
+}
+
+/* ================================================= */
+/* RESPONSIVIDADE - BUSCA */
+/* ================================================= */
+
+@media (max-width: 1024px) {
+    .search-results-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .search-page-section {
+        padding: 32px 0 56px;
+    }
+
+    .search-results-header h1 {
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    .search-results-header p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .search-results-bar {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .search-results-bar input {
+        width: 100%;
+        font-size: 15px;
+        padding: 8px 0;
+    }
+
+    .search-results-bar button {
+        width: 100%;
+    }
+
+    .search-result-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .search-result-top {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-result-top h2 {
+        font-size: 20px;
+    }
+
+    .search-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sidebar-box {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .search-results-header h1 {
+        font-size: 28px;
+    }
+
+    .search-result-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+    }
 }
