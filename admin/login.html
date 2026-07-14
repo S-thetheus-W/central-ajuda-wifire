@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Acesso Administrativo</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-login-page">
+
+    <main class="admin-login-layout">
+
+        <!-- Área institucional -->
+        <section class="admin-login-brand">
+
+            <a href="../index.html" class="admin-login-logo-link">
+                <img
+                    src="../imagens/logo prototipo.png"
+                    alt="Logo WiFire"
+                    class="admin-login-logo"
+                >
+            </a>
+
+            <div class="admin-login-brand-content">
+
+                <h1>WiFire Studio</h1>
+
+                <h2>Painel Administrativo</h2>
+
+                <p>
+                    Painel interno para gerenciamento da Base de Conhecimento WiFire.
+                </p>
+
+            </div>
+
+            <div class="admin-login-brand-footer">
+                <span>Uso exclusivo da equipe WiFire</span>
+                <small>WiFire Studio v1.0</small>
+            </div>
+
+        </section>
+
+        <!-- Área de acesso -->
+        <section class="admin-login-access">
+
+            <div class="admin-login-card">
+
+                <header class="admin-login-card-header">
+                    <h2>Acesso Administrativo</h2>
+
+                    <p>
+                        Entre com sua conta corporativa.
+                    </p>
+                </header>
+
+                <form id="admin-login-form" class="admin-login-form">
+
+                    <div class="admin-form-group">
+                        <label for="admin-email">
+                            E-mail corporativo
+                        </label>
+
+                        <div class="admin-input-wrapper">
+                            <span class="material-symbols-outlined">alternate_email</span>
+
+                            <input
+                                type="email"
+                                id="admin-email"
+                                name="email"
+                                placeholder="nome@empresa.com.br"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="admin-password">
+                            Senha
+                        </label>
+
+                        <div class="admin-input-wrapper">
+                            <span class="material-symbols-outlined">lock</span>
+
+                            <input
+                                type="password"
+                                id="admin-password"
+                                name="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="admin-login-button"
+                    >
+                        Entrar
+                    </button>
+
+                    <p
+                        id="admin-login-message"
+                        class="admin-login-message"
+                        hidden
+                    ></p>
+
+                </form>
+
+                <footer class="admin-login-card-footer">
+                    Autenticação corporativa preparada para integração futura.
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

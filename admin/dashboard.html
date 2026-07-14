@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Dashboard</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand-link">
+                    <img
+    src="../imagens/logo prototipo.png"
+    alt="Logo WiFire"
+    class="admin-brand-logo"
+>
+
+                    <div class="admin-brand-text">
+                        <strong>WiFire</strong>
+                        <span>Studio</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Navegação administrativa">
+
+                <a href="dashboard.html" class="admin-nav-link active">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">article</span>
+                    <span>Artigos</span>
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">folder</span>
+                    <span>Categorias</span>
+                </a>
+
+                <a href="midias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">perm_media</span>
+                    <span>Biblioteca de mídia</span>
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Usuários</span>
+                </a>
+
+                <a href="configuracoes.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div>
+                        <span class="admin-topbar-eyebrow">WiFire Studio</span>
+                        <h1>Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-page-header">
+
+    <div>
+        <span class="admin-page-label">Visão geral</span>
+
+        <h2>Bem-vindo ao WiFire Studio</h2>
+
+        <p>
+            Gerencie os conteúdos da Central de Ajuda em um único ambiente.
+        </p>
+    </div>
+
+    <a href="artigo-editor.html" class="admin-primary-button">
+        <span class="material-symbols-outlined">add</span>
+        Novo artigo
+    </a>
+
+</section>
+
+                <section class="admin-dashboard">
+
+    <!-- Cards de resumo -->
+    <div class="admin-stats-grid">
+
+        <article class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <span class="material-symbols-outlined">article</span>
+            </div>
+
+            <div>
+                <span>Artigos publicados</span>
+                <strong id="dashboard-published-count">0</strong>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <span class="material-symbols-outlined">draft</span>
+            </div>
+
+            <div>
+                <span>Rascunhos</span>
+                <strong id="dashboard-drafts-count">0</strong>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <span class="material-symbols-outlined">folder</span>
+            </div>
+
+            <div>
+                <span>Categorias</span>
+                <strong id="dashboard-categories-count">0</strong>
+            </div>
+        </article>
+
+        <article class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <span class="material-symbols-outlined">visibility</span>
+            </div>
+
+            <div>
+                <span>Artigos públicos</span>
+                <strong id="dashboard-public-count">0</strong>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- Últimos artigos publicados -->
+    <section class="admin-dashboard-section">
+
+        <div class="admin-section-header">
+            <div>
+                <span class="admin-page-label">Conteúdos recentes</span>
+                <h3>Últimos artigos publicados</h3>
+            </div>
+
+            <a href="artigos.html" class="admin-secondary-link">
+                Ver todos os artigos
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+        </div>
+
+        <div class="admin-table-card">
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                            <th>Visibilidade</th>
+                            <th>Atualização</th>
+                            <th>Autor</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboard-recent-articles">
+                       <!-- Artigos carregados pelo JavaScript -->
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
