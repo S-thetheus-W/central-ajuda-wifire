@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Usuários</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand-link">
+
+                    <img
+                        src="../imagens/logo prototipo.png"
+                        alt="Logo WiFire"
+                        class="admin-brand-logo"
+                    >
+
+                    <div class="admin-brand-text">
+                        <strong>WiFire</strong>
+                        <span>Studio</span>
+                    </div>
+
+                </a>
+            </div>
+
+            <nav
+                class="admin-sidebar-nav"
+                aria-label="Navegação administrativa"
+            >
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">
+                        dashboard
+                    </span>
+
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">
+                        article
+                    </span>
+
+                    <span>Artigos</span>
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">
+                        folder
+                    </span>
+
+                    <span>Categorias</span>
+                </a>
+
+                <a href="midias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">
+                        perm_media
+                    </span>
+
+                    <span>Biblioteca de mídia</span>
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link active">
+                    <span class="material-symbols-outlined">
+                        group
+                    </span>
+
+                    <span>Usuários</span>
+                </a>
+
+                <a href="configuracoes.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">
+                        settings
+                    </span>
+
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+                    <span class="material-symbols-outlined">
+                        logout
+                    </span>
+
+                    Sair
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+                        <span class="material-symbols-outlined">
+                            menu
+                        </span>
+                    </button>
+
+                    <div>
+                        <span class="admin-topbar-eyebrow">
+                            WiFire Studio
+                        </span>
+
+                        <h1>Usuários</h1>
+                    </div>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+                        <span class="material-symbols-outlined">
+                            notifications
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-page-header">
+
+                    <div>
+                        <span class="admin-page-label">
+                            Controle de acesso
+                        </span>
+
+                        <h2>Gerenciamento de usuários</h2>
+
+                        <p>
+                            Gerencie quem possui acesso ao WiFire Studio e
+                            defina as permissões de cada usuário.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="admin-primary-button"
+                        id="admin-new-user-button"
+                    >
+                        <span class="material-symbols-outlined">
+                            person_add
+                        </span>
+
+                        Novo usuário
+                    </button>
+
+                </section>
+
+                <section class="admin-users-section">
+
+                    <!-- RESUMO -->
+                    <div class="admin-user-stats-grid">
+
+                        <article class="admin-user-stat-card">
+
+                            <span class="admin-user-stat-label">
+                                Usuários ativos
+                            </span>
+
+                            <strong id="admin-active-users-total">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article class="admin-user-stat-card">
+
+                            <span class="admin-user-stat-label">
+                                Usuários desativados
+                            </span>
+
+                            <strong id="admin-inactive-users-total">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article class="admin-user-stat-card">
+
+                            <span class="admin-user-stat-label">
+                                Gestores
+                            </span>
+
+                            <strong id="admin-managers-total">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article class="admin-user-stat-card">
+
+                            <span class="admin-user-stat-label">
+                                Membros
+                            </span>
+
+                            <strong id="admin-members-total">
+                                0
+                            </strong>
+
+                        </article>
+
+                    </div>
+
+                    <!-- FERRAMENTAS -->
+                    <div class="admin-users-toolbar">
+
+                        <div class="admin-search-box">
+
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+
+                            <input
+                                type="search"
+                                id="admin-users-search"
+                                placeholder="Pesquisar por nome ou e-mail"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <div class="admin-users-filters">
+
+                            <select
+                                id="admin-users-status-filter"
+                                aria-label="Filtrar usuários"
+                            >
+                                <option value="">
+                                    Todos os usuários
+                                </option>
+
+                                <option value="ativo">
+                                    Ativos
+                                </option>
+
+                                <option value="desativado">
+                                    Desativados
+                                </option>
+                            </select>
+
+                            <select
+                                id="admin-users-role-filter"
+                                aria-label="Filtrar por role"
+                            >
+                                <option value="">
+                                    Todas as roles
+                                </option>
+
+                                <option value="gestor">
+                                    Gestores
+                                </option>
+
+                                <option value="membro">
+                                    Membros
+                                </option>
+                            </select>
+
+                            <select
+                                id="admin-users-permission-filter"
+                                aria-label="Filtrar por permissão"
+                            >
+                                <option value="">
+                                    Todas as permissões
+                                </option>
+
+                                <option value="administrador">
+                                    Administradores
+                                </option>
+
+                                <option value="editor">
+                                    Editores
+                                </option>
+
+                                <option value="revisor">
+                                    Revisores
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TABELA -->
+                    <div class="admin-table-card">
+
+                        <div class="admin-table-wrapper">
+
+                            <table class="admin-table admin-users-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>E-mail corporativo</th>
+                                        <th>Role</th>
+                                        <th>Permissão</th>
+                                        <th>Status</th>
+                                        <th>Criado em</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="admin-users-list">
+                                    <!-- Usuários carregados pelo JavaScript -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div
+                            class="admin-users-empty"
+                            id="admin-users-empty"
+                            hidden
+                        >
+                            <span class="material-symbols-outlined">
+                                group_off
+                            </span>
+
+                            <h3>Nenhum usuário encontrado</h3>
+
+                            <p>
+                                Não existem usuários correspondentes aos
+                                filtros utilizados.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE USUÁRIO -->
+    <div
+        class="admin-modal-backdrop"
+        id="admin-user-modal"
+        hidden
+    >
+
+        <section
+            class="admin-modal admin-user-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-user-modal-title"
+        >
+
+            <header class="admin-modal-header">
+
+                <div>
+                    <span class="admin-page-label">
+                        Controle de acesso
+                    </span>
+
+                    <h2 id="admin-user-modal-title">
+                        Novo usuário
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="admin-modal-close-button"
+                    id="admin-user-modal-close"
+                    aria-label="Fechar modal"
+                >
+                    <span class="material-symbols-outlined">
+                        close
+                    </span>
+                </button>
+
+            </header>
+
+            <form
+                class="admin-user-form"
+                id="admin-user-form"
+            >
+
+                <input
+                    type="hidden"
+                    id="admin-user-id"
+                >
+
+                <div class="admin-user-form-grid">
+
+                    <div class="admin-form-group">
+
+                        <label for="admin-user-name">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="admin-user-name"
+                            placeholder="Ex.: Matheus Oliveira"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="admin-form-group">
+
+                        <label for="admin-user-email">
+                            E-mail corporativo
+                        </label>
+
+                        <input
+                            type="email"
+                            id="admin-user-email"
+                            placeholder="nome@wifire.me"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- ROLE -->
+                <fieldset class="admin-user-fieldset">
+
+                    <legend>Role</legend>
+
+                    <div class="admin-radio-group">
+
+                        <label class="admin-radio-option">
+
+                            <input
+                                type="radio"
+                                name="admin-user-role"
+                                value="membro"
+                                checked
+                            >
+
+                            <span>
+                                <strong>Membro</strong>
+                                <small>
+                                    Usuário integrante da equipe.
+                                </small>
+                            </span>
+
+                        </label>
+
+                        <label class="admin-radio-option">
+
+                            <input
+                                type="radio"
+                                name="admin-user-role"
+                                value="gestor"
+                            >
+
+                            <span>
+                                <strong>Gestor</strong>
+                                <small>
+                                    Responsável pela gestão da equipe.
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- PERMISSÃO -->
+                <fieldset class="admin-user-fieldset">
+
+                    <legend>Perfil de permissão</legend>
+
+                    <div class="admin-radio-group admin-permission-radio-group">
+
+                        <label class="admin-radio-option">
+
+                            <input
+                                type="radio"
+                                name="admin-user-permission"
+                                value="administrador"
+                            >
+
+                            <span>
+                                <strong>Administrador</strong>
+                                <small>
+                                    Acesso completo ao painel.
+                                </small>
+                            </span>
+
+                        </label>
+
+                        <label class="admin-radio-option">
+
+                            <input
+                                type="radio"
+                                name="admin-user-permission"
+                                value="editor"
+                                checked
+                            >
+
+                            <span>
+                                <strong>Editor</strong>
+                                <small>
+                                    Cria, edita e publica conteúdos.
+                                </small>
+                            </span>
+
+                        </label>
+
+                        <label class="admin-radio-option">
+
+                            <input
+                                type="radio"
+                                name="admin-user-permission"
+                                value="revisor"
+                            >
+
+                            <span>
+                                <strong>Revisor</strong>
+                                <small>
+                                    Visualiza e revisa conteúdos.
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- PERMISSÕES ESPECÍFICAS -->
+                <details class="admin-user-permissions-details">
+
+                    <summary>
+                        <span>
+                            Permissões específicas
+                        </span>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </summary>
+
+                    <div class="admin-user-permissions-content">
+
+                        <section class="admin-permission-section">
+
+                            <div>
+                                <h3>Artigos</h3>
+
+                                <p>
+                                    Controle das ações relacionadas aos
+                                    conteúdos da Central.
+                                </p>
+                            </div>
+
+                            <div class="admin-permission-options">
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="artigos_visualizar"
+                                        checked
+                                    >
+
+                                    Visualizar artigos
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="artigos_criar"
+                                        checked
+                                    >
+
+                                    Criar artigos
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="artigos_editar"
+                                        checked
+                                    >
+
+                                    Editar artigos
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="artigos_publicar"
+                                        checked
+                                    >
+
+                                    Publicar e suspender artigos
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="artigos_excluir"
+                                    >
+
+                                    Excluir artigos
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                        <section class="admin-permission-section">
+
+                            <div>
+                                <h3>Categorias</h3>
+
+                                <p>
+                                    Controle da estrutura de organização dos
+                                    artigos.
+                                </p>
+                            </div>
+
+                            <div class="admin-permission-options">
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="categorias_visualizar"
+                                        checked
+                                    >
+
+                                    Visualizar categorias
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="categorias_editar"
+                                    >
+
+                                    Criar e editar categorias
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="categorias_excluir"
+                                    >
+
+                                    Excluir categorias
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                        <section class="admin-permission-section">
+
+                            <div>
+                                <h3>Administração</h3>
+
+                                <p>
+                                    Acesso às áreas administrativas do
+                                    WiFire Studio.
+                                </p>
+                            </div>
+
+                            <div class="admin-permission-options">
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="usuarios_gerenciar"
+                                    >
+
+                                    Gerenciar usuários
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        value="configuracoes_alterar"
+                                    >
+
+                                    Alterar configurações
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </details>
+
+                <div
+                    class="admin-editor-message"
+                    id="admin-user-message"
+                    hidden
+                ></div>
+
+                <footer class="admin-modal-footer">
+
+                    <button
+                        type="button"
+                        class="admin-secondary-button"
+                        id="admin-user-cancel-button"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="admin-primary-button"
+                    >
+                        <span class="material-symbols-outlined">
+                            save
+                        </span>
+
+                        Salvar usuário
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

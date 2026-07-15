@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Categorias</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand-link">
+                    <img
+                        src="../imagens/logo prototipo.png"
+                        alt="Logo WiFire"
+                        class="admin-brand-logo"
+                    >
+
+                    <div class="admin-brand-text">
+                        <strong>WiFire</strong>
+                        <span>Studio</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Navegação administrativa">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">article</span>
+                    <span>Artigos</span>
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link active">
+                    <span class="material-symbols-outlined">folder</span>
+                    <span>Categorias</span>
+                </a>
+
+                <a href="midias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">perm_media</span>
+                    <span>Biblioteca de mídia</span>
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Usuários</span>
+                </a>
+
+                <a href="configuracoes.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div>
+                        <span class="admin-topbar-eyebrow">
+                            WiFire Studio
+                        </span>
+
+                        <h1>Categorias</h1>
+                    </div>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+                        <span class="material-symbols-outlined">
+                            notifications
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-page-header">
+
+                    <div>
+                        <span class="admin-page-label">
+                            Organização
+                        </span>
+
+                        <h2>Gerenciamento de categorias</h2>
+
+                        <p>
+                            Crie e organize as categorias utilizadas nos artigos
+                            da Central de Ajuda.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="admin-primary-button"
+                        id="admin-new-category-button"
+                    >
+                        <span class="material-symbols-outlined">
+                            add
+                        </span>
+
+                        Nova categoria
+                    </button>
+
+                </section>
+
+                <section class="admin-categories-section">
+
+                    <!-- Resumo -->
+                    <div class="admin-category-stats-grid">
+
+                        <article class="admin-category-stat-card">
+
+                            <div class="admin-category-stat-icon">
+                                <span class="material-symbols-outlined">
+                                    folder
+                                </span>
+                            </div>
+
+                            <div>
+                                <span>Total de categorias</span>
+
+                                <strong id="admin-categories-total">
+                                    0
+                                </strong>
+                            </div>
+
+                        </article>
+
+                        <article class="admin-category-stat-card">
+
+                            <div class="admin-category-stat-icon">
+                                <span class="material-symbols-outlined">
+                                    article
+                                </span>
+                            </div>
+
+                            <div>
+                                <span>Artigos organizados</span>
+
+                                <strong id="admin-categories-articles-total">
+                                    0
+                                </strong>
+                            </div>
+
+                        </article>
+
+                        <article class="admin-category-stat-card">
+
+                            <div class="admin-category-stat-icon">
+                                <span class="material-symbols-outlined">
+                                    inventory_2
+                                </span>
+                            </div>
+
+                            <div>
+                                <span>Categorias vazias</span>
+
+                                <strong id="admin-empty-categories-total">
+                                    0
+                                </strong>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- Busca -->
+                    <div class="admin-categories-toolbar">
+
+                        <div class="admin-search-box">
+
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+
+                            <input
+                                type="search"
+                                id="admin-categories-search"
+                                placeholder="Pesquisar categorias"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Tabela -->
+                    <div class="admin-table-card">
+
+                        <div class="admin-table-wrapper">
+
+                            <table class="admin-table admin-categories-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Categoria</th>
+                                        <th>Descrição</th>
+                                        <th>Ícone</th>
+                                        <th>Artigos</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="admin-categories-list">
+                                    <!-- Categorias carregadas pelo JavaScript -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div
+                            class="admin-table-empty"
+                            id="admin-categories-empty"
+                            hidden
+                        >
+                            Nenhuma categoria encontrada.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CATEGORIA -->
+    <div
+        class="admin-modal-backdrop"
+        id="admin-category-modal"
+        hidden
+    >
+
+        <section
+            class="admin-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-category-modal-title"
+        >
+
+            <header class="admin-modal-header">
+
+                <div>
+                    <span class="admin-page-label">
+                        Organização
+                    </span>
+
+                    <h2 id="admin-category-modal-title">
+                        Nova categoria
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="admin-modal-close-button"
+                    id="admin-category-modal-close"
+                    aria-label="Fechar modal"
+                >
+                    <span class="material-symbols-outlined">
+                        close
+                    </span>
+                </button>
+
+            </header>
+
+            <form
+                class="admin-category-form"
+                id="admin-category-form"
+            >
+
+                <input
+                    type="hidden"
+                    id="admin-category-id"
+                >
+
+                <div class="admin-form-group">
+
+                    <label for="admin-category-name">
+                        Nome da categoria
+                    </label>
+
+                    <input
+                        type="text"
+                        id="admin-category-name"
+                        placeholder="Ex.: Gestão Hotspot"
+                        required
+                    >
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="admin-category-description">
+                        Descrição
+                    </label>
+
+                    <textarea
+                        id="admin-category-description"
+                        rows="4"
+                        placeholder="Explique quais conteúdos pertencem a esta categoria."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="admin-category-icon">
+                        Ícone
+                    </label>
+
+                    <div class="admin-category-icon-field">
+
+    <input
+        type="text"
+        id="admin-category-icon"
+        placeholder="Ex.: folder, lock, router"
+        required
+        readonly
+    >
+
+    <button
+        type="button"
+        class="admin-category-icon-preview"
+        id="admin-category-icon-picker-button"
+        aria-label="Escolher ícone"
+    >
+        <span
+            class="material-symbols-outlined"
+            id="admin-category-icon-preview-symbol"
+        >
+            folder
+        </span>
+    </button>
+
+</div>
+
+<div
+    class="admin-icon-picker"
+    id="admin-icon-picker"
+    hidden
+>
+    <div class="admin-icon-picker-search">
+        <span class="material-symbols-outlined">search</span>
+
+        <input
+            type="search"
+            id="admin-icon-picker-search"
+            placeholder="Pesquisar ícones"
+            autocomplete="off"
+        >
+    </div>
+
+    <div
+        class="admin-icon-picker-grid"
+        id="admin-icon-picker-grid"
+    ></div>
+</div>
+
+                    <small>
+                        Utilize o nome de um ícone do Material Symbols.
+                    </small>
+
+                </div>
+
+                <div
+                    class="admin-editor-message"
+                    id="admin-category-message"
+                    hidden
+                ></div>
+
+                <footer class="admin-modal-footer">
+
+                    <button
+                        type="button"
+                        class="admin-secondary-button"
+                        id="admin-category-cancel-button"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="admin-primary-button"
+                    >
+                        <span class="material-symbols-outlined">
+                            save
+                        </span>
+
+                        Salvar categoria
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

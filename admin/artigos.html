@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Artigos</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand-link">
+                    <img
+                        src="../imagens/logo prototipo.png"
+                        alt="Logo WiFire"
+                        class="admin-brand-logo"
+                    >
+
+                    <div class="admin-brand-text">
+                        <strong>WiFire</strong>
+                        <span>Studio</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Navegação administrativa">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link active">
+                    <span class="material-symbols-outlined">article</span>
+                    <span>Artigos</span>
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">folder</span>
+                    <span>Categorias</span>
+                </a>
+
+                <a href="midias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">perm_media</span>
+                    <span>Biblioteca de mídia</span>
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Usuários</span>
+                </a>
+
+                <a href="configuracoes.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div>
+                        <span class="admin-topbar-eyebrow">WiFire Studio</span>
+                        <h1>Artigos</h1>
+                    </div>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-page-header">
+
+                    <div>
+                        <span class="admin-page-label">
+                            Central de Ajuda
+                        </span>
+
+                        <h2>Gerenciamento de artigos</h2>
+
+                        <p>
+                            Crie, organize, publique e gerencie os conteúdos da Central de Ajuda.
+                        </p>
+                    </div>
+
+                    <a href="artigo-editor.html" class="admin-primary-button">
+                        <span class="material-symbols-outlined">add</span>
+                        Novo artigo
+                    </a>
+
+                </section>
+
+                <!-- Área temporária -->
+                <section class="admin-articles-section">
+
+    <!-- Barra de ferramentas -->
+    <div class="admin-articles-toolbar">
+
+        <div class="admin-search-box">
+            <span class="material-symbols-outlined">search</span>
+
+            <input
+                type="search"
+                id="admin-articles-search"
+                placeholder="Pesquisar artigos"
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="admin-articles-filters">
+
+            <select id="admin-filter-status" aria-label="Filtrar por status">
+                <option value="">Todos os status</option>
+                <option value="publicado">Publicado</option>
+                <option value="rascunho">Rascunho</option>
+                <option value="suspenso">Suspenso</option>
+            </select>
+
+            <select id="admin-filter-visibility" aria-label="Filtrar por visibilidade">
+                <option value="">Todas as visibilidades</option>
+                <option value="publico">Público</option>
+                <option value="interno">Interno</option>
+                <option value="privado">Privado</option>
+            </select>
+
+            <select id="admin-filter-category" aria-label="Filtrar por categoria">
+                <option value="">Todas as categorias</option>
+            </select>
+
+        </div>
+
+        <div class="admin-articles-actions">
+
+            <button
+                type="button"
+                class="admin-options-button"
+                id="admin-options-button"
+            >
+                Opções
+                <span class="material-symbols-outlined">expand_more</span>
+            </button>
+
+            <div
+    class="admin-options-menu"
+    id="admin-options-menu"
+    hidden
+>
+    <button type="button" data-option="publish">
+        Publicar artigos selecionados
+    </button>
+
+    <button type="button" data-option="suspend">
+        Suspender artigos selecionados
+    </button>
+
+    <button type="button" data-option="draft">
+        Transformar em rascunhos
+    </button>
+
+    <button type="button" data-option="maintenance">
+        Manutenção coletiva
+    </button>
+
+    <div class="admin-options-divider"></div>
+
+    <button type="button" data-option="import">
+        Importar artigos
+    </button>
+
+    <button type="button" data-option="export-excel">
+        Exportar para Excel
+    </button>
+
+    <button type="button" data-option="export-csv">
+        Exportar para CSV
+    </button>
+</div>
+
+        </div>
+
+    </div>
+
+    <!-- Barra de seleção múltipla -->
+    <div
+        class="admin-bulk-actions"
+        id="admin-bulk-actions"
+        hidden
+    >
+        <span>
+            <strong id="admin-selected-count">0</strong>
+            artigo(s) selecionado(s)
+        </span>
+
+        <div class="admin-bulk-buttons">
+
+            <button type="button" data-action="publish">
+                Publicar
+            </button>
+
+            <button type="button" data-action="draft">
+                Transformar em rascunho
+            </button>
+
+            <button type="button" data-action="suspend">
+                Suspender
+            </button>
+
+            <button type="button" data-action="delete">
+                Excluir
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Tabela -->
+    <div class="admin-table-card">
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table admin-articles-table">
+
+                <thead>
+                    <tr>
+                        <th>
+                            <input
+                                type="checkbox"
+                                id="admin-select-all"
+                                aria-label="Selecionar todos os artigos"
+                            >
+                        </th>
+
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Criação</th>
+                        <th>Atualização</th>
+                        <th>Status</th>
+                        <th>Visibilidade</th>
+                        <th>Categoria</th>
+                        <th>Idioma</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-articles-list">
+                    <!-- Artigos carregados pelo JavaScript -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="admin-infinite-loader" id="admin-infinite-loader">
+            <span class="material-symbols-outlined">progress_activity</span>
+            <p>Carregando artigos...</p>
+        </div>
+
+        <div
+            class="admin-list-end"
+            id="admin-list-end"
+            hidden
+        >
+            Você chegou ao fim dos artigos.
+        </div>
+
+    </div>
+
+</section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

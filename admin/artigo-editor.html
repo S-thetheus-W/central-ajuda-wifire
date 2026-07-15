@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiFire Studio - Editor de Artigos</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+    rel="stylesheet"
+    href="https://cdn.ckeditor.com/ckeditor5/48.3.1/ckeditor5.css"
+>
+
+<script src="https://cdn.ckeditor.com/ckeditor5/48.3.1/ckeditor5.umd.js"></script>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand-link">
+                    <img
+                        src="../imagens/logo prototipo.png"
+                        alt="Logo WiFire"
+                        class="admin-brand-logo"
+                    >
+
+                    <div class="admin-brand-text">
+                        <strong>WiFire</strong>
+                        <span>Studio</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Navegação administrativa">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link active">
+                    <span class="material-symbols-outlined">article</span>
+                    <span>Artigos</span>
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">folder</span>
+                    <span>Categorias</span>
+                </a>
+
+                <a href="midias.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">perm_media</span>
+                    <span>Biblioteca de mídia</span>
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Usuários</span>
+                </a>
+
+                <a href="configuracoes.html" class="admin-nav-link">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Configurações</span>
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div>
+                        <span class="admin-topbar-eyebrow">WiFire Studio</span>
+                        <h1>Editor de artigo</h1>
+                    </div>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-editor-header">
+
+                    <div>
+                        <span class="admin-page-label">
+                            Conteúdo
+                        </span>
+
+                        <h2>Novo artigo</h2>
+
+                        <p>
+                            Preencha as informações abaixo para criar um conteúdo na Central de Ajuda.
+                        </p>
+                    </div>
+
+                    <div class="admin-editor-header-actions">
+
+                        <a
+                            href="artigos.html"
+                            class="admin-secondary-button"
+                        >
+                            Cancelar
+                        </a>
+
+                        <button
+                            type="button"
+                            class="admin-preview-button"
+                            id="admin-preview-button"
+                        >
+                            <span class="material-symbols-outlined">visibility</span>
+                            Visualizar
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-draft-button"
+                            id="admin-save-draft-button"
+                        >
+                            Salvar rascunho
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-primary-button"
+                            id="admin-publish-button"
+                        >
+                            <span class="material-symbols-outlined">publish</span>
+                            Publicar
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <form
+                    id="admin-article-form"
+                    class="admin-editor-layout"
+                >
+
+                <div
+    id="admin-editor-message"
+    class="admin-editor-message"
+    hidden
+></div>
+
+                    <!-- CONTEÚDO PRINCIPAL -->
+                    <section class="admin-editor-main">
+
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">description</span>
+
+                                    <div>
+                                        <h3>Informações principais</h3>
+                                        <p>
+                                            Defina o título, resumo e conteúdo do artigo.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-editor-fields">
+
+                                <div class="admin-form-group">
+                                    <label for="article-title">
+                                        Título do artigo
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="article-title"
+                                        name="titulo"
+                                        placeholder="Ex.: Como configurar Login Social"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-summary">
+                                        Resumo
+                                    </label>
+
+                                    <textarea
+                                        id="article-summary"
+                                        name="resumo"
+                                        rows="3"
+                                        placeholder="Escreva uma descrição curta sobre o conteúdo."
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <div class="admin-form-group">
+    <label for="article-content-editor">
+        Conteúdo do artigo
+    </label>
+
+    <div
+        id="article-content-editor"
+        name="conteudoHtml"
+        placeholder="Digite o conteúdo completo do artigo."
+    ></div>
+</div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-introduction">
+                                        Introdução
+                                    </label>
+
+                                    <textarea
+                                        id="article-introduction"
+                                        name="introducao"
+                                        rows="6"
+                                        placeholder="Apresente o objetivo do artigo e o contexto inicial."
+                                    ></textarea>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <!-- ANTES DE COMEÇAR -->
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">checklist</span>
+
+                                    <div>
+                                        <h3>Antes de começar</h3>
+                                        <p>
+                                            Liste os requisitos ou informações necessárias.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="admin-inline-add-button"
+                                    id="add-prerequisite-button"
+                                >
+                                    <span class="material-symbols-outlined">add</span>
+                                    Adicionar item
+                                </button>
+                            </div>
+
+                            <div
+                                class="admin-dynamic-list"
+                                id="prerequisites-list"
+                            >
+                                <div class="admin-dynamic-item">
+                                    <span class="admin-dynamic-index">1</span>
+
+                                    <input
+                                        type="text"
+                                        placeholder="Digite um requisito"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="admin-remove-item-button"
+                                        aria-label="Remover item"
+                                    >
+                                        <span class="material-symbols-outlined">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </article>
+
+                        <!-- PASSO A PASSO -->
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">format_list_numbered</span>
+
+                                    <div>
+                                        <h3>Passo a passo</h3>
+                                        <p>
+                                            Organize as instruções na ordem em que devem ser executadas.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="admin-inline-add-button"
+                                    id="add-step-button"
+                                >
+                                    <span class="material-symbols-outlined">add</span>
+                                    Adicionar passo
+                                </button>
+                            </div>
+
+                            <div
+                                class="admin-dynamic-list"
+                                id="steps-list"
+                            >
+                                <div class="admin-dynamic-item">
+                                    <span class="admin-dynamic-index">1</span>
+
+                                    <textarea
+                                        rows="2"
+                                        placeholder="Descreva o passo"
+                                    ></textarea>
+
+                                    <button
+                                        type="button"
+                                        class="admin-remove-item-button"
+                                        aria-label="Remover passo"
+                                    >
+                                        <span class="material-symbols-outlined">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </article>
+
+                        <!-- DICA -->
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">lightbulb</span>
+
+                                    <div>
+                                        <h3>Dica</h3>
+                                        <p>
+                                            Inclua uma recomendação complementar ao conteúdo.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-editor-fields">
+                                <div class="admin-form-group">
+                                    <label for="article-tip">
+                                        Texto da dica
+                                    </label>
+
+                                    <textarea
+                                        id="article-tip"
+                                        name="dica"
+                                        rows="4"
+                                        placeholder="Insira uma dica útil para o usuário."
+                                    ></textarea>
+                                </div>
+                            </div>
+
+                        </article>
+
+                        <!-- FAQ -->
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">quiz</span>
+
+                                    <div>
+                                        <h3>Perguntas frequentes</h3>
+                                        <p>
+                                            Adicione dúvidas comuns e suas respectivas respostas.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="admin-inline-add-button"
+                                    id="add-faq-button"
+                                >
+                                    <span class="material-symbols-outlined">add</span>
+                                    Nova pergunta
+                                </button>
+                            </div>
+
+                            <div
+                                class="admin-faq-editor-list"
+                                id="faq-editor-list"
+                            >
+                                <div class="admin-faq-editor-item">
+
+                                    <div class="admin-form-group">
+                                        <label>
+                                            Pergunta
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            placeholder="Digite a pergunta"
+                                        >
+                                    </div>
+
+                                    <div class="admin-form-group">
+                                        <label>
+                                            Resposta
+                                        </label>
+
+                                        <textarea
+                                            rows="4"
+                                            placeholder="Digite a resposta"
+                                        ></textarea>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        class="admin-remove-faq-button"
+                                    >
+                                        <span class="material-symbols-outlined">delete</span>
+                                        Remover pergunta
+                                    </button>
+
+                                </div>
+                            </div>
+
+                        </article>
+
+                        <!-- PRÓXIMOS PASSOS -->
+                        <article class="admin-editor-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+
+                                    <div>
+                                        <h3>Próximos passos</h3>
+                                        <p>
+                                            Oriente o usuário sobre o que fazer depois.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-editor-fields">
+                                <div class="admin-form-group">
+                                    <label for="article-next-steps">
+                                        Texto dos próximos passos
+                                    </label>
+
+                                    <textarea
+                                        id="article-next-steps"
+                                        name="proximosPassos"
+                                        rows="4"
+                                        placeholder="Explique quais ações ou conteúdos devem ser consultados depois."
+                                    ></textarea>
+                                </div>
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- SIDEBAR DO EDITOR -->
+                    <aside class="admin-editor-sidebar">
+
+                        <section class="admin-editor-card admin-editor-sidebar-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">tune</span>
+
+                                    <div>
+                                        <h3>Publicação</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-editor-fields">
+
+                                <div class="admin-form-group">
+                                    <label for="article-category">
+                                        Categoria
+                                    </label>
+
+                                    <select
+                                        id="article-category"
+                                        name="categoria"
+                                    >
+                                        <option value="">
+                                            Selecione uma categoria
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-status">
+                                        Status
+                                    </label>
+
+                                    <select
+                                        id="article-status"
+                                        name="status"
+                                    >
+                                        <option value="rascunho">
+                                            Rascunho
+                                        </option>
+
+                                        <option value="publicado">
+                                            Publicado
+                                        </option>
+
+                                        <option value="suspenso">
+                                            Suspenso
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-visibility">
+                                        Visibilidade
+                                    </label>
+
+                                    <select
+                                        id="article-visibility"
+                                        name="visibilidade"
+                                    >
+                                        <option value="publico">
+                                            Público
+                                        </option>
+
+                                        <option value="interno">
+                                            Interno
+                                        </option>
+
+                                        <option value="privado">
+                                            Privado
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-language">
+                                        Idioma
+                                    </label>
+
+                                    <select
+                                        id="article-language"
+                                        name="idioma"
+                                    >
+                                        <option value="pt-BR">PT-BR</option>
+                                        <option value="en-US">EN</option>
+                                        <option value="es-ES">ES</option>
+                                    </select>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="article-reading-time">
+                                        Tempo de leitura
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="article-reading-time"
+                                        name="tempoLeitura"
+                                        placeholder="Ex.: 4 min de leitura"
+                                    >
+                                </div>
+
+                                <label class="admin-switch-field">
+                                    <input
+                                        type="checkbox"
+                                        id="article-popular"
+                                        name="popular"
+                                    >
+
+                                    <span class="admin-switch-control"></span>
+
+                                    <span>
+                                        Marcar como artigo popular
+                                    </span>
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                        <section class="admin-editor-card admin-editor-sidebar-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">link</span>
+
+                                    <div>
+                                        <h3>Artigos relacionados</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="article-related-search">
+                                    Buscar artigos
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="article-related-search"
+                                    placeholder="Digite o título"
+                                >
+                            </div>
+
+                            <div
+                                class="admin-related-editor-list"
+                                id="article-related-list"
+                            >
+                                <p class="admin-editor-empty-text">
+                                    Nenhum artigo relacionado selecionado.
+                                </p>
+                            </div>
+
+                        </section>
+
+                        <section class="admin-editor-card admin-editor-sidebar-card">
+
+                            <div class="admin-editor-card-header">
+                                <div>
+                                    <span class="material-symbols-outlined">search_insights</span>
+
+                                    <div>
+                                        <h3>SEO</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="admin-editor-fields">
+
+                                <div class="admin-form-group">
+                                    <label for="seo-title">
+                                        Título SEO
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="seo-title"
+                                        name="seoTitulo"
+                                        placeholder="Título exibido nos mecanismos de busca"
+                                    >
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="seo-description">
+                                        Meta descrição
+                                    </label>
+
+                                    <textarea
+                                        id="seo-description"
+                                        name="seoDescricao"
+                                        rows="4"
+                                        placeholder="Descrição exibida abaixo do título no Google"
+                                    ></textarea>
+                                </div>
+
+                                <div class="admin-form-group">
+                                    <label for="seo-slug">
+                                        Slug da URL
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="seo-slug"
+                                        name="seoSlug"
+                                        placeholder="como-configurar-login-social"
+                                    >
+                                </div>
+
+                                <label class="admin-switch-field">
+                                    <input
+                                        type="checkbox"
+                                        id="seo-index"
+                                        name="seoIndex"
+                                        checked
+                                    >
+
+                                    <span class="admin-switch-control"></span>
+
+                                    <span>
+                                        Permitir indexação
+                                    </span>
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                    </aside>
+
+                </form>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

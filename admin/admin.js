@@ -65,6 +65,10 @@ async function carregarDadosDashboard() {
         renderizarResumoDashboard(dados);
         renderizarArtigosRecentesDashboard(dados);
 
+        const artigosExcluidos = JSON.parse(
+    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+);
+
     } catch (erro) {
         console.error("Erro ao carregar o Dashboard:", erro);
 
@@ -179,3 +183,3129 @@ function renderizarArtigosRecentesDashboard(dados) {
 }
 
 carregarDadosDashboard();
+
+/* ===================================================
+   GESTÃO DE ARTIGOS
+=================================================== */
+
+let adminArticlesData = [];
+let adminArticlesFiltered = [];
+let adminArticlesVisibleCount = 10;
+
+async function carregarArtigosAdmin() {
+    const articlesList = document.getElementById("admin-articles-list");
+
+    if (!articlesList) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch("../data/artigos.json");
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar os artigos.");
+        }
+
+        const dados = await resposta.json();
+
+const artigosLocais = JSON.parse(
+    localStorage.getItem("wifire-studio-artigos") || "[]"
+);
+
+const artigosExcluidos = JSON.parse(
+    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+);
+
+const artigosJson = dados.artigos
+    .filter((artigo) => !artigosExcluidos.includes(artigo.id))
+    .map((artigo, index) => ({
+        ...artigo,
+        autor: artigo.autor || "Equipe WiFire",
+        criadoEm: artigo.criadoEm || artigo.atualizado,
+        status: artigo.status || "publicado",
+        visibilidade: artigo.visibilidade || "publico",
+        idioma: artigo.idioma || "PT-BR",
+        ordemOriginal: index
+    }));
+
+const artigosMesclados = [...artigosJson];
+
+artigosLocais.forEach((artigoLocal) => {
+    const indiceExistente = artigosMesclados.findIndex(
+        (artigo) => artigo.id === artigoLocal.id
+    );
+
+    const categoriaEncontrada = dados.categorias.find(
+        (categoria) => categoria.id === artigoLocal.categoriaId
+    );
+
+    const artigoPreparado = {
+        ...artigoLocal,
+        categoria:
+            categoriaEncontrada?.nome ||
+            artigoLocal.categoria ||
+            "Categoria não definida",
+        autor: artigoLocal.autor || "Matheus Oliveira",
+        criadoEm: artigoLocal.criadoEm || "Agora",
+        atualizado: artigoLocal.atualizado || "agora",
+        idioma: artigoLocal.idioma || "PT-BR"
+    };
+
+    if (indiceExistente >= 0) {
+        artigosMesclados[indiceExistente] = {
+            ...artigosMesclados[indiceExistente],
+            ...artigoPreparado
+        };
+    } else {
+        artigosMesclados.unshift(artigoPreparado);
+    }
+});
+
+adminArticlesData = artigosMesclados;
+
+        adminArticlesFiltered = [...adminArticlesData];
+
+        preencherFiltroCategorias(dados.categorias);
+        inicializarFiltrosArtigos();
+        renderizarArtigosAdmin();
+
+    } catch (erro) {
+        console.error("Erro ao carregar artigos no painel:", erro);
+
+        articlesList.innerHTML = `
+            <tr>
+                <td colspan="10" class="admin-table-empty">
+                    Não foi possível carregar os artigos.
+                </td>
+            </tr>
+        `;
+
+        esconderLoaderArtigos();
+    }
+}
+
+function preencherFiltroCategorias(categorias) {
+    const categoryFilter = document.getElementById("admin-filter-category");
+
+    if (!categoryFilter) {
+        return;
+    }
+
+    categoryFilter.innerHTML = `
+        <option value="">Todas as categorias</option>
+
+        ${categorias
+            .map(
+                (categoria) => `
+                    <option value="${categoria.id}">
+                        ${categoria.nome}
+                    </option>
+                `
+            )
+            .join("")}
+    `;
+}
+
+function inicializarFiltrosArtigos() {
+    const searchInput = document.getElementById("admin-articles-search");
+    const statusFilter = document.getElementById("admin-filter-status");
+    const visibilityFilter = document.getElementById(
+        "admin-filter-visibility"
+    );
+    const categoryFilter = document.getElementById(
+        "admin-filter-category"
+    );
+
+    const aplicarFiltros = () => {
+        const termo = searchInput
+            ? normalizarTextoAdmin(searchInput.value.trim())
+            : "";
+
+        const status = statusFilter ? statusFilter.value : "";
+        const visibilidade = visibilityFilter
+            ? visibilityFilter.value
+            : "";
+        const categoria = categoryFilter ? categoryFilter.value : "";
+
+        adminArticlesFiltered = adminArticlesData.filter((artigo) => {
+            const textoCompleto = normalizarTextoAdmin(`
+                ${artigo.titulo}
+                ${artigo.resumo}
+                ${artigo.categoria}
+                ${artigo.autor}
+            `);
+
+            const correspondeBusca =
+                !termo || textoCompleto.includes(termo);
+
+            const correspondeStatus =
+                !status || artigo.status === status;
+
+            const correspondeVisibilidade =
+                !visibilidade ||
+                artigo.visibilidade === visibilidade;
+
+            const correspondeCategoria =
+                !categoria || artigo.categoriaId === categoria;
+
+            return (
+                correspondeBusca &&
+                correspondeStatus &&
+                correspondeVisibilidade &&
+                correspondeCategoria
+            );
+        });
+
+        adminArticlesVisibleCount = 10;
+        renderizarArtigosAdmin();
+    };
+
+    if (searchInput) {
+        searchInput.addEventListener("input", aplicarFiltros);
+    }
+
+    if (statusFilter) {
+        statusFilter.addEventListener("change", aplicarFiltros);
+    }
+
+    if (visibilityFilter) {
+        visibilityFilter.addEventListener("change", aplicarFiltros);
+    }
+
+    if (categoryFilter) {
+        categoryFilter.addEventListener("change", aplicarFiltros);
+    }
+}
+
+function normalizarTextoAdmin(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+function renderizarArtigosAdmin() {
+    const articlesList = document.getElementById("admin-articles-list");
+    const listEnd = document.getElementById("admin-list-end");
+
+    if (!articlesList) {
+        return;
+    }
+
+    const artigosVisiveis = adminArticlesFiltered.slice(
+        0,
+        adminArticlesVisibleCount
+    );
+
+    if (artigosVisiveis.length === 0) {
+        articlesList.innerHTML = `
+            <tr>
+                <td colspan="10" class="admin-table-empty">
+                    Nenhum artigo encontrado.
+                </td>
+            </tr>
+        `;
+
+        esconderLoaderArtigos();
+
+        if (listEnd) {
+            listEnd.hidden = true;
+        }
+
+        return;
+    }
+
+    articlesList.innerHTML = artigosVisiveis
+        .map(
+            (artigo) => `
+                <tr>
+                    <td>
+                        <input
+                            type="checkbox"
+                            class="admin-article-checkbox"
+                            value="${artigo.id}"
+                            aria-label="Selecionar ${artigo.titulo}"
+                        >
+                    </td>
+
+                    <td>
+                        <a
+                            href="artigo-editor.html?id=${artigo.id}"
+                            class="admin-table-title"
+                        >
+                            ${artigo.titulo}
+                        </a>
+                    </td>
+
+                    <td>${artigo.autor}</td>
+                    <td>${artigo.criadoEm}</td>
+                    <td>${artigo.atualizado}</td>
+
+                    <td>
+    <span class="admin-status ${artigo.status}">
+        ${formatarStatusAdmin(artigo.status)}
+    </span>
+</td>
+
+<td>${formatarVisibilidadeAdmin(artigo.visibilidade)}</td>
+                    <td>${artigo.categoria}</td>
+                    <td>${artigo.idioma}</td>
+
+                    <td>
+                        <div class="admin-row-actions">
+
+                            <a
+                                href="../pages/artigo.html?id=${artigo.id}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Visualizar artigo"
+                            >
+                                <span class="material-symbols-outlined">
+                                    visibility
+                                </span>
+                            </a>
+
+                            <a
+                                href="artigo-editor.html?id=${artigo.id}"
+                                aria-label="Editar artigo"
+                            >
+                                <span class="material-symbols-outlined">
+                                    edit
+                                </span>
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+            `
+        )
+        .join("");
+
+            inicializarSelecaoArtigos();
+
+    const chegouAoFim =
+        adminArticlesVisibleCount >= adminArticlesFiltered.length;
+
+    const loader = document.getElementById("admin-infinite-loader");
+
+    if (loader) {
+        loader.hidden = true;
+    }
+
+    if (listEnd) {
+        listEnd.hidden = !chegouAoFim;
+    }
+}
+
+carregarArtigosAdmin();
+/* ===================================================
+   SELEÇÃO MÚLTIPLA DE ARTIGOS
+=================================================== */
+
+function inicializarSelecaoArtigos() {
+    const checkboxes = document.querySelectorAll(
+        ".admin-article-checkbox"
+    );
+
+    const selectAll = document.getElementById("admin-select-all");
+    const bulkActions = document.getElementById("admin-bulk-actions");
+    const selectedCount = document.getElementById(
+        "admin-selected-count"
+    );
+
+    if (!bulkActions || !selectedCount) {
+        return;
+    }
+
+    const atualizarSelecao = () => {
+        const checkboxesAtuais = document.querySelectorAll(
+            ".admin-article-checkbox"
+        );
+
+        const selecionados = document.querySelectorAll(
+            ".admin-article-checkbox:checked"
+        );
+
+        selectedCount.textContent = selecionados.length;
+        bulkActions.hidden = selecionados.length === 0;
+
+        if (selectAll) {
+            selectAll.checked =
+                checkboxesAtuais.length > 0 &&
+                selecionados.length === checkboxesAtuais.length;
+
+            selectAll.indeterminate =
+                selecionados.length > 0 &&
+                selecionados.length < checkboxesAtuais.length;
+        }
+    };
+
+    checkboxes.forEach((checkbox) => {
+        checkbox.onchange = atualizarSelecao;
+    });
+
+    if (selectAll) {
+        selectAll.checked = false;
+        selectAll.indeterminate = false;
+
+        selectAll.onchange = () => {
+            const checkboxesAtuais = document.querySelectorAll(
+                ".admin-article-checkbox"
+            );
+
+            checkboxesAtuais.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+
+            atualizarSelecao();
+        };
+    }
+
+    atualizarSelecao();
+}
+
+/* ===================================================
+   MENU DE OPÇÕES DOS ARTIGOS
+=================================================== */
+
+function inicializarMenuOpcoesArtigos() {
+    const optionsButton = document.getElementById("admin-options-button");
+    const optionsMenu = document.getElementById("admin-options-menu");
+
+    if (!optionsButton || !optionsMenu) {
+        return;
+    }
+
+    optionsButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        optionsMenu.hidden = !optionsMenu.hidden;
+    });
+
+    optionsMenu.addEventListener("click", (event) => {
+        const optionButton = event.target.closest("[data-option]");
+
+        if (!optionButton) {
+            return;
+        }
+
+        const option = optionButton.dataset.option;
+
+        console.warn(
+            `Integração futura: executar a ação "${option}" nos artigos selecionados.`
+        );
+
+        optionsMenu.hidden = true;
+    });
+
+    document.addEventListener("click", (event) => {
+        const clicouDentroDoMenu = optionsMenu.contains(event.target);
+        const clicouNoBotao = optionsButton.contains(event.target);
+
+        if (!clicouDentroDoMenu && !clicouNoBotao) {
+            optionsMenu.hidden = true;
+        }
+    });
+}
+
+inicializarMenuOpcoesArtigos();
+
+/* ===================================================
+   ROLAGEM INFINITA DOS ARTIGOS
+=================================================== */
+
+let carregandoMaisArtigos = false;
+
+function inicializarRolagemInfinitaArtigos() {
+    const articlesList = document.getElementById("admin-articles-list");
+
+    if (!articlesList) {
+        return;
+    }
+
+    window.addEventListener("scroll", () => {
+        const distanciaDoFim =
+            document.documentElement.scrollHeight -
+            (window.scrollY + window.innerHeight);
+
+        const aindaTemArtigos =
+            adminArticlesVisibleCount < adminArticlesFiltered.length;
+
+        if (
+            distanciaDoFim < 300 &&
+            aindaTemArtigos &&
+            !carregandoMaisArtigos
+        ) {
+            carregandoMaisArtigos = true;
+
+            const loader = document.getElementById(
+                "admin-infinite-loader"
+            );
+
+            if (loader) {
+                loader.hidden = false;
+            }
+
+            setTimeout(() => {
+                adminArticlesVisibleCount += 10;
+                renderizarArtigosAdmin();
+                carregandoMaisArtigos = false;
+            }, 400);
+        }
+    });
+}
+
+inicializarRolagemInfinitaArtigos();
+
+/* ===================================================
+   EDITOR RICO DE ARTIGOS
+=================================================== */
+
+let articleRichEditor = null;
+
+function inicializarEditorRicoArtigo() {
+    const editorElement = document.getElementById(
+        "article-content-editor"
+    );
+
+    if (!editorElement || typeof CKEDITOR === "undefined") {
+        return;
+    }
+
+    const {
+        ClassicEditor,
+        Essentials,
+        Paragraph,
+        Heading,
+        Bold,
+        Italic,
+        Underline,
+        Strikethrough,
+        Subscript,
+        Superscript,
+        Font,
+        Alignment,
+        BlockQuote,
+        Link,
+        List,
+        Indent,
+        IndentBlock,
+        Table,
+        TableToolbar,
+        Image,
+        ImageInsert,
+        ImageCaption,
+        ImageStyle,
+        ImageToolbar,
+        MediaEmbed,
+        HorizontalLine,
+        Code,
+        CodeBlock,
+        SourceEditing,
+        ShowBlocks,
+        SelectAll,
+        Fullscreen,
+        Undo
+    } = CKEDITOR;
+
+    ClassicEditor.create(editorElement, {
+    licenseKey: "COLE_SUA_CHAVE_AQUI",
+
+    plugins: [
+            Essentials,
+            Paragraph,
+            Heading,
+            Bold,
+            Italic,
+            Underline,
+            Strikethrough,
+            Subscript,
+            Superscript,
+            Font,
+            Alignment,
+            BlockQuote,
+            Link,
+            List,
+            Indent,
+            IndentBlock,
+            Table,
+            TableToolbar,
+            Image,
+            ImageInsert,
+            ImageCaption,
+            ImageStyle,
+            ImageToolbar,
+            MediaEmbed,
+            HorizontalLine,
+            Code,
+            CodeBlock,
+            SourceEditing,
+            ShowBlocks,
+            SelectAll,
+            Fullscreen,
+            Undo
+        ],
+
+        toolbar: {
+            items: [
+                "undo",
+                "redo",
+                "|",
+
+                "heading",
+                "fontFamily",
+                "fontSize",
+                "|",
+
+                "bold",
+                "italic",
+                "underline",
+                "strikethrough",
+                "subscript",
+                "superscript",
+                "|",
+
+                "fontColor",
+                "fontBackgroundColor",
+                "|",
+
+                "alignment",
+                "bulletedList",
+                "numberedList",
+                "outdent",
+                "indent",
+                "|",
+
+                "link",
+                "insertImage",
+                "mediaEmbed",
+                "insertTable",
+                "horizontalLine",
+                "blockQuote",
+                "code",
+                "codeBlock",
+                "|",
+
+                "showBlocks",
+                "sourceEditing",
+                "selectAll",
+                "fullscreen"
+            ],
+
+            shouldNotGroupWhenFull: false
+        },
+
+        image: {
+            toolbar: [
+                "imageTextAlternative",
+                "toggleImageCaption",
+                "imageStyle:inline",
+                "imageStyle:block",
+                "imageStyle:side"
+            ]
+        },
+
+        table: {
+            contentToolbar: [
+                "tableColumn",
+                "tableRow",
+                "mergeTableCells"
+            ]
+        },
+
+        placeholder:
+            "Digite ou cole aqui o conteúdo completo do artigo..."
+    })
+        .then((editor) => {
+            articleRichEditor = editor;
+        })
+        .catch((erro) => {
+            console.error(
+                "Não foi possível iniciar o CKEditor:",
+                erro
+            );
+        });
+}
+
+inicializarEditorRicoArtigo();
+
+/* ===================================================
+   CARREGAMENTO DO EDITOR DE ARTIGOS
+=================================================== */
+
+async function carregarDadosEditorArtigo() {
+    const articleForm = document.getElementById("admin-article-form");
+
+    if (!articleForm) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch("../data/artigos.json");
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar os dados do editor.");
+        }
+
+        const dados = await resposta.json();
+
+const artigosLocais = JSON.parse(
+    localStorage.getItem("wifire-studio-artigos") || "[]"
+);
+
+const artigosMesclados = [...dados.artigos];
+
+artigosLocais.forEach((artigoLocal) => {
+    const indiceExistente = artigosMesclados.findIndex(
+        (artigo) => artigo.id === artigoLocal.id
+    );
+
+    if (indiceExistente >= 0) {
+        artigosMesclados[indiceExistente] = {
+            ...artigosMesclados[indiceExistente],
+            ...artigoLocal
+        };
+    } else {
+        artigosMesclados.push(artigoLocal);
+    }
+});
+
+preencherCategoriasEditor(dados.categorias);
+carregarArtigoParaEdicao(artigosMesclados);
+
+    } catch (erro) {
+        console.error("Erro ao carregar o editor de artigos:", erro);
+    }
+}
+
+function preencherCategoriasEditor(categorias) {
+    const categorySelect = document.getElementById("article-category");
+
+    if (!categorySelect) {
+        return;
+    }
+
+    categorySelect.innerHTML = `
+        <option value="">Selecione uma categoria</option>
+
+        ${categorias
+            .map(
+                (categoria) => `
+                    <option value="${categoria.id}">
+                        ${categoria.nome}
+                    </option>
+                `
+            )
+            .join("")}
+    `;
+}
+
+function carregarArtigoParaEdicao(artigos) {
+    const parametros = new URLSearchParams(window.location.search);
+    const artigoId = parametros.get("id");
+
+    // Sem ID, a tela permanece no modo "Novo artigo".
+    if (!artigoId) {
+        return;
+    }
+
+    const artigo = artigos.find((item) => item.id === artigoId);
+
+    if (!artigo) {
+        console.warn("Artigo não encontrado para edição.");
+        return;
+    }
+    
+    const statusSelect = document.getElementById("article-status");
+    const visibilitySelect = document.getElementById("article-visibility");
+    const languageSelect = document.getElementById("article-language");
+    const pageTitle = document.querySelector(".admin-editor-header h2");
+    const titleInput = document.getElementById("article-title");
+    const summaryInput = document.getElementById("article-summary");
+    const introductionInput = document.getElementById(
+        "article-introduction"
+    );
+    const tipInput = document.getElementById("article-tip");
+    const nextStepsInput = document.getElementById(
+        "article-next-steps"
+    );
+    const categorySelect = document.getElementById("article-category");
+    const readingTimeInput = document.getElementById(
+        "article-reading-time"
+    );
+    const popularInput = document.getElementById("article-popular");
+    const seoTitleInput = document.getElementById("seo-title");
+    const seoDescriptionInput = document.getElementById(
+        "seo-description"
+    );
+    const seoSlugInput = document.getElementById("seo-slug");
+
+    if (pageTitle) {
+        pageTitle.textContent = "Editar artigo";
+    }
+
+    document.title = `${artigo.titulo} - WiFire Studio`;
+
+    if (titleInput) {
+        titleInput.value = artigo.titulo || "";
+    }
+
+    if (summaryInput) {
+        summaryInput.value = artigo.resumo || "";
+    }
+
+    if (introductionInput) {
+        introductionInput.value =
+            artigo.conteudo?.introducao || "";
+    }
+
+    if (tipInput) {
+        tipInput.value = artigo.conteudo?.dica || "";
+    }
+
+    if (nextStepsInput) {
+        nextStepsInput.value =
+            artigo.conteudo?.proximosPassos || "";
+    }
+
+    if (categorySelect) {
+        categorySelect.value = artigo.categoriaId || "";
+    }
+
+    if (readingTimeInput) {
+        readingTimeInput.value = artigo.tempoLeitura || "";
+    }
+
+    if (popularInput) {
+        popularInput.checked = Boolean(artigo.popular);
+    }
+
+    if (seoTitleInput) {
+        seoTitleInput.value = artigo.titulo || "";
+    }
+
+    if (seoDescriptionInput) {
+        seoDescriptionInput.value = artigo.resumo || "";
+    }
+
+    if (seoSlugInput) {
+        seoSlugInput.value = artigo.id || "";
+    }
+
+    if (statusSelect) {
+    statusSelect.value = artigo.status || "rascunho";
+    }
+
+    if (visibilitySelect) {
+    visibilitySelect.value = artigo.visibilidade || "publico";
+    }
+
+    if (languageSelect) {
+    languageSelect.value = artigo.idioma || "PT-BR";
+    }
+
+    preencherListaDinamicaEditor(
+        "prerequisites-list",
+        artigo.conteudo?.antesDeComecar || [],
+        "input",
+        "Digite um requisito"
+    );
+
+    preencherListaDinamicaEditor(
+        "steps-list",
+        artigo.conteudo?.passoAPasso || [],
+        "textarea",
+        "Descreva o passo"
+    );
+
+    preencherFaqEditor(artigo.faq || []);
+}
+
+function preencherListaDinamicaEditor(
+    containerId,
+    itens,
+    fieldType,
+    placeholder
+) {
+    const container = document.getElementById(containerId);
+
+    if (!container) {
+        return;
+    }
+
+    if (!itens.length) {
+        container.innerHTML = "";
+        return;
+    }
+
+    container.innerHTML = itens
+        .map((item, index) => {
+            const campo =
+                fieldType === "textarea"
+                    ? `
+                        <textarea
+                            rows="2"
+                            placeholder="${placeholder}"
+                        >${item}</textarea>
+                    `
+                    : `
+                        <input
+                            type="text"
+                            value="${item}"
+                            placeholder="${placeholder}"
+                        >
+                    `;
+
+            return `
+                <div class="admin-dynamic-item">
+                    <span class="admin-dynamic-index">
+                        ${index + 1}
+                    </span>
+
+                    ${campo}
+
+                    <button
+                        type="button"
+                        class="admin-remove-item-button"
+                        aria-label="Remover item"
+                    >
+                        <span class="material-symbols-outlined">
+                            delete
+                        </span>
+                    </button>
+                </div>
+            `;
+        })
+        .join("");
+}
+
+function preencherFaqEditor(faq) {
+    const faqList = document.getElementById("faq-editor-list");
+
+    if (!faqList) {
+        return;
+    }
+
+    if (!faq.length) {
+        faqList.innerHTML = "";
+        return;
+    }
+
+    faqList.innerHTML = faq
+        .map(
+            (item) => `
+                <div class="admin-faq-editor-item">
+
+                    <div class="admin-form-group">
+                        <label>Pergunta</label>
+
+                        <input
+                            type="text"
+                            value="${item.pergunta}"
+                            placeholder="Digite a pergunta"
+                        >
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Resposta</label>
+
+                        <textarea
+                            rows="4"
+                            placeholder="Digite a resposta"
+                        >${item.resposta}</textarea>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="admin-remove-faq-button"
+                    >
+                        <span class="material-symbols-outlined">
+                            delete
+                        </span>
+
+                        Remover pergunta
+                    </button>
+
+                </div>
+            `
+        )
+        .join("");
+}
+
+carregarDadosEditorArtigo();
+
+/* ===================================================
+   CAMPOS DINÂMICOS DO EDITOR
+=================================================== */
+
+function atualizarIndicesLista(container) {
+    const itens = container.querySelectorAll(".admin-dynamic-item");
+
+    itens.forEach((item, index) => {
+        const indice = item.querySelector(".admin-dynamic-index");
+
+        if (indice) {
+            indice.textContent = index + 1;
+        }
+    });
+}
+
+function criarItemDinamico(tipo, placeholder) {
+    const item = document.createElement("div");
+    item.className = "admin-dynamic-item";
+
+    const campo =
+        tipo === "textarea"
+            ? `
+                <textarea
+                    rows="2"
+                    placeholder="${placeholder}"
+                ></textarea>
+            `
+            : `
+                <input
+                    type="text"
+                    placeholder="${placeholder}"
+                >
+            `;
+
+    item.innerHTML = `
+        <span class="admin-dynamic-index">1</span>
+
+        ${campo}
+
+        <button
+            type="button"
+            class="admin-remove-item-button"
+            aria-label="Remover item"
+        >
+            <span class="material-symbols-outlined">delete</span>
+        </button>
+    `;
+
+    return item;
+}
+
+function inicializarListaDinamica({
+    addButtonId,
+    listId,
+    fieldType,
+    placeholder
+}) {
+    const addButton = document.getElementById(addButtonId);
+    const list = document.getElementById(listId);
+
+    if (!addButton || !list) {
+        return;
+    }
+
+    addButton.addEventListener("click", () => {
+        const novoItem = criarItemDinamico(
+            fieldType,
+            placeholder
+        );
+
+        list.appendChild(novoItem);
+        atualizarIndicesLista(list);
+
+        const campo = novoItem.querySelector("input, textarea");
+
+        if (campo) {
+            campo.focus();
+        }
+    });
+
+    list.addEventListener("click", (event) => {
+        const removeButton = event.target.closest(
+            ".admin-remove-item-button"
+        );
+
+        if (!removeButton) {
+            return;
+        }
+
+        const item = removeButton.closest(".admin-dynamic-item");
+
+        if (item) {
+            item.remove();
+            atualizarIndicesLista(list);
+        }
+    });
+}
+
+function criarFaqEditorItem() {
+    const item = document.createElement("div");
+    item.className = "admin-faq-editor-item";
+
+    item.innerHTML = `
+        <div class="admin-form-group">
+            <label>Pergunta</label>
+
+            <input
+                type="text"
+                placeholder="Digite a pergunta"
+            >
+        </div>
+
+        <div class="admin-form-group">
+            <label>Resposta</label>
+
+            <textarea
+                rows="4"
+                placeholder="Digite a resposta"
+            ></textarea>
+        </div>
+
+        <button
+            type="button"
+            class="admin-remove-faq-button"
+        >
+            <span class="material-symbols-outlined">delete</span>
+            Remover pergunta
+        </button>
+    `;
+
+    return item;
+}
+
+function inicializarFaqDinamico() {
+    const addFaqButton = document.getElementById("add-faq-button");
+    const faqList = document.getElementById("faq-editor-list");
+
+    if (!addFaqButton || !faqList) {
+        return;
+    }
+
+    addFaqButton.addEventListener("click", () => {
+        const novoFaq = criarFaqEditorItem();
+
+        faqList.appendChild(novoFaq);
+
+        const perguntaInput = novoFaq.querySelector("input");
+
+        if (perguntaInput) {
+            perguntaInput.focus();
+        }
+    });
+
+    faqList.addEventListener("click", (event) => {
+        const removeButton = event.target.closest(
+            ".admin-remove-faq-button"
+        );
+
+        if (!removeButton) {
+            return;
+        }
+
+        const faqItem = removeButton.closest(
+            ".admin-faq-editor-item"
+        );
+
+        if (faqItem) {
+            faqItem.remove();
+        }
+    });
+}
+
+inicializarListaDinamica({
+    addButtonId: "add-prerequisite-button",
+    listId: "prerequisites-list",
+    fieldType: "input",
+    placeholder: "Digite um requisito"
+});
+
+inicializarListaDinamica({
+    addButtonId: "add-step-button",
+    listId: "steps-list",
+    fieldType: "textarea",
+    placeholder: "Descreva o passo"
+});
+
+inicializarFaqDinamico();
+
+/* ===================================================
+   AÇÕES DO EDITOR DE ARTIGOS
+=================================================== */
+
+function coletarDadosEditorArtigo() {
+    const titulo = document.getElementById("article-title")?.value.trim() || "";
+    const resumo = document.getElementById("article-summary")?.value.trim() || "";
+    const categoriaId = document.getElementById("article-category")?.value || "";
+    const status = document.getElementById("article-status")?.value || "rascunho";
+    const visibilidade =
+        document.getElementById("article-visibility")?.value || "publico";
+    const idioma = document.getElementById("article-language")?.value || "pt-BR";
+    const tempoLeitura =
+        document.getElementById("article-reading-time")?.value.trim() || "";
+    const popular = Boolean(
+        document.getElementById("article-popular")?.checked
+    );
+
+    const requisitos = Array.from(
+        document.querySelectorAll("#prerequisites-list input")
+    )
+        .map((input) => input.value.trim())
+        .filter(Boolean);
+
+    const passos = Array.from(
+        document.querySelectorAll("#steps-list textarea")
+    )
+        .map((textarea) => textarea.value.trim())
+        .filter(Boolean);
+
+    const faq = Array.from(
+        document.querySelectorAll(".admin-faq-editor-item")
+    )
+        .map((item) => {
+            const pergunta = item.querySelector("input")?.value.trim() || "";
+            const resposta = item.querySelector("textarea")?.value.trim() || "";
+
+            return {
+                pergunta,
+                resposta
+            };
+        })
+        .filter((item) => item.pergunta || item.resposta);
+
+    const artigoId =
+        new URLSearchParams(window.location.search).get("id") ||
+        gerarSlugAdmin(titulo);
+
+    return {
+        id: artigoId,
+        titulo,
+        resumo,
+        categoriaId,
+        status,
+        visibilidade,
+        idioma,
+        tempoLeitura,
+        popular,
+        conteudo: {
+            introducao:
+                document.getElementById("article-introduction")?.value.trim() || "",
+            antesDeComecar: requisitos,
+            passoAPasso: passos,
+            dica:
+                document.getElementById("article-tip")?.value.trim() || "",
+            proximosPassos:
+                document.getElementById("article-next-steps")?.value.trim() || ""
+        },
+        faq,
+        seo: {
+            titulo:
+                document.getElementById("seo-title")?.value.trim() || "",
+            descricao:
+                document.getElementById("seo-description")?.value.trim() || "",
+            slug:
+                document.getElementById("seo-slug")?.value.trim() ||
+                gerarSlugAdmin(titulo),
+            indexar: Boolean(
+                document.getElementById("seo-index")?.checked
+            )
+        },
+        atualizadoEm: new Date().toISOString()
+    };
+}
+
+function gerarSlugAdmin(texto) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+}
+
+function mostrarMensagemEditor(texto, tipo = "success") {
+    const message = document.getElementById("admin-editor-message");
+
+    if (!message) {
+        return;
+    }
+
+    message.hidden = false;
+    message.textContent = texto;
+    message.dataset.type = tipo;
+
+    window.clearTimeout(mostrarMensagemEditor.timeoutId);
+
+    mostrarMensagemEditor.timeoutId = window.setTimeout(() => {
+        message.hidden = true;
+    }, 3500);
+}
+
+function validarDadosBasicosArtigo(artigo) {
+    if (!artigo.titulo) {
+        mostrarMensagemEditor(
+            "Informe o título do artigo.",
+            "error"
+        );
+
+        document.getElementById("article-title")?.focus();
+        return false;
+    }
+
+    if (!artigo.resumo) {
+        mostrarMensagemEditor(
+            "Informe o resumo do artigo.",
+            "error"
+        );
+
+        document.getElementById("article-summary")?.focus();
+        return false;
+    }
+
+    if (!artigo.categoriaId) {
+        mostrarMensagemEditor(
+            "Selecione uma categoria.",
+            "error"
+        );
+
+        document.getElementById("article-category")?.focus();
+        return false;
+    }
+
+    return true;
+}
+
+function salvarArtigoLocal(statusForcado) {
+    const artigo = coletarDadosEditorArtigo();
+
+    if (!validarDadosBasicosArtigo(artigo)) {
+        return null;
+    }
+
+    if (statusForcado) {
+        artigo.status = statusForcado;
+    }
+
+    const artigosSalvos = JSON.parse(
+        localStorage.getItem("wifire-studio-artigos") || "[]"
+    );
+
+    const indiceExistente = artigosSalvos.findIndex(
+        (item) => item.id === artigo.id
+    );
+
+    if (indiceExistente >= 0) {
+        artigosSalvos[indiceExistente] = artigo;
+    } else {
+        artigosSalvos.push(artigo);
+    }
+
+    localStorage.setItem(
+        "wifire-studio-artigos",
+        JSON.stringify(artigosSalvos)
+    );
+
+    return artigo;
+}
+
+function inicializarAcoesEditorArtigo() {
+    const draftButton = document.getElementById(
+        "admin-save-draft-button"
+    );
+
+    const publishButton = document.getElementById(
+        "admin-publish-button"
+    );
+
+    const previewButton = document.getElementById(
+        "admin-preview-button"
+    );
+
+    if (draftButton) {
+        draftButton.addEventListener("click", () => {
+            const artigo = salvarArtigoLocal("rascunho");
+
+            if (!artigo) {
+                return;
+            }
+
+            mostrarMensagemEditor(
+                "Rascunho salvo localmente com sucesso."
+            );
+        });
+    }
+
+    if (publishButton) {
+        publishButton.addEventListener("click", () => {
+            const artigo = salvarArtigoLocal("publicado");
+
+            if (!artigo) {
+                return;
+            }
+
+            mostrarMensagemEditor(
+                "Artigo marcado como publicado na simulação local."
+            );
+        });
+    }
+
+    if (previewButton) {
+        previewButton.addEventListener("click", () => {
+            const artigo = coletarDadosEditorArtigo();
+
+            if (!validarDadosBasicosArtigo(artigo)) {
+                return;
+            }
+
+            localStorage.setItem(
+                "wifire-studio-preview",
+                JSON.stringify(artigo)
+            );
+
+            window.open(
+                "../pages/artigo.html?id=" + encodeURIComponent(artigo.id),
+                "_blank",
+                "noopener,noreferrer"
+            );
+        });
+    }
+}
+
+inicializarAcoesEditorArtigo();
+
+function formatarStatusAdmin(status) {
+    const statusMap = {
+        publicado: "Publicado",
+        rascunho: "Rascunho",
+        suspenso: "Suspenso"
+    };
+
+    return statusMap[status] || "Rascunho";
+}
+
+function formatarVisibilidadeAdmin(visibilidade) {
+    const visibilityMap = {
+        publico: "Público",
+        interno: "Interno",
+        privado: "Privado"
+    };
+
+    return visibilityMap[visibilidade] || "Privado";
+}
+
+/* ===================================================
+   AÇÕES COLETIVAS DOS ARTIGOS
+=================================================== */
+
+function obterIdsArtigosSelecionados() {
+    return Array.from(
+        document.querySelectorAll(".admin-article-checkbox:checked")
+    ).map((checkbox) => checkbox.value);
+}
+
+function obterArtigosLocais() {
+    try {
+        return JSON.parse(
+            localStorage.getItem("wifire-studio-artigos") || "[]"
+        );
+    } catch (erro) {
+        console.warn("Não foi possível ler os artigos locais.", erro);
+        return [];
+    }
+}
+
+function salvarArtigosLocais(artigos) {
+    localStorage.setItem(
+        "wifire-studio-artigos",
+        JSON.stringify(artigos)
+    );
+}
+
+function atualizarStatusArtigosSelecionados(novoStatus) {
+    const idsSelecionados = obterIdsArtigosSelecionados();
+
+    if (!idsSelecionados.length) {
+        return;
+    }
+
+    const artigosLocais = obterArtigosLocais();
+
+    const artigosAtualizados = adminArticlesData
+        .filter((artigo) => idsSelecionados.includes(artigo.id))
+        .map((artigo) => ({
+            ...artigo,
+            status: novoStatus,
+            atualizado: "agora",
+            atualizadoEm: new Date().toISOString()
+        }));
+
+    artigosAtualizados.forEach((artigoAtualizado) => {
+        const indiceExistente = artigosLocais.findIndex(
+            (artigo) => artigo.id === artigoAtualizado.id
+        );
+
+        if (indiceExistente >= 0) {
+            artigosLocais[indiceExistente] = artigoAtualizado;
+        } else {
+            artigosLocais.push(artigoAtualizado);
+        }
+    });
+
+    salvarArtigosLocais(artigosLocais);
+
+    adminArticlesData = adminArticlesData.map((artigo) => {
+        const artigoAtualizado = artigosAtualizados.find(
+            (item) => item.id === artigo.id
+        );
+
+        return artigoAtualizado || artigo;
+    });
+
+    adminArticlesFiltered = [...adminArticlesData];
+
+    renderizarArtigosAdmin();
+}
+
+function excluirArtigosSelecionados() {
+    const idsSelecionados = obterIdsArtigosSelecionados();
+
+    if (!idsSelecionados.length) {
+        return;
+    }
+
+    const confirmou = window.confirm(
+        `Deseja excluir ${idsSelecionados.length} artigo(s)?`
+    );
+
+    if (!confirmou) {
+        return;
+    }
+
+    const artigosLocais = obterArtigosLocais().filter(
+        (artigo) => !idsSelecionados.includes(artigo.id)
+    );
+
+    salvarArtigosLocais(artigosLocais);
+    
+    const excluidosAtuais = JSON.parse(
+    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+    );
+
+    const novosExcluidos = Array.from(
+        new Set([...excluidosAtuais, ...idsSelecionados])
+    );
+
+    localStorage.setItem(
+        "wifire-studio-artigos-excluidos",
+        JSON.stringify(novosExcluidos)
+    );
+
+    adminArticlesData = adminArticlesData.filter(
+        (artigo) => !idsSelecionados.includes(artigo.id)
+    );
+
+    adminArticlesFiltered = adminArticlesFiltered.filter(
+        (artigo) => !idsSelecionados.includes(artigo.id)
+    );
+
+    adminArticlesVisibleCount = 10;
+
+    renderizarArtigosAdmin();
+}
+
+function inicializarAcoesColetivasArtigos() {
+    const bulkActions = document.getElementById("admin-bulk-actions");
+
+    if (!bulkActions) {
+        return;
+    }
+
+    bulkActions.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        const action = button.dataset.action;
+
+        switch (action) {
+            case "publish":
+                atualizarStatusArtigosSelecionados("publicado");
+                break;
+
+            case "draft":
+                atualizarStatusArtigosSelecionados("rascunho");
+                break;
+
+            case "suspend":
+                atualizarStatusArtigosSelecionados("suspenso");
+                break;
+
+            case "delete":
+                excluirArtigosSelecionados();
+                break;
+        }
+    });
+}
+
+inicializarAcoesColetivasArtigos();
+
+/* ===================================================
+   GERENCIAMENTO DE CATEGORIAS
+=================================================== */
+
+let adminCategoriesData = [];
+let adminCategoriesArticles = [];
+
+async function carregarCategoriasAdmin() {
+    const categoriesList = document.getElementById(
+        "admin-categories-list"
+    );
+
+    // Impede a execução nas outras páginas do painel.
+    if (!categoriesList) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch("../data/artigos.json");
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar as categorias.");
+        }
+
+        const dados = await resposta.json();
+
+        const categoriasLocais = obterCategoriasLocais();
+
+        const categoriasExcluidas = obterCategoriasExcluidas();
+
+        const categoriasJson = dados.categorias.filter(
+            (categoria) => !categoriasExcluidas.includes(categoria.id)
+        );
+
+        const categoriasMescladas = [...categoriasJson];
+
+        categoriasLocais.forEach((categoriaLocal) => {
+            const indiceExistente = categoriasMescladas.findIndex(
+                (categoria) => categoria.id === categoriaLocal.id
+            );
+
+            if (indiceExistente >= 0) {
+                categoriasMescladas[indiceExistente] = {
+                    ...categoriasMescladas[indiceExistente],
+                    ...categoriaLocal
+                };
+            } else {
+                categoriasMescladas.unshift(categoriaLocal);
+            }
+        });
+
+        const artigosLocais = JSON.parse(
+            localStorage.getItem("wifire-studio-artigos") || "[]"
+        );
+
+        const artigosExcluidos = JSON.parse(
+            localStorage.getItem(
+                "wifire-studio-artigos-excluidos"
+            ) || "[]"
+        );
+
+        const artigosJson = dados.artigos.filter(
+            (artigo) => !artigosExcluidos.includes(artigo.id)
+        );
+
+        const artigosMesclados = [...artigosJson];
+
+        artigosLocais.forEach((artigoLocal) => {
+            const indiceExistente = artigosMesclados.findIndex(
+                (artigo) => artigo.id === artigoLocal.id
+            );
+
+            if (indiceExistente >= 0) {
+                artigosMesclados[indiceExistente] = {
+                    ...artigosMesclados[indiceExistente],
+                    ...artigoLocal
+                };
+            } else {
+                artigosMesclados.push(artigoLocal);
+            }
+        });
+
+        adminCategoriesData = categoriasMescladas;
+        adminCategoriesArticles = artigosMesclados;
+
+        renderizarCategoriasAdmin();
+        atualizarResumoCategorias();
+        inicializarBuscaCategorias();
+
+    } catch (erro) {
+        console.error(
+            "Erro ao carregar categorias no painel:",
+            erro
+        );
+
+        categoriesList.innerHTML = `
+            <tr>
+                <td colspan="5" class="admin-table-empty">
+                    Não foi possível carregar as categorias.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function obterCategoriasLocais() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(
+                "wifire-studio-categorias"
+            ) || "[]"
+        );
+    } catch (erro) {
+        console.warn(
+            "Não foi possível ler as categorias locais.",
+            erro
+        );
+
+        return [];
+    }
+}
+
+function salvarCategoriasLocais(categorias) {
+    localStorage.setItem(
+        "wifire-studio-categorias",
+        JSON.stringify(categorias)
+    );
+}
+
+function obterCategoriasExcluidas() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(
+                "wifire-studio-categorias-excluidas"
+            ) || "[]"
+        );
+    } catch (erro) {
+        return [];
+    }
+}
+
+function contarArtigosDaCategoria(categoriaId) {
+    return adminCategoriesArticles.filter(
+        (artigo) => artigo.categoriaId === categoriaId
+    ).length;
+}
+
+function renderizarCategoriasAdmin(categorias = adminCategoriesData) {
+    const categoriesList = document.getElementById(
+        "admin-categories-list"
+    );
+
+    const emptyMessage = document.getElementById(
+        "admin-categories-empty"
+    );
+
+    if (!categoriesList) {
+        return;
+    }
+
+    if (!categorias.length) {
+        categoriesList.innerHTML = "";
+
+        if (emptyMessage) {
+            emptyMessage.hidden = false;
+        }
+
+        return;
+    }
+
+    if (emptyMessage) {
+        emptyMessage.hidden = true;
+    }
+
+    categoriesList.innerHTML = categorias
+        .map((categoria) => {
+            const quantidadeArtigos =
+                contarArtigosDaCategoria(categoria.id);
+
+            return `
+                <tr>
+                    <td>
+                        <div class="admin-category-badge">
+                            <span class="material-symbols-outlined">
+                                ${categoria.icone || "folder"}
+                            </span>
+
+                            <strong>
+                                ${categoria.nome}
+                            </strong>
+                        </div>
+                    </td>
+
+                    <td>
+                        ${categoria.descricao || "Sem descrição"}
+                    </td>
+
+                    <td>
+                        <span class="material-symbols-outlined">
+                            ${categoria.icone || "folder"}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="admin-category-count">
+                            ${quantidadeArtigos}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="admin-row-actions">
+
+                            <button
+                                type="button"
+                                class="admin-category-action-button"
+                                data-category-action="edit"
+                                data-category-id="${categoria.id}"
+                                aria-label="Editar ${categoria.nome}"
+                            >
+                                <span class="material-symbols-outlined">
+                                    edit
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="admin-category-action-button delete"
+                                data-category-action="delete"
+                                data-category-id="${categoria.id}"
+                                aria-label="Excluir ${categoria.nome}"
+                            >
+                                <span class="material-symbols-outlined">
+                                    delete
+                                </span>
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `;
+        })
+        .join("");
+}
+
+function atualizarResumoCategorias() {
+    const totalElement = document.getElementById(
+        "admin-categories-total"
+    );
+
+    const articlesTotalElement = document.getElementById(
+        "admin-categories-articles-total"
+    );
+
+    const emptyTotalElement = document.getElementById(
+        "admin-empty-categories-total"
+    );
+
+    const categoriasVazias = adminCategoriesData.filter(
+        (categoria) =>
+            contarArtigosDaCategoria(categoria.id) === 0
+    ).length;
+
+    if (totalElement) {
+        totalElement.textContent = adminCategoriesData.length;
+    }
+
+    if (articlesTotalElement) {
+        articlesTotalElement.textContent =
+            adminCategoriesArticles.length;
+    }
+
+    if (emptyTotalElement) {
+        emptyTotalElement.textContent = categoriasVazias;
+    }
+}
+
+function inicializarBuscaCategorias() {
+    const searchInput = document.getElementById(
+        "admin-categories-search"
+    );
+
+    if (!searchInput) {
+        return;
+    }
+
+    searchInput.oninput = () => {
+        const termo = normalizarTextoAdmin(
+            searchInput.value.trim()
+        );
+
+        const categoriasFiltradas =
+            adminCategoriesData.filter((categoria) => {
+                const texto = normalizarTextoAdmin(`
+                    ${categoria.nome}
+                    ${categoria.descricao}
+                    ${categoria.icone}
+                `);
+
+                return !termo || texto.includes(termo);
+            });
+
+        renderizarCategoriasAdmin(categoriasFiltradas);
+    };
+}
+
+/* ===================================================
+   MODAL DE CATEGORIA
+=================================================== */
+
+function abrirModalCategoria(categoria = null) {
+    const modal = document.getElementById(
+        "admin-category-modal"
+    );
+
+    const modalTitle = document.getElementById(
+        "admin-category-modal-title"
+    );
+
+    const idInput = document.getElementById(
+        "admin-category-id"
+    );
+
+    const nameInput = document.getElementById(
+        "admin-category-name"
+    );
+
+    const descriptionInput = document.getElementById(
+        "admin-category-description"
+    );
+
+    const iconInput = document.getElementById(
+        "admin-category-icon"
+    );
+
+    const message = document.getElementById(
+        "admin-category-message"
+    );
+
+    if (
+        !modal ||
+        !idInput ||
+        !nameInput ||
+        !descriptionInput ||
+        !iconInput
+    ) {
+        return;
+    }
+
+    if (message) {
+        message.hidden = true;
+    }
+
+    if (categoria) {
+        if (modalTitle) {
+            modalTitle.textContent = "Editar categoria";
+        }
+
+        idInput.value = categoria.id;
+        nameInput.value = categoria.nome || "";
+        descriptionInput.value =
+            categoria.descricao || "";
+        iconInput.value = categoria.icone || "folder";
+    } else {
+        if (modalTitle) {
+            modalTitle.textContent = "Nova categoria";
+        }
+
+        idInput.value = "";
+        nameInput.value = "";
+        descriptionInput.value = "";
+        iconInput.value = "folder";
+    }
+
+    atualizarPreviewIconeCategoria();
+
+    modal.hidden = false;
+
+    window.setTimeout(() => {
+        nameInput.focus();
+    }, 50);
+}
+
+function fecharModalCategoria() {
+    const modal = document.getElementById(
+        "admin-category-modal"
+    );
+
+    const form = document.getElementById(
+        "admin-category-form"
+    );
+
+    if (modal) {
+        modal.hidden = true;
+    }
+
+    if (form) {
+        form.reset();
+    }
+}
+
+function atualizarPreviewIconeCategoria() {
+    const iconInput = document.getElementById(
+        "admin-category-icon"
+    );
+
+    const preview = document.getElementById(
+        "admin-category-icon-preview-symbol"
+    );
+
+    if (!iconInput || !preview) {
+        return;
+    }
+
+    preview.textContent =
+        iconInput.value.trim() || "folder";
+}
+
+function gerarIdCategoria(nome) {
+    return nome
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+}
+
+function salvarCategoriaFormulario(event) {
+    event.preventDefault();
+
+    const idInput = document.getElementById(
+        "admin-category-id"
+    );
+
+    const nameInput = document.getElementById(
+        "admin-category-name"
+    );
+
+    const descriptionInput = document.getElementById(
+        "admin-category-description"
+    );
+
+    const iconInput = document.getElementById(
+        "admin-category-icon"
+    );
+
+    if (
+        !idInput ||
+        !nameInput ||
+        !descriptionInput ||
+        !iconInput
+    ) {
+        return;
+    }
+
+    const nome = nameInput.value.trim();
+    const descricao = descriptionInput.value.trim();
+    const icone = iconInput.value.trim() || "folder";
+
+    if (!nome || !descricao) {
+        return;
+    }
+
+    const idExistente = idInput.value;
+
+    let categoriaId = idExistente;
+
+    if (!categoriaId) {
+        const slugBase =
+            gerarIdCategoria(nome) || "nova-categoria";
+
+        categoriaId = `${slugBase}-${Date.now()}`;
+    }
+
+    const categoria = {
+        id: categoriaId,
+        nome,
+        descricao,
+        icone
+    };
+
+    const categoriasLocais = obterCategoriasLocais();
+
+    const indiceLocal = categoriasLocais.findIndex(
+        (item) => item.id === categoria.id
+    );
+
+    if (indiceLocal >= 0) {
+        categoriasLocais[indiceLocal] = categoria;
+    } else {
+        categoriasLocais.push(categoria);
+    }
+
+    salvarCategoriasLocais(categoriasLocais);
+
+    const indiceGeral = adminCategoriesData.findIndex(
+        (item) => item.id === categoria.id
+    );
+
+    if (indiceGeral >= 0) {
+        adminCategoriesData[indiceGeral] = categoria;
+    } else {
+        adminCategoriesData.unshift(categoria);
+    }
+
+    renderizarCategoriasAdmin();
+    atualizarResumoCategorias();
+    fecharModalCategoria();
+}
+
+function editarCategoria(categoryId) {
+    const categoria = adminCategoriesData.find(
+        (item) => item.id === categoryId
+    );
+
+    if (!categoria) {
+        return;
+    }
+
+    abrirModalCategoria(categoria);
+}
+
+function excluirCategoria(categoryId) {
+    const categoria = adminCategoriesData.find(
+        (item) => item.id === categoryId
+    );
+
+    if (!categoria) {
+        return;
+    }
+
+    const quantidadeArtigos =
+        contarArtigosDaCategoria(categoryId);
+
+    if (quantidadeArtigos > 0) {
+        window.alert(
+            `Esta categoria possui ${quantidadeArtigos} artigo(s). ` +
+            "Mova os artigos para outra categoria antes de excluí-la."
+        );
+
+        return;
+    }
+
+    const confirmou = window.confirm(
+        `Deseja excluir a categoria "${categoria.nome}"?`
+    );
+
+    if (!confirmou) {
+        return;
+    }
+
+    const categoriasLocais = obterCategoriasLocais().filter(
+        (item) => item.id !== categoryId
+    );
+
+    salvarCategoriasLocais(categoriasLocais);
+
+    const categoriasExcluidas =
+        obterCategoriasExcluidas();
+
+    const novasExcluidas = Array.from(
+        new Set([...categoriasExcluidas, categoryId])
+    );
+
+    localStorage.setItem(
+        "wifire-studio-categorias-excluidas",
+        JSON.stringify(novasExcluidas)
+    );
+
+    adminCategoriesData = adminCategoriesData.filter(
+        (item) => item.id !== categoryId
+    );
+
+    renderizarCategoriasAdmin();
+    atualizarResumoCategorias();
+}
+
+function inicializarGerenciamentoCategorias() {
+    const newButton = document.getElementById(
+        "admin-new-category-button"
+    );
+
+    const closeButton = document.getElementById(
+        "admin-category-modal-close"
+    );
+
+    const cancelButton = document.getElementById(
+        "admin-category-cancel-button"
+    );
+
+    const form = document.getElementById(
+        "admin-category-form"
+    );
+
+    const modal = document.getElementById(
+        "admin-category-modal"
+    );
+
+    const iconInput = document.getElementById(
+        "admin-category-icon"
+    );
+
+    const categoriesList = document.getElementById(
+        "admin-categories-list"
+    );
+
+    if (!categoriesList) {
+        return;
+    }
+
+    if (newButton) {
+        newButton.onclick = () => {
+            abrirModalCategoria();
+        };
+    }
+
+    if (closeButton) {
+        closeButton.onclick = fecharModalCategoria;
+    }
+
+    if (cancelButton) {
+        cancelButton.onclick = fecharModalCategoria;
+    }
+
+    if (form) {
+        form.onsubmit = salvarCategoriaFormulario;
+    }
+
+    if (iconInput) {
+        iconInput.oninput =
+            atualizarPreviewIconeCategoria;
+    }
+
+    if (modal) {
+        modal.onclick = (event) => {
+            if (event.target === modal) {
+                fecharModalCategoria();
+            }
+        };
+    }
+
+    categoriesList.onclick = (event) => {
+        const actionButton = event.target.closest(
+            "[data-category-action]"
+        );
+
+        if (!actionButton) {
+            return;
+        }
+
+        const action =
+            actionButton.dataset.categoryAction;
+
+        const categoryId =
+            actionButton.dataset.categoryId;
+
+        if (action === "edit") {
+            editarCategoria(categoryId);
+        }
+
+        if (action === "delete") {
+            excluirCategoria(categoryId);
+        }
+    };
+
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            modal &&
+            !modal.hidden
+        ) {
+            fecharModalCategoria();
+        }
+    });
+}
+
+inicializarGerenciamentoCategorias();
+carregarCategoriasAdmin();
+
+/* ===================================================
+   SELETOR VISUAL DE ÍCONES
+=================================================== */
+
+const adminCategoryIcons = [
+    "folder",
+    "folder_open",
+    "article",
+    "description",
+    "menu_book",
+    "library_books",
+    "wifi",
+    "router",
+    "public",
+    "language",
+    "lock",
+    "lock_open",
+    "shield",
+    "verified_user",
+    "security",
+    "login",
+    "key",
+    "person",
+    "group",
+    "manage_accounts",
+    "support_agent",
+    "chat",
+    "forum",
+    "mail",
+    "alternate_email",
+    "phone",
+    "smartphone",
+    "computer",
+    "devices",
+    "cloud",
+    "cloud_upload",
+    "database",
+    "storage",
+    "analytics",
+    "bar_chart",
+    "monitoring",
+    "insights",
+    "dashboard",
+    "settings",
+    "tune",
+    "construction",
+    "build",
+    "campaign",
+    "notifications",
+    "calendar_month",
+    "schedule",
+    "payments",
+    "credit_card",
+    "shopping_cart",
+    "storefront",
+    "location_on",
+    "map",
+    "image",
+    "photo_camera",
+    "video_library",
+    "play_circle",
+    "help",
+    "quiz",
+    "info",
+    "warning",
+    "lightbulb",
+    "check_circle",
+    "task_alt"
+];
+
+function renderizarSeletorIcones(filtro = "") {
+    const grid = document.getElementById("admin-icon-picker-grid");
+    const iconInput = document.getElementById("admin-category-icon");
+
+    if (!grid || !iconInput) {
+        return;
+    }
+
+    const termo = normalizarTextoAdmin(filtro);
+
+    const iconesFiltrados = adminCategoryIcons.filter((icone) =>
+        normalizarTextoAdmin(icone).includes(termo)
+    );
+
+    grid.innerHTML = iconesFiltrados
+        .map(
+            (icone) => `
+                <button
+                    type="button"
+                    class="admin-icon-option ${
+                        iconInput.value === icone ? "active" : ""
+                    }"
+                    data-icon-name="${icone}"
+                    title="${icone}"
+                >
+                    <span class="material-symbols-outlined">
+                        ${icone}
+                    </span>
+
+                    <span>${icone}</span>
+                </button>
+            `
+        )
+        .join("");
+}
+
+function selecionarIconeCategoria(nomeIcone) {
+    const iconInput = document.getElementById("admin-category-icon");
+    const preview = document.getElementById(
+        "admin-category-icon-preview-symbol"
+    );
+
+    if (iconInput) {
+        iconInput.value = nomeIcone;
+    }
+
+    if (preview) {
+        preview.textContent = nomeIcone;
+    }
+
+    renderizarSeletorIcones(
+        document.getElementById("admin-icon-picker-search")?.value || ""
+    );
+}
+
+function inicializarSeletorVisualIcones() {
+    const pickerButton = document.getElementById(
+        "admin-category-icon-picker-button"
+    );
+
+    const picker = document.getElementById("admin-icon-picker");
+
+    const searchInput = document.getElementById(
+        "admin-icon-picker-search"
+    );
+
+    const grid = document.getElementById("admin-icon-picker-grid");
+
+    if (!pickerButton || !picker || !grid) {
+        return;
+    }
+
+    pickerButton.onclick = () => {
+        picker.hidden = !picker.hidden;
+
+        if (!picker.hidden) {
+            renderizarSeletorIcones();
+
+            window.setTimeout(() => {
+                searchInput?.focus();
+            }, 50);
+        }
+    };
+
+    if (searchInput) {
+        searchInput.oninput = () => {
+            renderizarSeletorIcones(searchInput.value);
+        };
+    }
+
+    grid.onclick = (event) => {
+        const option = event.target.closest("[data-icon-name]");
+
+        if (!option) {
+            return;
+        }
+
+        selecionarIconeCategoria(option.dataset.iconName);
+        picker.hidden = true;
+    };
+}
+
+inicializarSeletorVisualIcones();
+
+/* ===================================================
+   GERENCIAMENTO DE USUÁRIOS
+=================================================== */
+
+let adminUsersData = [];
+
+const adminDefaultUsers = [
+    {
+        id: "joao-silva",
+        nome: "João Silva",
+        email: "joao@wifire.me",
+        role: "gestor",
+        permissao: "administrador",
+        status: "ativo",
+        criadoEm: "10/07/2026",
+        permissoesEspecificas: [
+            "artigos_visualizar",
+            "artigos_criar",
+            "artigos_editar",
+            "artigos_publicar",
+            "artigos_excluir",
+            "categorias_visualizar",
+            "categorias_editar",
+            "categorias_excluir",
+            "usuarios_gerenciar",
+            "configuracoes_alterar"
+        ]
+    },
+    {
+        id: "matheus-oliveira",
+        nome: "Matheus Oliveira",
+        email: "matheus@wifire.me",
+        role: "membro",
+        permissao: "editor",
+        status: "ativo",
+        criadoEm: "15/07/2026",
+        permissoesEspecificas: [
+            "artigos_visualizar",
+            "artigos_criar",
+            "artigos_editar",
+            "artigos_publicar",
+            "categorias_visualizar"
+        ]
+    },
+    {
+        id: "thiago-henrique",
+        nome: "Thiago Henrique",
+        email: "thiago@wifire.me",
+        role: "membro",
+        permissao: "revisor",
+        status: "ativo",
+        criadoEm: "12/07/2026",
+        permissoesEspecificas: [
+            "artigos_visualizar",
+            "categorias_visualizar"
+        ]
+    },
+    {
+        id: "paulo-lopes",
+        nome: "Paulo Lopes",
+        email: "paulo@wifire.me",
+        role: "membro",
+        permissao: "editor",
+        status: "desativado",
+        criadoEm: "08/07/2026",
+        permissoesEspecificas: [
+            "artigos_visualizar",
+            "artigos_criar",
+            "artigos_editar"
+        ]
+    }
+];
+
+function obterUsuariosLocais() {
+    try {
+        const usuariosSalvos = localStorage.getItem(
+            "wifire-studio-usuarios"
+        );
+
+        if (!usuariosSalvos) {
+            localStorage.setItem(
+                "wifire-studio-usuarios",
+                JSON.stringify(adminDefaultUsers)
+            );
+
+            return [...adminDefaultUsers];
+        }
+
+        return JSON.parse(usuariosSalvos);
+    } catch (erro) {
+        console.warn(
+            "Não foi possível ler os usuários locais.",
+            erro
+        );
+
+        return [...adminDefaultUsers];
+    }
+}
+
+function salvarUsuariosLocais(usuarios) {
+    localStorage.setItem(
+        "wifire-studio-usuarios",
+        JSON.stringify(usuarios)
+    );
+}
+
+function formatarTextoUsuario(valor) {
+    if (!valor) {
+        return "";
+    }
+
+    return valor.charAt(0).toUpperCase() + valor.slice(1);
+}
+
+function renderizarUsuariosAdmin(usuarios = adminUsersData) {
+    const usersList = document.getElementById(
+        "admin-users-list"
+    );
+
+    const emptyState = document.getElementById(
+        "admin-users-empty"
+    );
+
+    if (!usersList) {
+        return;
+    }
+
+    if (!usuarios.length) {
+        usersList.innerHTML = "";
+
+        if (emptyState) {
+            emptyState.hidden = false;
+        }
+
+        return;
+    }
+
+    if (emptyState) {
+        emptyState.hidden = true;
+    }
+
+    usersList.innerHTML = usuarios
+        .map(
+            (usuario) => `
+                <tr>
+                    <td>
+                        <span class="admin-user-name">
+                            ${usuario.nome}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="admin-user-email">
+                            ${usuario.email}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="admin-user-role">
+                            ${formatarTextoUsuario(usuario.role)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="admin-user-permission">
+                            ${formatarTextoUsuario(usuario.permissao)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="admin-user-status ${usuario.status}">
+                            ${formatarTextoUsuario(usuario.status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${usuario.criadoEm}
+                    </td>
+
+                    <td>
+                        <div class="admin-row-actions">
+
+                            <button
+                                type="button"
+                                class="admin-user-action-button"
+                                data-user-action="edit"
+                                data-user-id="${usuario.id}"
+                            >
+                                Editar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="admin-user-action-button ${
+                                    usuario.status === "ativo"
+                                        ? "danger"
+                                        : "activate"
+                                }"
+                                data-user-action="toggle-status"
+                                data-user-id="${usuario.id}"
+                            >
+                                ${
+                                    usuario.status === "ativo"
+                                        ? "Desativar"
+                                        : "Ativar"
+                                }
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `
+        )
+        .join("");
+}
+
+function atualizarResumoUsuarios() {
+    const activeTotal = document.getElementById(
+        "admin-active-users-total"
+    );
+
+    const inactiveTotal = document.getElementById(
+        "admin-inactive-users-total"
+    );
+
+    const managersTotal = document.getElementById(
+        "admin-managers-total"
+    );
+
+    const membersTotal = document.getElementById(
+        "admin-members-total"
+    );
+
+    const ativos = adminUsersData.filter(
+        (usuario) => usuario.status === "ativo"
+    ).length;
+
+    const desativados = adminUsersData.filter(
+        (usuario) => usuario.status === "desativado"
+    ).length;
+
+    const gestores = adminUsersData.filter(
+        (usuario) => usuario.role === "gestor"
+    ).length;
+
+    const membros = adminUsersData.filter(
+        (usuario) => usuario.role === "membro"
+    ).length;
+
+    if (activeTotal) {
+        activeTotal.textContent = ativos;
+    }
+
+    if (inactiveTotal) {
+        inactiveTotal.textContent = desativados;
+    }
+
+    if (managersTotal) {
+        managersTotal.textContent = gestores;
+    }
+
+    if (membersTotal) {
+        membersTotal.textContent = membros;
+    }
+}
+
+function aplicarFiltrosUsuarios() {
+    const searchInput = document.getElementById(
+        "admin-users-search"
+    );
+
+    const statusFilter = document.getElementById(
+        "admin-users-status-filter"
+    );
+
+    const roleFilter = document.getElementById(
+        "admin-users-role-filter"
+    );
+
+    const permissionFilter = document.getElementById(
+        "admin-users-permission-filter"
+    );
+
+    const termo = normalizarTextoAdmin(
+        searchInput?.value.trim() || ""
+    );
+
+    const status = statusFilter?.value || "";
+    const role = roleFilter?.value || "";
+    const permissao = permissionFilter?.value || "";
+
+    const usuariosFiltrados = adminUsersData.filter(
+        (usuario) => {
+            const textoCompleto = normalizarTextoAdmin(`
+                ${usuario.nome}
+                ${usuario.email}
+            `);
+
+            const correspondeBusca =
+                !termo || textoCompleto.includes(termo);
+
+            const correspondeStatus =
+                !status || usuario.status === status;
+
+            const correspondeRole =
+                !role || usuario.role === role;
+
+            const correspondePermissao =
+                !permissao ||
+                usuario.permissao === permissao;
+
+            return (
+                correspondeBusca &&
+                correspondeStatus &&
+                correspondeRole &&
+                correspondePermissao
+            );
+        }
+    );
+
+    renderizarUsuariosAdmin(usuariosFiltrados);
+}
+
+function gerarIdUsuario(nome) {
+    const slug = nome
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+
+    return `${slug || "novo-usuario"}-${Date.now()}`;
+}
+
+function obterPermissoesMarcadasUsuario() {
+    return Array.from(
+        document.querySelectorAll(
+            ".admin-permission-options input[type='checkbox']:checked"
+        )
+    ).map((checkbox) => checkbox.value);
+}
+
+function marcarPermissoesUsuario(permissoes = []) {
+    document
+        .querySelectorAll(
+            ".admin-permission-options input[type='checkbox']"
+        )
+        .forEach((checkbox) => {
+            checkbox.checked = permissoes.includes(
+                checkbox.value
+            );
+        });
+}
+
+function abrirModalUsuario(usuario = null) {
+    const modal = document.getElementById(
+        "admin-user-modal"
+    );
+
+    const modalTitle = document.getElementById(
+        "admin-user-modal-title"
+    );
+
+    const idInput = document.getElementById(
+        "admin-user-id"
+    );
+
+    const nameInput = document.getElementById(
+        "admin-user-name"
+    );
+
+    const emailInput = document.getElementById(
+        "admin-user-email"
+    );
+
+    if (
+        !modal ||
+        !idInput ||
+        !nameInput ||
+        !emailInput
+    ) {
+        return;
+    }
+
+    if (usuario) {
+        if (modalTitle) {
+            modalTitle.textContent = "Editar usuário";
+        }
+
+        idInput.value = usuario.id;
+        nameInput.value = usuario.nome;
+        emailInput.value = usuario.email;
+
+        const roleInput = document.querySelector(
+            `input[name="admin-user-role"][value="${usuario.role}"]`
+        );
+
+        const permissionInput = document.querySelector(
+            `input[name="admin-user-permission"][value="${usuario.permissao}"]`
+        );
+
+        if (roleInput) {
+            roleInput.checked = true;
+        }
+
+        if (permissionInput) {
+            permissionInput.checked = true;
+        }
+
+        marcarPermissoesUsuario(
+            usuario.permissoesEspecificas || []
+        );
+    } else {
+        if (modalTitle) {
+            modalTitle.textContent = "Novo usuário";
+        }
+
+        idInput.value = "";
+        nameInput.value = "";
+        emailInput.value = "";
+
+        const memberInput = document.querySelector(
+            'input[name="admin-user-role"][value="membro"]'
+        );
+
+        const editorInput = document.querySelector(
+            'input[name="admin-user-permission"][value="editor"]'
+        );
+
+        if (memberInput) {
+            memberInput.checked = true;
+        }
+
+        if (editorInput) {
+            editorInput.checked = true;
+        }
+
+        marcarPermissoesUsuario([
+            "artigos_visualizar",
+            "artigos_criar",
+            "artigos_editar",
+            "artigos_publicar",
+            "categorias_visualizar"
+        ]);
+    }
+
+    modal.hidden = false;
+
+    window.setTimeout(() => {
+        nameInput.focus();
+    }, 50);
+}
+
+function fecharModalUsuario() {
+    const modal = document.getElementById(
+        "admin-user-modal"
+    );
+
+    const form = document.getElementById(
+        "admin-user-form"
+    );
+
+    if (modal) {
+        modal.hidden = true;
+    }
+
+    if (form) {
+        form.reset();
+    }
+}
+
+function salvarUsuarioFormulario(event) {
+    event.preventDefault();
+
+    const idInput = document.getElementById(
+        "admin-user-id"
+    );
+
+    const nameInput = document.getElementById(
+        "admin-user-name"
+    );
+
+    const emailInput = document.getElementById(
+        "admin-user-email"
+    );
+
+    const roleInput = document.querySelector(
+        'input[name="admin-user-role"]:checked'
+    );
+
+    const permissionInput = document.querySelector(
+        'input[name="admin-user-permission"]:checked'
+    );
+
+    if (
+        !idInput ||
+        !nameInput ||
+        !emailInput ||
+        !roleInput ||
+        !permissionInput
+    ) {
+        return;
+    }
+
+    const nome = nameInput.value.trim();
+    const email = emailInput.value.trim();
+
+    if (!nome || !email) {
+        return;
+    }
+
+    const usuarioExistente = adminUsersData.find(
+        (usuario) => usuario.id === idInput.value
+    );
+
+    const usuario = {
+        id:
+            idInput.value ||
+            gerarIdUsuario(nome),
+        nome,
+        email,
+        role: roleInput.value,
+        permissao: permissionInput.value,
+        status:
+            usuarioExistente?.status || "ativo",
+        criadoEm:
+            usuarioExistente?.criadoEm ||
+            new Date().toLocaleDateString("pt-BR"),
+        permissoesEspecificas:
+            obterPermissoesMarcadasUsuario()
+    };
+
+    const indiceExistente = adminUsersData.findIndex(
+        (item) => item.id === usuario.id
+    );
+
+    if (indiceExistente >= 0) {
+        adminUsersData[indiceExistente] = usuario;
+    } else {
+        adminUsersData.unshift(usuario);
+    }
+
+    salvarUsuariosLocais(adminUsersData);
+
+    atualizarResumoUsuarios();
+    aplicarFiltrosUsuarios();
+    fecharModalUsuario();
+}
+
+function alternarStatusUsuario(usuarioId) {
+    adminUsersData = adminUsersData.map((usuario) => {
+        if (usuario.id !== usuarioId) {
+            return usuario;
+        }
+
+        return {
+            ...usuario,
+            status:
+                usuario.status === "ativo"
+                    ? "desativado"
+                    : "ativo"
+        };
+    });
+
+    salvarUsuariosLocais(adminUsersData);
+    atualizarResumoUsuarios();
+    aplicarFiltrosUsuarios();
+}
+
+function editarUsuario(usuarioId) {
+    const usuario = adminUsersData.find(
+        (item) => item.id === usuarioId
+    );
+
+    if (!usuario) {
+        return;
+    }
+
+    abrirModalUsuario(usuario);
+}
+
+function inicializarGerenciamentoUsuarios() {
+    const usersList = document.getElementById(
+        "admin-users-list"
+    );
+
+    if (!usersList) {
+        return;
+    }
+
+    const newButton = document.getElementById(
+        "admin-new-user-button"
+    );
+
+    const closeButton = document.getElementById(
+        "admin-user-modal-close"
+    );
+
+    const cancelButton = document.getElementById(
+        "admin-user-cancel-button"
+    );
+
+    const modal = document.getElementById(
+        "admin-user-modal"
+    );
+
+    const form = document.getElementById(
+        "admin-user-form"
+    );
+
+    const searchInput = document.getElementById(
+        "admin-users-search"
+    );
+
+    const statusFilter = document.getElementById(
+        "admin-users-status-filter"
+    );
+
+    const roleFilter = document.getElementById(
+        "admin-users-role-filter"
+    );
+
+    const permissionFilter = document.getElementById(
+        "admin-users-permission-filter"
+    );
+
+    adminUsersData = obterUsuariosLocais();
+
+    renderizarUsuariosAdmin();
+    atualizarResumoUsuarios();
+
+    if (newButton) {
+        newButton.onclick = () => {
+            abrirModalUsuario();
+        };
+    }
+
+    if (closeButton) {
+        closeButton.onclick = fecharModalUsuario;
+    }
+
+    if (cancelButton) {
+        cancelButton.onclick = fecharModalUsuario;
+    }
+
+    if (form) {
+        form.onsubmit = salvarUsuarioFormulario;
+    }
+
+    if (searchInput) {
+        searchInput.oninput = aplicarFiltrosUsuarios;
+    }
+
+    if (statusFilter) {
+        statusFilter.onchange = aplicarFiltrosUsuarios;
+    }
+
+    if (roleFilter) {
+        roleFilter.onchange = aplicarFiltrosUsuarios;
+    }
+
+    if (permissionFilter) {
+        permissionFilter.onchange =
+            aplicarFiltrosUsuarios;
+    }
+
+    usersList.onclick = (event) => {
+        const actionButton = event.target.closest(
+            "[data-user-action]"
+        );
+
+        if (!actionButton) {
+            return;
+        }
+
+        const action = actionButton.dataset.userAction;
+        const userId = actionButton.dataset.userId;
+
+        if (action === "edit") {
+            editarUsuario(userId);
+        }
+
+        if (action === "toggle-status") {
+            alternarStatusUsuario(userId);
+        }
+    };
+
+    if (modal) {
+        modal.onclick = (event) => {
+            if (event.target === modal) {
+                fecharModalUsuario();
+            }
+        };
+    }
+
+    document.addEventListener("keydown", (event) => {
+        if (
+            event.key === "Escape" &&
+            modal &&
+            !modal.hidden
+        ) {
+            fecharModalUsuario();
+        }
+    });
+}
+
+inicializarGerenciamentoUsuarios();

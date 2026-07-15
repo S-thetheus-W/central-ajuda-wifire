@@ -370,9 +370,69 @@ function renderizarArtigo(dados) {
     }
 
     const artigoId = pegarParametroUrl("id") || "login-social";
-    const artigo = dados.artigos.find((item) => item.id === artigoId);
 
-    if (!artigo) {
+let artigoPreview = null;
+let artigosLocais = [];
+
+try {
+    artigoPreview = JSON.parse(
+        localStorage.getItem("wifire-studio-preview") || "null"
+    );
+
+    artigosLocais = JSON.parse(
+        localStorage.getItem("wifire-studio-artigos") || "[]"
+    );
+} catch (erro) {
+    console.warn(
+        "Não foi possível ler os artigos armazenados localmente.",
+        erro
+    );
+}
+
+const artigoLocal = artigosLocais.find(
+    (item) => item.id === artigoId
+);
+
+const artigoJson = dados.artigos.find(
+    (item) => item.id === artigoId
+);
+
+const artigo =
+    artigoPreview?.id === artigoId
+        ? artigoPreview
+        : artigoLocal || artigoJson;
+
+if (artigo) {
+    const categoriaEncontrada = dados.categorias.find(
+        (categoria) => categoria.id === artigo.categoriaId
+    );
+
+    artigo.categoria =
+        categoriaEncontrada?.nome ||
+        artigo.categoria ||
+        "Categoria não definida";
+
+    artigo.atualizado = artigo.atualizado || "agora";
+
+    artigo.tempoLeitura =
+        artigo.tempoLeitura ||
+        "Tempo de leitura não informado";
+
+    artigo.likes = artigo.likes || 0;
+    artigo.dislikes = artigo.dislikes || 0;
+    artigo.relacionados = artigo.relacionados || [];
+    artigo.faq = artigo.faq || [];
+
+    artigo.conteudo = {
+        introducao: "",
+        antesDeComecar: [],
+        passoAPasso: [],
+        dica: "",
+        proximosPassos: "",
+        ...artigo.conteudo
+    };
+} if (!artigo) {
+
     articleContent.innerHTML = `
         <div class="empty-state-box">
             <span class="material-symbols-outlined">error</span>
