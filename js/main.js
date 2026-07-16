@@ -362,6 +362,58 @@ function renderizarCategoria(dados) {
 
 /* -------------------------------------------------------*/
 
+function atualizarMenuNestaPagina() {
+    const menuLista = document.querySelector(
+        ".article-sidebar-box ul"
+    );
+
+    if (!menuLista) {
+        return;
+    }
+
+    const secoesDisponiveis = [
+        {
+            id: "antes-de-comecar",
+            titulo: "Antes de começar"
+        },
+        {
+            id: "passo-a-passo",
+            titulo: "Passo a passo"
+        },
+        {
+            id: "problemas-comuns",
+            titulo: "Problemas comuns"
+        },
+        {
+            id: "proximos-passos",
+            titulo: "Próximos passos"
+        }
+    ].filter((secao) =>
+        document.getElementById(secao.id)
+    );
+
+    menuLista.innerHTML = secoesDisponiveis
+        .map(
+            (secao) => `
+                <li>
+                    <a href="#${secao.id}">
+                        ${secao.titulo}
+                    </a>
+                </li>
+            `
+        )
+        .join("");
+
+    const menuBox = menuLista.closest(
+        ".article-sidebar-box"
+    );
+
+    if (menuBox) {
+        menuBox.hidden =
+            secoesDisponiveis.length === 0;
+    }
+}
+
 function renderizarArtigo(dados) {
     const articleContent = document.getElementById("article-content");
 
@@ -376,11 +428,11 @@ let artigosLocais = [];
 
 try {
     artigoPreview = JSON.parse(
-        localStorage.getItem("wifire-studio-preview") || "null"
+        localStorage.getItem("Wifire-studio-preview") || "null"
     );
 
     artigosLocais = JSON.parse(
-        localStorage.getItem("wifire-studio-artigos") || "[]"
+        localStorage.getItem("Wifire-studio-artigos") || "[]"
     );
 } catch (erro) {
     console.warn(
@@ -441,10 +493,68 @@ if (artigo) {
             <a href="../index.html">Voltar para a Central</a>
         </div>
     `;
+
+    const pageSectionsList = document.getElementById(
+    "article-page-sections-list"
+);
+
+if (pageSectionsList) {
+    const secoesDisponiveis = [];
+
+    if (artigo.conteudo.antesDeComecar.length) {
+        secoesDisponiveis.push({
+            id: "antes-de-comecar",
+            titulo: "Antes de começar"
+        });
+    }
+
+    if (artigo.conteudo.passoAPasso.length) {
+        secoesDisponiveis.push({
+            id: "passo-a-passo",
+            titulo: "Passo a passo"
+        });
+    }
+
+    if (artigo.faq.length) {
+        secoesDisponiveis.push({
+            id: "problemas-comuns",
+            titulo: "Problemas comuns"
+        });
+    }
+
+    if (artigo.conteudo.proximosPassos?.trim()) {
+        secoesDisponiveis.push({
+            id: "proximos-passos",
+            titulo: "Próximos passos"
+        });
+    }
+
+    pageSectionsList.innerHTML = secoesDisponiveis
+        .map(
+            (secao) => `
+                <li>
+                    <a href="#${secao.id}">
+                        ${secao.titulo}
+                    </a>
+                </li>
+            `
+        )
+        .join("");
+
+    const pageSectionsBox = pageSectionsList.closest(
+        ".article-sidebar-box"
+    );
+
+    if (pageSectionsBox) {
+        pageSectionsBox.hidden =
+            secoesDisponiveis.length === 0;
+    }
+}
+
     return;
 }
 
-    document.title = `${artigo.titulo} - Central de Ajuda WiFire`;
+    document.title = `${artigo.titulo} - Central de Ajuda Wifire`;
 
     const articleTitle = document.getElementById("article-title");
     const articleSummary = document.getElementById("article-summary");
@@ -601,41 +711,102 @@ if (feedbackLike && feedbackDislike && feedbackLikeCount && feedbackDislikeCount
     articleContent.innerHTML = `
         <p>${artigo.conteudo.introducao}</p>
 
-        <h2 id="antes-de-comecar">Antes de começar</h2>
-        <ul>
-            ${artigo.conteudo.antesDeComecar.map(item => `<li>${item}</li>`).join("")}
-        </ul>
+        ${
+    artigo.conteudo.antesDeComecar.length
+        ? `
+            <h2 id="antes-de-comecar">
+                Antes de começar
+            </h2>
 
-        <h2 id="passo-a-passo">Passo a passo</h2>
-        <ol>
-            ${artigo.conteudo.passoAPasso.map(item => `<li>${item}</li>`).join("")}
-        </ol>
+            <ul>
+                ${artigo.conteudo.antesDeComecar
+                    .map(item => `<li>${item}</li>`)
+                    .join("")}
+            </ul>
+        `
+        : ""
+        }
 
-        <div class="article-tip-box">
-            <span class="material-symbols-outlined">lightbulb</span>
-            <div>
-                <strong>Dica:</strong>
-                <p>${artigo.conteudo.dica}</p>
-            </div>
-        </div>
+        ${
+    artigo.conteudo.passoAPasso.length
+        ? `
+            <h2 id="passo-a-passo">
+                Passo a passo
+            </h2>
 
-        <h2 id="problemas-comuns">Problemas comuns</h2>
+            <ol>
+                ${artigo.conteudo.passoAPasso
+                    .map(item => `<li>${item}</li>`)
+                    .join("")}
+            </ol>
+        `
+        : ""
+}
 
-        ${artigo.faq.map(item => `
-            <details class="article-faq-item">
-                <summary>
-                    <span>${item.pergunta}</span>
-                    <span class="material-symbols-outlined">expand_more</span>
-                </summary>
+        ${
+    artigo.conteudo.dica?.trim()
+        ? `
+            <div class="article-tip-box">
+                <span class="material-symbols-outlined">
+                    lightbulb
+                </span>
 
-                <div class="faq-answer">
-                    ${item.resposta}
+                <div>
+                    <strong>Dica:</strong>
+
+                    <p>
+                        ${artigo.conteudo.dica}
+                    </p>
                 </div>
-            </details>
-        `).join("")}
+            </div>
+        `
+        : ""
+        }
 
-        <h2 id="proximos-passos">Próximos passos</h2>
-        <p>${artigo.conteudo.proximosPassos}</p>
+        ${
+    artigo.faq.length
+        ? `
+            <h2 id="problemas-comuns">
+                Problemas comuns
+            </h2>
+
+            ${artigo.faq
+                .map(
+                    (item) => `
+                        <details class="article-faq-item">
+                            <summary>
+                                <span>${item.pergunta}</span>
+
+                                <span class="material-symbols-outlined">
+                                    expand_more
+                                </span>
+                            </summary>
+
+                            <div class="faq-answer">
+                                ${item.resposta}
+                            </div>
+                        </details>
+                    `
+                )
+                .join("")}
+        `
+        : ""
+}
+        
+
+        ${
+    artigo.conteudo.proximosPassos?.trim()
+        ? `
+            <h2 id="proximos-passos">
+                Próximos passos
+            </h2>
+
+            <p>
+                ${artigo.conteudo.proximosPassos}
+            </p>
+        `
+        : ""
+}
     `;
 }
 

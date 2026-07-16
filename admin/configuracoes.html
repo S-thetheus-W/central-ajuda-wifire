@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wifire Studio - Configurações</title>
+
+    <link rel="icon" type="image/png" href="../imagens/logoicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-app-page">
+
+    <div class="admin-app-layout">
+
+        <!-- SIDEBAR PRINCIPAL -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-header">
+
+                <a href="dashboard.html" class="admin-brand-link">
+
+                    <img
+                        src="../imagens/logo prototipo.png"
+                        alt="Logo Wifire"
+                        class="admin-brand-logo"
+                    >
+
+                    <div class="admin-brand-text">
+                        <strong>Wifire</strong>
+                        <span>Studio</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+            <nav
+                class="admin-sidebar-nav"
+                aria-label="Navegação administrativa"
+            >
+
+                <a href="dashboard.html" class="admin-nav-link">
+
+                    <span class="material-symbols-outlined">
+                        dashboard
+                    </span>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="artigos.html" class="admin-nav-link">
+
+                    <span class="material-symbols-outlined">
+                        article
+                    </span>
+
+                    <span>Artigos</span>
+
+                </a>
+
+                <a href="categorias.html" class="admin-nav-link">
+
+                    <span class="material-symbols-outlined">
+                        folder
+                    </span>
+
+                    <span>Categorias</span>
+
+                </a>
+
+                <a href="usuarios.html" class="admin-nav-link">
+
+                    <span class="material-symbols-outlined">
+                        group
+                    </span>
+
+                    <span>Usuários</span>
+
+                </a>
+
+                <a
+                    href="configuracoes.html"
+                    class="admin-nav-link active"
+                >
+
+                    <span class="material-symbols-outlined">
+                        settings
+                    </span>
+
+                    <span>Configurações</span>
+
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                <button
+                    type="button"
+                    class="admin-logout-button"
+                    id="admin-logout-button"
+                >
+
+                    <span class="material-symbols-outlined">
+                        logout
+                    </span>
+
+                    Sair
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        id="admin-sidebar-toggle"
+                        aria-label="Abrir ou fechar menu lateral"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            menu
+                        </span>
+
+                    </button>
+
+                    <div>
+
+                        <span class="admin-topbar-eyebrow">
+                            Wifire Studio
+                        </span>
+
+                        <h1>Configurações</h1>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-icon-button"
+                        aria-label="Notificações"
+                    >
+
+                        <span class="material-symbols-outlined">
+                            notifications
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-profile-button"
+                        id="admin-profile-button"
+                    >
+
+                        <div class="admin-profile-avatar">
+                            MO
+                        </div>
+
+                        <div class="admin-profile-info">
+
+                            <strong>Matheus Oliveira</strong>
+                            <span>Administrador</span>
+
+                        </div>
+
+                        <span class="material-symbols-outlined">
+                            expand_more
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <main class="admin-content">
+
+                <section class="admin-page-header">
+
+                    <div>
+
+                        <span class="admin-page-label">
+                            Administração
+                        </span>
+
+                        <h2>Configurações do Wifire Studio</h2>
+
+                        <p>
+                            Gerencie preferências da Central de Ajuda,
+                            conteúdo, SEO, integrações e segurança.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-settings-header-actions">
+
+                        <button
+                            type="button"
+                            class="admin-secondary-button"
+                            id="admin-settings-reset-button"
+                        >
+                            Restaurar padrões
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-primary-button"
+                            id="admin-settings-save-button"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                save
+                            </span>
+
+                            Salvar alterações
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div
+                    class="admin-settings-message"
+                    id="admin-settings-message"
+                    hidden
+                ></div>
+
+                <!-- LAYOUT INTERNO -->
+                <section class="admin-settings-layout">
+
+                    <!-- NAVEGAÇÃO DAS CONFIGURAÇÕES -->
+                    <aside class="admin-settings-navigation">
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button active"
+                            data-settings-tab="geral"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                tune
+                            </span>
+
+                            <span>
+                                <strong>Geral</strong>
+                                <small>Dados básicos da Central</small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button"
+                            data-settings-tab="aparencia"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                palette
+                            </span>
+
+                            <span>
+                                <strong>Aparência</strong>
+                                <small>Tema do painel</small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button"
+                            data-settings-tab="conteudo"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                article
+                            </span>
+
+                            <span>
+                                <strong>Conteúdo</strong>
+                                <small>Publicação e Home</small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button"
+                            data-settings-tab="seo"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+
+                            <span>
+                                <strong>SEO</strong>
+                                <small>Mecanismos de busca</small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button"
+                            data-settings-tab="integracoes"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                extension
+                            </span>
+
+                            <span>
+                                <strong>Integrações</strong>
+                                <small>Serviços externos</small>
+                            </span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="admin-settings-nav-button"
+                            data-settings-tab="seguranca"
+                        >
+
+                            <span class="material-symbols-outlined">
+                                shield
+                            </span>
+
+                            <span>
+                                <strong>Segurança</strong>
+                                <small>Acesso e proteção</small>
+                            </span>
+
+                        </button>
+
+                    </aside>
+
+                    <!-- PAINÉIS -->
+                    <div class="admin-settings-content">
+
+                        <!-- GERAL -->
+                        <section
+                            class="admin-settings-panel active"
+                            data-settings-panel="geral"
+                        >
+
+                            <header class="admin-settings-panel-header">
+
+                                <div>
+
+                                    <span class="material-symbols-outlined">
+                                        tune
+                                    </span>
+
+                                    <div>
+                                        <h3>Configurações gerais</h3>
+
+                                        <p>
+                                            Defina as informações principais
+                                            da Central de Ajuda.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </header>
+
+                            <div class="admin-settings-card">
+
+                                <div class="admin-settings-form-grid">
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-site-name">
+                                            Nome da Central
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="settings-site-name"
+                                            value="Central de Ajuda Wifire"
+                                        >
+
+                                    </div>
+
+                                    <div class="admin-form-group">
+
+    <label for="settings-public-url">
+        URL pública
+    </label>
+
+    <div class="admin-settings-copy-field">
+
+        <input
+            type="url"
+            id="settings-public-url"
+            readonly
+        >
+
+        <button
+            type="button"
+            class="admin-settings-copy-button"
+            id="settings-copy-public-url"
+        >
+            <span class="material-symbols-outlined">
+                content_copy
+            </span>
+
+            Copiar
+        </button>
+
+    </div>
+
+    <small>
+        Endereço público atual da Central de Ajuda.
+    </small>
+
+</div>
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-support-email">
+                                            E-mail de atendimento
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            id="settings-support-email"
+                                            value="atendimento@Wifire.me"
+                                        >
+
+                                    </div>
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-default-language">
+                                            Idioma padrão
+                                        </label>
+
+                                        <select id="settings-default-language">
+
+                                            <option value="pt-BR">
+                                                Português
+                                            </option>
+
+                                            <option value="en-US">
+                                                Inglês
+                                            </option>
+
+                                            <option value="es-ES">
+                                                Espanhol
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="admin-form-group">
+
+    <label>
+        Versão atual
+    </label>
+
+    <div
+        class="admin-settings-readonly-value"
+        id="settings-version"
+    >
+        4.2.1
+    </div>
+
+    <small>
+        Definida automaticamente pela versão publicada do sistema.
+    </small>
+
+</div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- APARÊNCIA -->
+                       <!-- APARÊNCIA -->
+<section
+    class="admin-settings-panel"
+    data-settings-panel="aparencia"
+    hidden
+>
+
+    <header class="admin-settings-panel-header">
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                palette
+            </span>
+
+            <div>
+                <h3>Aparência do painel</h3>
+
+                <p>
+                    Escolha como o Wifire Studio será
+                    exibido para você.
+                </p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="admin-settings-card">
+
+        <fieldset class="admin-settings-fieldset">
+
+            <legend>Tema do painel</legend>
+
+            <div class="admin-theme-options">
+
+                <label class="admin-theme-option">
+
+                    <input
+                        type="radio"
+                        name="settings-admin-theme"
+                        value="light"
+                        checked
+                    >
+
+                    <span class="admin-theme-preview light">
+
+                        <span
+                            class="admin-theme-preview-sidebar"
+                        ></span>
+
+                        <span
+                            class="admin-theme-preview-content"
+                        >
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </span>
+
+                    </span>
+
+                    <span>
+                        <strong>Claro</strong>
+                        <small>Tema padrão atual.</small>
+                    </span>
+
+                </label>
+
+                <label class="admin-theme-option">
+
+                    <input
+                        type="radio"
+                        name="settings-admin-theme"
+                        value="dark"
+                    >
+
+                    <span class="admin-theme-preview dark">
+
+                        <span
+                            class="admin-theme-preview-sidebar"
+                        ></span>
+
+                        <span
+                            class="admin-theme-preview-content"
+                        >
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </span>
+
+                    </span>
+
+                    <span>
+                        <strong>Escuro</strong>
+
+                        <small>
+                            Reduz o brilho do painel.
+                        </small>
+                    </span>
+
+                </label>
+
+                <label class="admin-theme-option">
+
+                    <input
+                        type="radio"
+                        name="settings-admin-theme"
+                        value="system"
+                    >
+
+                    <span class="admin-theme-preview system">
+
+                        <span
+                            class="admin-theme-preview-sidebar"
+                        ></span>
+
+                        <span
+                            class="admin-theme-preview-content"
+                        >
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </span>
+
+                    </span>
+
+                    <span>
+                        <strong>Seguir o sistema</strong>
+
+                        <small>
+                            Utiliza a preferência do dispositivo.
+                        </small>
+                    </span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+        <div class="admin-settings-info-box">
+
+            <span class="material-symbols-outlined">
+                info
+            </span>
+
+            <p>
+                Esta configuração afeta apenas o painel
+                administrativo. A Central pública permanece
+                com a identidade visual atual da Wifire.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+                        <!-- CONTEÚDO -->
+                        <section
+                            class="admin-settings-panel"
+                            data-settings-panel="conteudo"
+                            hidden
+                        >
+
+                            <header class="admin-settings-panel-header">
+
+                                <div>
+
+                                    <span class="material-symbols-outlined">
+                                        article
+                                    </span>
+
+                                    <div>
+                                        <h3>Configurações de conteúdo</h3>
+
+                                        <p>
+                                            Defina padrões de publicação e os
+                                            artigos exibidos na Home.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </header>
+
+                            <!-- PADRÕES DE ARTIGOS -->
+                            <div class="admin-settings-card">
+
+                                <div class="admin-settings-section-title">
+
+                                    <div>
+                                        <h4>Padrões de novos artigos</h4>
+
+                                        <p>
+                                            Valores aplicados automaticamente
+                                            ao criar um conteúdo.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div class="admin-settings-form-grid">
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-default-status">
+                                            Status padrão
+                                        </label>
+
+                                        <select id="settings-default-status">
+
+                                            <option value="rascunho">
+                                                Rascunho
+                                            </option>
+
+                                            <option value="publicado">
+                                                Publicado
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-default-visibility">
+                                            Visibilidade padrão
+                                        </label>
+
+                                        <select id="settings-default-visibility">
+
+                                            <option value="publico">
+                                                Público
+                                            </option>
+
+                                            <option value="interno">
+                                                Interno
+                                            </option>
+
+                                            <option value="privado">
+                                                Privado
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="admin-settings-switch-list">
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Exigir categoria para publicar
+                                            </strong>
+
+                                            <small>
+                                                Impede a publicação de artigos
+                                                sem categoria.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-require-category"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Exibir tempo de leitura
+                                            </strong>
+
+                                            <small>
+                                                Mostra a estimativa no artigo
+                                                público.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-show-reading-time"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Exibir artigos relacionados
+                                            </strong>
+
+                                            <small>
+                                                Mostra recomendações ao final
+                                                do conteúdo.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-show-related"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Permitir avaliações
+                                            </strong>
+
+                                            <small>
+                                                Mantém os botões de gostei e
+                                                não gostei.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-enable-feedback"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- RECENTES -->
+                            <div class="admin-settings-card">
+
+                                <div class="admin-home-section-header">
+
+                                    <div>
+
+                                        <h4>Artigos recentes</h4>
+
+                                        <p>
+                                            Configure os conteúdos exibidos na
+                                            coluna de artigos recentes.
+                                        </p>
+
+                                    </div>
+
+                                    <label class="admin-inline-switch">
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-recent-enabled"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                        <span>Exibir seção</span>
+
+                                    </label>
+
+                                </div>
+
+                                <div class="admin-home-selection-mode">
+
+                                    <label class="admin-radio-option">
+
+                                        <input
+                                            type="radio"
+                                            name="settings-recent-mode"
+                                            value="automatic"
+                                            checked
+                                        >
+
+                                        <span>
+                                            <strong>Automático</strong>
+
+                                            <small>
+                                                Exibe os cinco últimos artigos
+                                                publicados.
+                                            </small>
+                                        </span>
+
+                                    </label>
+
+                                    <label class="admin-radio-option">
+
+                                        <input
+                                            type="radio"
+                                            name="settings-recent-mode"
+                                            value="manual"
+                                        >
+
+                                        <span>
+                                            <strong>Manual</strong>
+
+                                            <small>
+                                                Permite escolher até cinco
+                                                artigos.
+                                            </small>
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                                <div
+                                    class="admin-home-manual-selection"
+                                    id="settings-recent-manual"
+                                    hidden
+                                >
+
+                                    <div class="admin-article-selection-search">
+
+                                        <div class="admin-search-box">
+
+                                            <span class="material-symbols-outlined">
+                                                search
+                                            </span>
+
+                                            <input
+                                                type="search"
+                                                id="settings-recent-search"
+                                                placeholder="Pesquisar artigo publicado"
+                                                autocomplete="off"
+                                            >
+
+                                        </div>
+
+                                        <div
+                                            class="admin-article-search-results"
+                                            id="settings-recent-results"
+                                            hidden
+                                        ></div>
+
+                                    </div>
+
+                                    <div
+                                        class="admin-selected-home-articles"
+                                        id="settings-recent-selected"
+                                    >
+
+                                        <p class="admin-editor-empty-text">
+                                            Nenhum artigo selecionado.
+                                        </p>
+
+                                    </div>
+
+                                    <small class="admin-home-limit-text">
+                                        Máximo de 5 artigos.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <!-- POPULARES -->
+                            <div class="admin-settings-card">
+
+                                <div class="admin-home-section-header">
+
+                                    <div>
+
+                                        <h4>Artigos populares</h4>
+
+                                        <p>
+                                            Configure os conteúdos exibidos na
+                                            coluna de artigos populares.
+                                        </p>
+
+                                    </div>
+
+                                    <label class="admin-inline-switch">
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-popular-enabled"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                        <span>Exibir seção</span>
+
+                                    </label>
+
+                                </div>
+
+                                <div class="admin-home-selection-mode">
+
+                                    <label class="admin-radio-option">
+
+                                        <input
+                                            type="radio"
+                                            name="settings-popular-mode"
+                                            value="automatic"
+                                            checked
+                                        >
+
+                                        <span>
+                                            <strong>Automático</strong>
+
+                                            <small>
+                                                Exibe os artigos marcados como
+                                                populares.
+                                            </small>
+                                        </span>
+
+                                    </label>
+
+                                    <label class="admin-radio-option">
+
+                                        <input
+                                            type="radio"
+                                            name="settings-popular-mode"
+                                            value="manual"
+                                        >
+
+                                        <span>
+                                            <strong>Manual</strong>
+
+                                            <small>
+                                                Permite escolher até cinco
+                                                artigos.
+                                            </small>
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                                <div
+                                    class="admin-home-manual-selection"
+                                    id="settings-popular-manual"
+                                    hidden
+                                >
+
+                                    <div class="admin-article-selection-search">
+
+                                        <div class="admin-search-box">
+
+                                            <span class="material-symbols-outlined">
+                                                search
+                                            </span>
+
+                                            <input
+                                                type="search"
+                                                id="settings-popular-search"
+                                                placeholder="Pesquisar artigo publicado"
+                                                autocomplete="off"
+                                            >
+
+                                        </div>
+
+                                        <div
+                                            class="admin-article-search-results"
+                                            id="settings-popular-results"
+                                            hidden
+                                        ></div>
+
+                                    </div>
+
+                                    <div
+                                        class="admin-selected-home-articles"
+                                        id="settings-popular-selected"
+                                    >
+
+                                        <p class="admin-editor-empty-text">
+                                            Nenhum artigo selecionado.
+                                        </p>
+
+                                    </div>
+
+                                    <small class="admin-home-limit-text">
+                                        Máximo de 5 artigos.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- SEO -->
+                        <!-- SEO -->
+<section
+    class="admin-settings-panel"
+    data-settings-panel="seo"
+    hidden
+>
+
+    <header class="admin-settings-panel-header">
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                search
+            </span>
+
+            <div>
+                <h3>Configurações de SEO</h3>
+
+                <p>
+                    Defina as informações padrão exibidas
+                    nos mecanismos de busca.
+                </p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="admin-settings-card">
+
+        <div class="admin-settings-form-grid">
+
+            <div class="admin-form-group full-width">
+
+                <label for="settings-seo-title">
+                    Título padrão
+                </label>
+
+                <input
+                    type="text"
+                    id="settings-seo-title"
+                    value="Central de Ajuda Wifire"
+                >
+
+                <small>
+                    Título utilizado quando uma página não
+                    possui um título SEO específico.
+                </small>
+
+            </div>
+
+            <div class="admin-form-group full-width">
+
+                <label for="settings-seo-description">
+                    Meta descrição padrão
+                </label>
+
+                <textarea
+                    id="settings-seo-description"
+                    rows="4"
+                    maxlength="160"
+                    placeholder="Encontre guias, tutoriais e respostas sobre a plataforma Wifire."
+                ></textarea>
+
+                <small>
+                    Resumo que pode aparecer nos resultados
+                    dos mecanismos de busca.
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="admin-seo-preview">
+
+            <span class="admin-seo-preview-label">
+                Prévia aproximada no Google
+            </span>
+
+            <div class="admin-seo-preview-box">
+
+                <span
+                    class="admin-seo-preview-url"
+                    id="settings-seo-preview-url"
+                >
+                    ajuda.Wifire.me
+                </span>
+
+                <strong id="settings-seo-preview-title">
+                    Central de Ajuda Wifire
+                </strong>
+
+                <p id="settings-seo-preview-description">
+                    Encontre guias, tutoriais e respostas
+                    sobre a plataforma Wifire.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="admin-seo-status-list">
+
+            <div class="admin-seo-status-item">
+
+                <span class="material-symbols-outlined">
+                    check_circle
+                </span>
+
+                <div>
+                    <strong>Indexação</strong>
+
+                    <small>
+                        Ativada pela configuração técnica
+                        do site.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="admin-seo-status-item">
+
+                <span class="material-symbols-outlined">
+                    account_tree
+                </span>
+
+                <div>
+                    <strong>Sitemap</strong>
+
+                    <small>
+                        Será gerado automaticamente pelo
+                        sistema ou CMS.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="admin-seo-status-item">
+
+                <span class="material-symbols-outlined">
+                    link
+                </span>
+
+                <div>
+                    <strong>URLs amigáveis</strong>
+
+                    <small>
+                        Ativadas automaticamente para os
+                        artigos.
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+                        <!-- INTEGRAÇÕES -->
+                        <!-- INTEGRAÇÕES -->
+<section
+    class="admin-settings-panel"
+    data-settings-panel="integracoes"
+    hidden
+>
+
+    <header class="admin-settings-panel-header">
+
+        <div>
+
+            <span class="material-symbols-outlined">
+                extension
+            </span>
+
+            <div>
+                <h3>Integrações</h3>
+
+                <p>
+                    Acompanhe os serviços externos previstos
+                    para o funcionamento completo da Central.
+                </p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="admin-integrations-grid">
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    web
+                </span>
+
+                <span class="admin-integration-status evaluating">
+                    Em avaliação
+                </span>
+
+            </div>
+
+            <h4>WordPress / CMS</h4>
+
+            <p>
+                Possível plataforma para gerenciamento,
+                edição, armazenamento e publicação dos
+                artigos da Central.
+            </p>
+
+        </article>
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    confirmation_number
+                </span>
+
+                <span class="admin-integration-status pending">
+                    Pendente
+                </span>
+
+            </div>
+
+            <h4>Movidesk</h4>
+
+            <p>
+                Integração prevista para abertura de chamados
+                e direcionamento do atendimento ao usuário.
+            </p>
+
+        </article>
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    smart_toy
+                </span>
+
+                <span class="admin-integration-status pending">
+                    Pendente
+                </span>
+
+            </div>
+
+            <h4>Oráculo</h4>
+
+            <p>
+                Integração do chat inteligente da Wifire
+                com os conteúdos da Central de Ajuda.
+            </p>
+
+        </article>
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    login
+                </span>
+
+                <span class="admin-integration-status pending">
+                    Pendente
+                </span>
+
+            </div>
+
+            <h4>Autenticação corporativa</h4>
+
+            <p>
+                Login individual por meio do provedor de
+                identidade utilizado pela empresa.
+            </p>
+
+        </article>
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    edit_note
+                </span>
+
+                <span class="admin-integration-status dependent">
+                    Dependente do CMS
+                </span>
+
+            </div>
+
+            <h4>Editor e conteúdo rico</h4>
+
+            <p>
+                A solução será definida conforme a escolha
+                do CMS e a arquitetura aprovada pelo time
+                de desenvolvimento.
+            </p>
+
+        </article>
+
+        <article class="admin-integration-card">
+
+            <div class="admin-integration-card-top">
+
+                <span class="material-symbols-outlined">
+                    cloud_upload
+                </span>
+
+                <span class="admin-integration-status dependent">
+                    Dependente do backend
+                </span>
+
+            </div>
+
+            <h4>Upload de arquivos</h4>
+
+            <p>
+                O armazenamento de imagens e arquivos
+                dependerá do CMS ou backend adotado pela
+                Wifire.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+                        <!-- SEGURANÇA -->
+                        <section
+                            class="admin-settings-panel"
+                            data-settings-panel="seguranca"
+                            hidden
+                        >
+
+                            <header class="admin-settings-panel-header">
+
+                                <div>
+
+                                    <span class="material-symbols-outlined">
+                                        shield
+                                    </span>
+
+                                    <div>
+                                        <h3>Segurança</h3>
+
+                                        <p>
+                                            Defina regras de sessão e proteção
+                                            do painel administrativo.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </header>
+
+                            <div class="admin-settings-card">
+
+                                <div class="admin-settings-form-grid">
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-session-duration">
+                                            Duração máxima da sessão
+                                        </label>
+
+                                        <select id="settings-session-duration">
+
+                                            <option value="30">
+                                                30 minutos
+                                            </option>
+
+                                            <option value="60" selected>
+                                                1 hora
+                                            </option>
+
+                                            <option value="240">
+                                                4 horas
+                                            </option>
+
+                                            <option value="480">
+                                                8 horas
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="admin-form-group">
+
+                                        <label for="settings-inactivity-time">
+                                            Encerrar por inatividade
+                                        </label>
+
+                                        <select id="settings-inactivity-time">
+
+                                            <option value="15">
+                                                15 minutos
+                                            </option>
+
+                                            <option value="30" selected>
+                                                30 minutos
+                                            </option>
+
+                                            <option value="60">
+                                                1 hora
+                                            </option>
+
+                                            <option value="0">
+                                                Não encerrar
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="admin-settings-switch-list">
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Confirmar exclusões
+                                            </strong>
+
+                                            <small>
+                                                Solicita confirmação antes de
+                                                remover conteúdos.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-confirm-delete"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Registrar ações administrativas
+                                            </strong>
+
+                                            <small>
+                                                Mantém histórico de alterações
+                                                realizadas no painel.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-log-actions"
+                                            checked
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Exigir autenticação corporativa
+                                            </strong>
+
+                                            <small>
+                                                Será ativado após integração
+                                                com o provedor da empresa.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-corporate-login"
+                                            disabled
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                    <label class="admin-settings-switch-row">
+
+                                        <span>
+                                            <strong>
+                                                Exigir MFA
+                                            </strong>
+
+                                            <small>
+                                                Funcionalidade futura vinculada
+                                                ao login corporativo.
+                                            </small>
+                                        </span>
+
+                                        <input
+                                            type="checkbox"
+                                            id="settings-require-mfa"
+                                            disabled
+                                        >
+
+                                        <span class="admin-switch-control"></span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

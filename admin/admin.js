@@ -66,7 +66,7 @@ async function carregarDadosDashboard() {
         renderizarArtigosRecentesDashboard(dados);
 
         const artigosExcluidos = JSON.parse(
-    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+    localStorage.getItem("Wifire-studio-artigos-excluidos") || "[]"
 );
 
     } catch (erro) {
@@ -175,7 +175,7 @@ function renderizarArtigosRecentesDashboard(dados) {
 
                     <td>Atualizado ${artigo.atualizado}</td>
 
-                    <td>Equipe WiFire</td>
+                    <td>Equipe Wifire</td>
                 </tr>
             `;
         })
@@ -209,18 +209,18 @@ async function carregarArtigosAdmin() {
         const dados = await resposta.json();
 
 const artigosLocais = JSON.parse(
-    localStorage.getItem("wifire-studio-artigos") || "[]"
+    localStorage.getItem("Wifire-studio-artigos") || "[]"
 );
 
 const artigosExcluidos = JSON.parse(
-    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+    localStorage.getItem("Wifire-studio-artigos-excluidos") || "[]"
 );
 
 const artigosJson = dados.artigos
     .filter((artigo) => !artigosExcluidos.includes(artigo.id))
     .map((artigo, index) => ({
         ...artigo,
-        autor: artigo.autor || "Equipe WiFire",
+        autor: artigo.autor || "Equipe Wifire",
         criadoEm: artigo.criadoEm || artigo.atualizado,
         status: artigo.status || "publicado",
         visibilidade: artigo.visibilidade || "publico",
@@ -849,7 +849,7 @@ async function carregarDadosEditorArtigo() {
         const dados = await resposta.json();
 
 const artigosLocais = JSON.parse(
-    localStorage.getItem("wifire-studio-artigos") || "[]"
+    localStorage.getItem("Wifire-studio-artigos") || "[]"
 );
 
 const artigosMesclados = [...dados.artigos];
@@ -943,7 +943,7 @@ function carregarArtigoParaEdicao(artigos) {
         pageTitle.textContent = "Editar artigo";
     }
 
-    document.title = `${artigo.titulo} - WiFire Studio`;
+    document.title = `${artigo.titulo} - Wifire Studio`;
 
     if (titleInput) {
         titleInput.value = artigo.titulo || "";
@@ -1482,7 +1482,7 @@ function salvarArtigoLocal(statusForcado) {
     }
 
     const artigosSalvos = JSON.parse(
-        localStorage.getItem("wifire-studio-artigos") || "[]"
+        localStorage.getItem("Wifire-studio-artigos") || "[]"
     );
 
     const indiceExistente = artigosSalvos.findIndex(
@@ -1496,7 +1496,7 @@ function salvarArtigoLocal(statusForcado) {
     }
 
     localStorage.setItem(
-        "wifire-studio-artigos",
+        "Wifire-studio-artigos",
         JSON.stringify(artigosSalvos)
     );
 
@@ -1553,7 +1553,7 @@ function inicializarAcoesEditorArtigo() {
             }
 
             localStorage.setItem(
-                "wifire-studio-preview",
+                "Wifire-studio-preview",
                 JSON.stringify(artigo)
             );
 
@@ -1601,7 +1601,7 @@ function obterIdsArtigosSelecionados() {
 function obterArtigosLocais() {
     try {
         return JSON.parse(
-            localStorage.getItem("wifire-studio-artigos") || "[]"
+            localStorage.getItem("Wifire-studio-artigos") || "[]"
         );
     } catch (erro) {
         console.warn("Não foi possível ler os artigos locais.", erro);
@@ -1611,7 +1611,7 @@ function obterArtigosLocais() {
 
 function salvarArtigosLocais(artigos) {
     localStorage.setItem(
-        "wifire-studio-artigos",
+        "Wifire-studio-artigos",
         JSON.stringify(artigos)
     );
 }
@@ -1683,7 +1683,7 @@ function excluirArtigosSelecionados() {
     salvarArtigosLocais(artigosLocais);
     
     const excluidosAtuais = JSON.parse(
-    localStorage.getItem("wifire-studio-artigos-excluidos") || "[]"
+    localStorage.getItem("Wifire-studio-artigos-excluidos") || "[]"
     );
 
     const novosExcluidos = Array.from(
@@ -1691,7 +1691,7 @@ function excluirArtigosSelecionados() {
     );
 
     localStorage.setItem(
-        "wifire-studio-artigos-excluidos",
+        "Wifire-studio-artigos-excluidos",
         JSON.stringify(novosExcluidos)
     );
 
@@ -1798,12 +1798,12 @@ async function carregarCategoriasAdmin() {
         });
 
         const artigosLocais = JSON.parse(
-            localStorage.getItem("wifire-studio-artigos") || "[]"
+            localStorage.getItem("Wifire-studio-artigos") || "[]"
         );
 
         const artigosExcluidos = JSON.parse(
             localStorage.getItem(
-                "wifire-studio-artigos-excluidos"
+                "Wifire-studio-artigos-excluidos"
             ) || "[]"
         );
 
@@ -1855,7 +1855,7 @@ function obterCategoriasLocais() {
     try {
         return JSON.parse(
             localStorage.getItem(
-                "wifire-studio-categorias"
+                "Wifire-studio-categorias"
             ) || "[]"
         );
     } catch (erro) {
@@ -1870,7 +1870,7 @@ function obterCategoriasLocais() {
 
 function salvarCategoriasLocais(categorias) {
     localStorage.setItem(
-        "wifire-studio-categorias",
+        "Wifire-studio-categorias",
         JSON.stringify(categorias)
     );
 }
@@ -1879,7 +1879,7 @@ function obterCategoriasExcluidas() {
     try {
         return JSON.parse(
             localStorage.getItem(
-                "wifire-studio-categorias-excluidas"
+                "Wifire-studio-categorias-excluidas"
             ) || "[]"
         );
     } catch (erro) {
@@ -2312,7 +2312,7 @@ function excluirCategoria(categoryId) {
     );
 
     localStorage.setItem(
-        "wifire-studio-categorias-excluidas",
+        "Wifire-studio-categorias-excluidas",
         JSON.stringify(novasExcluidas)
     );
 
@@ -2610,7 +2610,7 @@ const adminDefaultUsers = [
     {
         id: "joao-silva",
         nome: "João Silva",
-        email: "joao@wifire.me",
+        email: "joao@Wifire.me",
         role: "gestor",
         permissao: "administrador",
         status: "ativo",
@@ -2631,7 +2631,7 @@ const adminDefaultUsers = [
     {
         id: "matheus-oliveira",
         nome: "Matheus Oliveira",
-        email: "matheus@wifire.me",
+        email: "matheus@Wifire.me",
         role: "membro",
         permissao: "editor",
         status: "ativo",
@@ -2647,7 +2647,7 @@ const adminDefaultUsers = [
     {
         id: "thiago-henrique",
         nome: "Thiago Henrique",
-        email: "thiago@wifire.me",
+        email: "thiago@Wifire.me",
         role: "membro",
         permissao: "revisor",
         status: "ativo",
@@ -2660,7 +2660,7 @@ const adminDefaultUsers = [
     {
         id: "paulo-lopes",
         nome: "Paulo Lopes",
-        email: "paulo@wifire.me",
+        email: "paulo@Wifire.me",
         role: "membro",
         permissao: "editor",
         status: "desativado",
@@ -2676,12 +2676,12 @@ const adminDefaultUsers = [
 function obterUsuariosLocais() {
     try {
         const usuariosSalvos = localStorage.getItem(
-            "wifire-studio-usuarios"
+            "Wifire-studio-usuarios"
         );
 
         if (!usuariosSalvos) {
             localStorage.setItem(
-                "wifire-studio-usuarios",
+                "Wifire-studio-usuarios",
                 JSON.stringify(adminDefaultUsers)
             );
 
@@ -2701,7 +2701,7 @@ function obterUsuariosLocais() {
 
 function salvarUsuariosLocais(usuarios) {
     localStorage.setItem(
-        "wifire-studio-usuarios",
+        "Wifire-studio-usuarios",
         JSON.stringify(usuarios)
     );
 }
@@ -2956,6 +2956,64 @@ function marcarPermissoesUsuario(permissoes = []) {
         });
 }
 
+const permissoesPorPerfilUsuario = {
+    administrador: [
+        "artigos_visualizar",
+        "artigos_criar",
+        "artigos_editar",
+        "artigos_publicar",
+        "artigos_excluir",
+        "categorias_visualizar",
+        "categorias_editar",
+        "categorias_excluir",
+        "usuarios_gerenciar",
+        "configuracoes_alterar"
+    ],
+
+    editor: [
+        "artigos_visualizar",
+        "artigos_criar",
+        "artigos_editar",
+        "artigos_publicar",
+        "categorias_visualizar",
+        "categorias_editar"
+    ],
+
+    revisor: [
+        "artigos_visualizar",
+        "categorias_visualizar"
+    ]
+};
+
+function aplicarPermissoesDoPerfilUsuario(perfil) {
+    const permissoes =
+        permissoesPorPerfilUsuario[perfil] || [];
+
+    marcarPermissoesUsuario(permissoes);
+}
+
+function inicializarPerfisDePermissaoUsuario() {
+    const permissionInputs = document.querySelectorAll(
+        'input[name="admin-user-permission"]'
+    );
+
+    if (!permissionInputs.length) {
+        return;
+    }
+
+    permissionInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+            if (!input.checked) {
+                return;
+            }
+
+            aplicarPermissoesDoPerfilUsuario(input.value);
+        });
+    });
+}
+
+inicializarPerfisDePermissaoUsuario();
+
 function abrirModalUsuario(usuario = null) {
     const modal = document.getElementById(
         "admin-user-modal"
@@ -3039,13 +3097,7 @@ function abrirModalUsuario(usuario = null) {
             editorInput.checked = true;
         }
 
-        marcarPermissoesUsuario([
-            "artigos_visualizar",
-            "artigos_criar",
-            "artigos_editar",
-            "artigos_publicar",
-            "categorias_visualizar"
-        ]);
+        aplicarPermissoesDoPerfilUsuario("editor");
     }
 
     modal.hidden = false;
@@ -3309,3 +3361,1481 @@ function inicializarGerenciamentoUsuarios() {
 }
 
 inicializarGerenciamentoUsuarios();
+
+/* ===================================================
+   CONFIGURAÇÕES DO WI​FIRE STUDIO
+=================================================== */
+
+const adminSettingsStorageKey = "Wifire-studio-configuracoes";
+
+let adminSettingsArticles = [];
+let adminRecentSelectedArticles = [];
+let adminPopularSelectedArticles = [];
+
+const adminDefaultSettings = {
+    geral: {
+        nomeCentral: "Central de Ajuda Wifire",
+        urlPublica: "",
+        emailSuporte: "atendimento@Wifire.me",
+        idiomaPadrao: "pt-BR",
+        versao: "4.2.1"
+    },
+
+    aparencia: {
+        temaPainel: "light"
+    },
+
+    conteudo: {
+        statusPadrao: "rascunho",
+        visibilidadePadrao: "publico",
+        exigirCategoria: true,
+        exibirTempoLeitura: true,
+        exibirRelacionados: true,
+        permitirAvaliacoes: true,
+
+        recentes: {
+            exibir: true,
+            modo: "automatic",
+            artigos: []
+        },
+
+        populares: {
+            exibir: true,
+            modo: "automatic",
+            artigos: []
+        }
+    },
+
+    seo: {
+        titulo: "Central de Ajuda Wifire",
+        descricao: "",
+        urlBase: "",
+        imagemCompartilhamento: "",
+        permitirIndexacao: true,
+        sitemap: true,
+        urlsAmigaveis: true
+    },
+
+    seguranca: {
+        duracaoSessao: "60",
+        tempoInatividade: "30",
+        confirmarExclusoes: true,
+        registrarAcoes: true,
+        loginCorporativo: false,
+        exigirMfa: false
+    }
+};
+
+/* ===================================================
+   LEITURA E SALVAMENTO
+=================================================== */
+
+function obterConfiguracoesAdmin() {
+    try {
+        const configuracoesSalvas = localStorage.getItem(
+            adminSettingsStorageKey
+        );
+
+        if (!configuracoesSalvas) {
+            return structuredClone(adminDefaultSettings);
+        }
+
+        const configuracoes = JSON.parse(configuracoesSalvas);
+
+        return {
+            geral: {
+                ...adminDefaultSettings.geral,
+                ...configuracoes.geral
+            },
+
+            aparencia: {
+                ...adminDefaultSettings.aparencia,
+                ...configuracoes.aparencia
+            },
+
+            conteudo: {
+                ...adminDefaultSettings.conteudo,
+                ...configuracoes.conteudo,
+
+                recentes: {
+                    ...adminDefaultSettings.conteudo.recentes,
+                    ...configuracoes.conteudo?.recentes
+                },
+
+                populares: {
+                    ...adminDefaultSettings.conteudo.populares,
+                    ...configuracoes.conteudo?.populares
+                }
+            },
+
+            seo: {
+                ...adminDefaultSettings.seo,
+                ...configuracoes.seo
+            },
+
+            seguranca: {
+                ...adminDefaultSettings.seguranca,
+                ...configuracoes.seguranca
+            }
+        };
+    } catch (erro) {
+        console.warn(
+            "Não foi possível ler as configurações salvas.",
+            erro
+        );
+
+        return structuredClone(adminDefaultSettings);
+    }
+}
+
+function salvarConfiguracoesAdmin(configuracoes) {
+    localStorage.setItem(
+        adminSettingsStorageKey,
+        JSON.stringify(configuracoes)
+    );
+}
+
+/* ===================================================
+   ABAS INTERNAS
+=================================================== */
+
+function abrirAbaConfiguracoes(nomeAba) {
+    const botoes = document.querySelectorAll(
+        "[data-settings-tab]"
+    );
+
+    const paineis = document.querySelectorAll(
+        "[data-settings-panel]"
+    );
+
+    botoes.forEach((botao) => {
+        const ativa =
+            botao.dataset.settingsTab === nomeAba;
+
+        botao.classList.toggle("active", ativa);
+    });
+
+    paineis.forEach((painel) => {
+        const ativo =
+            painel.dataset.settingsPanel === nomeAba;
+
+        painel.hidden = !ativo;
+        painel.classList.toggle("active", ativo);
+    });
+
+    localStorage.setItem(
+        "Wifire-studio-settings-tab",
+        nomeAba
+    );
+}
+
+function inicializarAbasConfiguracoes() {
+    const botoes = document.querySelectorAll(
+        "[data-settings-tab]"
+    );
+
+    if (!botoes.length) {
+        return;
+    }
+
+    botoes.forEach((botao) => {
+        botao.onclick = () => {
+            abrirAbaConfiguracoes(
+                botao.dataset.settingsTab
+            );
+        };
+    });
+
+    const abaSalva = localStorage.getItem(
+        "Wifire-studio-settings-tab"
+    );
+
+    abrirAbaConfiguracoes(abaSalva || "geral");
+}
+
+/* ===================================================
+   MENSAGEM DE CONFIGURAÇÕES
+=================================================== */
+
+function mostrarMensagemConfiguracoes(
+    texto,
+    tipo = "success"
+) {
+    const mensagem = document.getElementById(
+        "admin-settings-message"
+    );
+
+    if (!mensagem) {
+        return;
+    }
+
+    mensagem.hidden = false;
+    mensagem.textContent = texto;
+    mensagem.dataset.type = tipo;
+
+    window.clearTimeout(
+        mostrarMensagemConfiguracoes.timeoutId
+    );
+
+    mostrarMensagemConfiguracoes.timeoutId =
+        window.setTimeout(() => {
+            mensagem.hidden = true;
+        }, 3500);
+}
+
+/* ===================================================
+   TEMA DO PAINEL
+=================================================== */
+
+function resolverTemaAdmin(tema) {
+    if (tema !== "system") {
+        return tema;
+    }
+
+    return window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches
+        ? "dark"
+        : "light";
+}
+
+function aplicarTemaAdmin(tema) {
+    const temaResolvido = resolverTemaAdmin(tema);
+
+    document.documentElement.dataset.adminTheme =
+        temaResolvido;
+
+    document.body.classList.toggle(
+        "admin-dark-theme",
+        temaResolvido === "dark"
+    );
+
+    localStorage.setItem(
+        "Wifire-studio-tema-painel",
+        tema
+    );
+}
+
+function inicializarTemaAdmin() {
+    const temaSalvo =
+        localStorage.getItem(
+            "Wifire-studio-tema-painel"
+        ) || "light";
+
+    aplicarTemaAdmin(temaSalvo);
+
+    const consultaSistema = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    );
+
+    consultaSistema.addEventListener?.(
+        "change",
+        () => {
+            const temaAtual = localStorage.getItem(
+                "Wifire-studio-tema-painel"
+            );
+
+            if (temaAtual === "system") {
+                aplicarTemaAdmin("system");
+            }
+        }
+    );
+}
+
+/* ===================================================
+   COLETA DOS CAMPOS
+=================================================== */
+
+function obterRadioMarcado(nome, valorPadrao = "") {
+    return (
+        document.querySelector(
+            `input[name="${nome}"]:checked`
+        )?.value || valorPadrao
+    );
+}
+
+function coletarConfiguracoesFormulario() {
+    return {
+        geral: {
+            nomeCentral:
+                document.getElementById(
+                    "settings-site-name"
+                )?.value.trim() || "",
+
+            urlPublica:
+                document.getElementById(
+                    "settings-public-url"
+                )?.value.trim() || window.location.origin,
+
+            emailSuporte:
+                document.getElementById(
+                    "settings-support-email"
+                )?.value.trim() || "",
+
+            idiomaPadrao:
+                document.getElementById(
+                    "settings-default-language"
+                )?.value || "pt-BR",
+
+            versao: "4.2.1"
+        },
+
+        aparencia: {
+            temaPainel: obterRadioMarcado(
+                "settings-admin-theme",
+                "light"
+            )
+        },
+
+        conteudo: {
+            statusPadrao:
+                document.getElementById(
+                    "settings-default-status"
+                )?.value || "rascunho",
+
+            visibilidadePadrao:
+                document.getElementById(
+                    "settings-default-visibility"
+                )?.value || "publico",
+
+            exigirCategoria: Boolean(
+                document.getElementById(
+                    "settings-require-category"
+                )?.checked
+            ),
+
+            exibirTempoLeitura: Boolean(
+                document.getElementById(
+                    "settings-show-reading-time"
+                )?.checked
+            ),
+
+            exibirRelacionados: Boolean(
+                document.getElementById(
+                    "settings-show-related"
+                )?.checked
+            ),
+
+            permitirAvaliacoes: Boolean(
+                document.getElementById(
+                    "settings-enable-feedback"
+                )?.checked
+            ),
+
+            recentes: {
+                exibir: Boolean(
+                    document.getElementById(
+                        "settings-recent-enabled"
+                    )?.checked
+                ),
+
+                modo: obterRadioMarcado(
+                    "settings-recent-mode",
+                    "automatic"
+                ),
+
+                artigos:
+                    adminRecentSelectedArticles.map(
+                        (artigo) => artigo.id
+                    )
+            },
+
+            populares: {
+                exibir: Boolean(
+                    document.getElementById(
+                        "settings-popular-enabled"
+                    )?.checked
+                ),
+
+                modo: obterRadioMarcado(
+                    "settings-popular-mode",
+                    "automatic"
+                ),
+
+                artigos:
+                    adminPopularSelectedArticles.map(
+                        (artigo) => artigo.id
+                    )
+            }
+        },
+
+        seo: {
+        titulo:
+                document.getElementById(
+            "settings-seo-title"
+                )?.value.trim() || "",
+
+            descricao:
+                document.getElementById(
+            "settings-seo-description"
+                )?.value.trim() || ""
+},
+
+        seguranca: {
+            duracaoSessao:
+                document.getElementById(
+                    "settings-session-duration"
+                )?.value || "60",
+
+            tempoInatividade:
+                document.getElementById(
+                    "settings-inactivity-time"
+                )?.value || "30",
+
+            confirmarExclusoes: Boolean(
+                document.getElementById(
+                    "settings-confirm-delete"
+                )?.checked
+            ),
+
+            registrarAcoes: Boolean(
+                document.getElementById(
+                    "settings-log-actions"
+                )?.checked
+            ),
+
+            loginCorporativo: Boolean(
+                document.getElementById(
+                    "settings-corporate-login"
+                )?.checked
+            ),
+
+            exigirMfa: Boolean(
+                document.getElementById(
+                    "settings-require-mfa"
+                )?.checked
+            )
+        }
+    };
+}
+
+/* ===================================================
+   PREENCHIMENTO DOS CAMPOS
+=================================================== */
+
+function definirValorCampo(id, valor) {
+    const campo = document.getElementById(id);
+
+    if (campo) {
+        campo.value = valor ?? "";
+    }
+}
+
+function definirCheckbox(id, marcado) {
+    const campo = document.getElementById(id);
+
+    if (campo) {
+        campo.checked = Boolean(marcado);
+    }
+}
+
+function definirRadio(nome, valor) {
+    const radio = document.querySelector(
+        `input[name="${nome}"][value="${valor}"]`
+    );
+
+    if (radio) {
+        radio.checked = true;
+    }
+}
+
+function preencherFormularioConfiguracoes(
+    configuracoes
+) {
+    definirValorCampo(
+        "settings-site-name",
+        configuracoes.geral.nomeCentral
+    );
+
+    definirValorCampo(
+        "settings-public-url",
+        configuracoes.geral.urlPublica
+    );
+
+    definirValorCampo(
+        "settings-support-email",
+        configuracoes.geral.emailSuporte
+    );
+
+    definirValorCampo(
+        "settings-default-language",
+        configuracoes.geral.idiomaPadrao
+    );
+
+    const versionElement = document.getElementById(
+    "settings-version"
+    );
+
+    if (versionElement) {
+    versionElement.textContent =
+        configuracoes.geral.versao || "4.2.1";
+    }
+
+    definirRadio(
+        "settings-admin-theme",
+        configuracoes.aparencia.temaPainel
+    );
+
+    definirValorCampo(
+        "settings-default-status",
+        configuracoes.conteudo.statusPadrao
+    );
+
+    definirValorCampo(
+        "settings-default-visibility",
+        configuracoes.conteudo.visibilidadePadrao
+    );
+
+    definirCheckbox(
+        "settings-require-category",
+        configuracoes.conteudo.exigirCategoria
+    );
+
+    definirCheckbox(
+        "settings-show-reading-time",
+        configuracoes.conteudo.exibirTempoLeitura
+    );
+
+    definirCheckbox(
+        "settings-show-related",
+        configuracoes.conteudo.exibirRelacionados
+    );
+
+    definirCheckbox(
+        "settings-enable-feedback",
+        configuracoes.conteudo.permitirAvaliacoes
+    );
+
+    definirCheckbox(
+        "settings-recent-enabled",
+        configuracoes.conteudo.recentes.exibir
+    );
+
+    definirRadio(
+        "settings-recent-mode",
+        configuracoes.conteudo.recentes.modo
+    );
+
+    definirCheckbox(
+        "settings-popular-enabled",
+        configuracoes.conteudo.populares.exibir
+    );
+
+    definirRadio(
+        "settings-popular-mode",
+        configuracoes.conteudo.populares.modo
+    );
+
+    definirValorCampo(
+        "settings-seo-title",
+        configuracoes.seo.titulo
+    );
+
+    definirValorCampo(
+        "settings-seo-description",
+        configuracoes.seo.descricao
+    );
+
+    definirValorCampo(
+        "settings-session-duration",
+        configuracoes.seguranca.duracaoSessao
+    );
+
+    definirValorCampo(
+        "settings-inactivity-time",
+        configuracoes.seguranca.tempoInatividade
+    );
+
+    definirCheckbox(
+        "settings-confirm-delete",
+        configuracoes.seguranca.confirmarExclusoes
+    );
+
+    definirCheckbox(
+        "settings-log-actions",
+        configuracoes.seguranca.registrarAcoes
+    );
+
+    definirCheckbox(
+        "settings-corporate-login",
+        configuracoes.seguranca.loginCorporativo
+    );
+
+    definirCheckbox(
+        "settings-require-mfa",
+        configuracoes.seguranca.exigirMfa
+    );
+
+    aplicarTemaAdmin(
+        configuracoes.aparencia.temaPainel
+    );
+
+    atualizarExibicaoModosHome();
+}
+
+/* ===================================================
+   CARREGAMENTO DOS ARTIGOS
+=================================================== */
+
+async function carregarArtigosConfiguracoes() {
+    const settingsLayout = document.querySelector(
+        ".admin-settings-layout"
+    );
+
+    if (!settingsLayout) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch(
+            "../data/artigos.json"
+        );
+
+        if (!resposta.ok) {
+            throw new Error(
+                "Não foi possível carregar os artigos."
+            );
+        }
+
+        const dados = await resposta.json();
+
+        const artigosLocais = JSON.parse(
+            localStorage.getItem(
+                "Wifire-studio-artigos"
+            ) || "[]"
+        );
+
+        const artigosExcluidos = JSON.parse(
+            localStorage.getItem(
+                "Wifire-studio-artigos-excluidos"
+            ) || "[]"
+        );
+
+        const artigosMesclados = dados.artigos
+            .filter(
+                (artigo) =>
+                    !artigosExcluidos.includes(
+                        artigo.id
+                    )
+            )
+            .map((artigo) => ({
+                ...artigo,
+                status:
+                    artigo.status || "publicado",
+                visibilidade:
+                    artigo.visibilidade || "publico"
+            }));
+
+        artigosLocais.forEach((artigoLocal) => {
+            const indiceExistente =
+                artigosMesclados.findIndex(
+                    (artigo) =>
+                        artigo.id === artigoLocal.id
+                );
+
+            if (indiceExistente >= 0) {
+                artigosMesclados[indiceExistente] = {
+                    ...artigosMesclados[indiceExistente],
+                    ...artigoLocal
+                };
+            } else {
+                artigosMesclados.push(artigoLocal);
+            }
+        });
+
+        adminSettingsArticles =
+            artigosMesclados.filter(
+                (artigo) =>
+                    artigo.status === "publicado" &&
+                    artigo.visibilidade === "publico"
+            );
+
+        restaurarArtigosSelecionadosConfiguracoes();
+
+    } catch (erro) {
+        console.error(
+            "Erro ao carregar artigos das configurações:",
+            erro
+        );
+
+        mostrarMensagemConfiguracoes(
+            "Não foi possível carregar os artigos disponíveis.",
+            "error"
+        );
+    }
+}
+
+/* ===================================================
+   MODO AUTOMÁTICO OU MANUAL
+=================================================== */
+
+function atualizarExibicaoModosHome() {
+    const recentMode = obterRadioMarcado(
+        "settings-recent-mode",
+        "automatic"
+    );
+
+    const popularMode = obterRadioMarcado(
+        "settings-popular-mode",
+        "automatic"
+    );
+
+    const recentManual = document.getElementById(
+        "settings-recent-manual"
+    );
+
+    const popularManual = document.getElementById(
+        "settings-popular-manual"
+    );
+
+    if (recentManual) {
+        recentManual.hidden =
+            recentMode !== "manual";
+    }
+
+    if (popularManual) {
+        popularManual.hidden =
+            popularMode !== "manual";
+    }
+}
+
+function inicializarModosHome() {
+    document
+        .querySelectorAll(
+            'input[name="settings-recent-mode"], ' +
+            'input[name="settings-popular-mode"]'
+        )
+        .forEach((radio) => {
+            radio.onchange =
+                atualizarExibicaoModosHome;
+        });
+
+    atualizarExibicaoModosHome();
+}
+
+/* ===================================================
+   SELEÇÃO MANUAL DOS ARTIGOS
+=================================================== */
+
+function obterListaSelecionadaHome(tipo) {
+    return tipo === "recent"
+        ? adminRecentSelectedArticles
+        : adminPopularSelectedArticles;
+}
+
+function definirListaSelecionadaHome(
+    tipo,
+    artigos
+) {
+    if (tipo === "recent") {
+        adminRecentSelectedArticles = artigos;
+    } else {
+        adminPopularSelectedArticles = artigos;
+    }
+}
+
+function obterElementosSelecaoHome(tipo) {
+    return {
+        input: document.getElementById(
+            `settings-${tipo}-search`
+        ),
+
+        resultados: document.getElementById(
+            `settings-${tipo}-results`
+        ),
+
+        selecionados: document.getElementById(
+            `settings-${tipo}-selected`
+        )
+    };
+}
+
+function renderizarResultadosBuscaHome(
+    tipo,
+    termo
+) {
+    const { resultados } =
+        obterElementosSelecaoHome(tipo);
+
+    if (!resultados) {
+        return;
+    }
+
+    const listaSelecionada =
+        obterListaSelecionadaHome(tipo);
+
+    const idsSelecionados = listaSelecionada.map(
+        (artigo) => artigo.id
+    );
+
+    const termoNormalizado =
+        normalizarTextoAdmin(termo);
+
+    if (!termoNormalizado) {
+        resultados.hidden = true;
+        resultados.innerHTML = "";
+        return;
+    }
+
+    const artigosEncontrados =
+        adminSettingsArticles
+            .filter((artigo) => {
+                const texto = normalizarTextoAdmin(`
+                    ${artigo.titulo}
+                    ${artigo.categoria}
+                    ${artigo.resumo}
+                `);
+
+                return (
+                    texto.includes(termoNormalizado) &&
+                    !idsSelecionados.includes(
+                        artigo.id
+                    )
+                );
+            })
+            .slice(0, 8);
+
+    if (!artigosEncontrados.length) {
+        resultados.innerHTML = `
+            <div class="admin-editor-empty-text">
+                Nenhum artigo público e publicado encontrado.
+            </div>
+        `;
+
+        resultados.hidden = false;
+        return;
+    }
+
+    resultados.innerHTML = artigosEncontrados
+        .map(
+            (artigo) => `
+                <button
+                    type="button"
+                    class="admin-article-search-result"
+                    data-home-add-article="${artigo.id}"
+                    data-home-type="${tipo}"
+                >
+                    <span>
+                        <strong>${artigo.titulo}</strong>
+                        <small>
+                            ${artigo.categoria || "Sem categoria"}
+                        </small>
+                    </span>
+
+                    <span>Adicionar</span>
+                </button>
+            `
+        )
+        .join("");
+
+    resultados.hidden = false;
+}
+
+function renderizarArtigosSelecionadosHome(tipo) {
+    const { selecionados } =
+        obterElementosSelecaoHome(tipo);
+
+    if (!selecionados) {
+        return;
+    }
+
+    const listaSelecionada =
+        obterListaSelecionadaHome(tipo);
+
+    if (!listaSelecionada.length) {
+        selecionados.innerHTML = `
+            <p class="admin-editor-empty-text">
+                Nenhum artigo selecionado.
+            </p>
+        `;
+
+        return;
+    }
+
+    selecionados.innerHTML = listaSelecionada
+        .map(
+            (artigo, index) => `
+                <div class="admin-selected-home-article">
+
+                    <span class="admin-selected-home-article-index">
+                        ${index + 1}
+                    </span>
+
+                    <div class="admin-selected-home-article-content">
+                        <strong>${artigo.titulo}</strong>
+
+                        <small>
+                            ${artigo.categoria || "Sem categoria"}
+                        </small>
+                    </div>
+
+                    <div class="admin-selected-home-article-actions">
+
+                        <button
+                            type="button"
+                            data-home-action="up"
+                            data-home-type="${tipo}"
+                            data-home-index="${index}"
+                            aria-label="Mover artigo para cima"
+                            ${index === 0 ? "disabled" : ""}
+                        >
+                            <span class="material-symbols-outlined">
+                                arrow_upward
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-home-action="down"
+                            data-home-type="${tipo}"
+                            data-home-index="${index}"
+                            aria-label="Mover artigo para baixo"
+                            ${
+                                index === listaSelecionada.length - 1
+                                    ? "disabled"
+                                    : ""
+                            }
+                        >
+                            <span class="material-symbols-outlined">
+                                arrow_downward
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-home-action="remove"
+                            data-home-type="${tipo}"
+                            data-home-index="${index}"
+                            aria-label="Remover artigo"
+                        >
+                            <span class="material-symbols-outlined">
+                                delete
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+            `
+        )
+        .join("");
+}
+
+function adicionarArtigoSelecaoHome(
+    tipo,
+    artigoId
+) {
+    const listaSelecionada =
+        obterListaSelecionadaHome(tipo);
+
+    if (listaSelecionada.length >= 5) {
+        mostrarMensagemConfiguracoes(
+            "O limite máximo é de 5 artigos.",
+            "error"
+        );
+
+        return;
+    }
+
+    const artigo = adminSettingsArticles.find(
+        (item) => item.id === artigoId
+    );
+
+    if (!artigo) {
+        return;
+    }
+
+    if (
+        listaSelecionada.some(
+            (item) => item.id === artigoId
+        )
+    ) {
+        return;
+    }
+
+    definirListaSelecionadaHome(tipo, [
+        ...listaSelecionada,
+        artigo
+    ]);
+
+    const elementos =
+        obterElementosSelecaoHome(tipo);
+
+    if (elementos.input) {
+        elementos.input.value = "";
+    }
+
+    if (elementos.resultados) {
+        elementos.resultados.hidden = true;
+    }
+
+    renderizarArtigosSelecionadosHome(tipo);
+}
+
+function moverArtigoSelecaoHome(
+    tipo,
+    indice,
+    direcao
+) {
+    const lista = [
+        ...obterListaSelecionadaHome(tipo)
+    ];
+
+    const novoIndice =
+        direcao === "up"
+            ? indice - 1
+            : indice + 1;
+
+    if (
+        novoIndice < 0 ||
+        novoIndice >= lista.length
+    ) {
+        return;
+    }
+
+    [lista[indice], lista[novoIndice]] = [
+        lista[novoIndice],
+        lista[indice]
+    ];
+
+    definirListaSelecionadaHome(tipo, lista);
+    renderizarArtigosSelecionadosHome(tipo);
+}
+
+function removerArtigoSelecaoHome(tipo, indice) {
+    const lista =
+        obterListaSelecionadaHome(tipo).filter(
+            (_, itemIndex) =>
+                itemIndex !== indice
+        );
+
+    definirListaSelecionadaHome(tipo, lista);
+    renderizarArtigosSelecionadosHome(tipo);
+}
+
+function restaurarArtigosSelecionadosConfiguracoes() {
+    const configuracoes = obterConfiguracoesAdmin();
+
+    adminRecentSelectedArticles =
+        configuracoes.conteudo.recentes.artigos
+            .map((artigoId) =>
+                adminSettingsArticles.find(
+                    (artigo) =>
+                        artigo.id === artigoId
+                )
+            )
+            .filter(Boolean)
+            .slice(0, 5);
+
+    adminPopularSelectedArticles =
+        configuracoes.conteudo.populares.artigos
+            .map((artigoId) =>
+                adminSettingsArticles.find(
+                    (artigo) =>
+                        artigo.id === artigoId
+                )
+            )
+            .filter(Boolean)
+            .slice(0, 5);
+
+    renderizarArtigosSelecionadosHome(
+        "recent"
+    );
+
+    renderizarArtigosSelecionadosHome(
+        "popular"
+    );
+}
+
+function inicializarSelecaoArtigosHome() {
+    ["recent", "popular"].forEach((tipo) => {
+        const {
+            input,
+            resultados,
+            selecionados
+        } = obterElementosSelecaoHome(tipo);
+
+        if (input) {
+            input.oninput = () => {
+                renderizarResultadosBuscaHome(
+                    tipo,
+                    input.value
+                );
+            };
+
+            input.onfocus = () => {
+                if (input.value.trim()) {
+                    renderizarResultadosBuscaHome(
+                        tipo,
+                        input.value
+                    );
+                }
+            };
+        }
+
+        if (resultados) {
+            resultados.onclick = (event) => {
+                const botao = event.target.closest(
+                    "[data-home-add-article]"
+                );
+
+                if (!botao) {
+                    return;
+                }
+
+                adicionarArtigoSelecaoHome(
+                    botao.dataset.homeType,
+                    botao.dataset.homeAddArticle
+                );
+            };
+        }
+
+        if (selecionados) {
+            selecionados.onclick = (event) => {
+                const botao = event.target.closest(
+                    "[data-home-action]"
+                );
+
+                if (!botao) {
+                    return;
+                }
+
+                const indice = Number(
+                    botao.dataset.homeIndex
+                );
+
+                const acao =
+                    botao.dataset.homeAction;
+
+                const tipoLista =
+                    botao.dataset.homeType;
+
+                if (acao === "remove") {
+                    removerArtigoSelecaoHome(
+                        tipoLista,
+                        indice
+                    );
+                }
+
+                if (
+                    acao === "up" ||
+                    acao === "down"
+                ) {
+                    moverArtigoSelecaoHome(
+                        tipoLista,
+                        indice,
+                        acao
+                    );
+                }
+            };
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        ["recent", "popular"].forEach((tipo) => {
+            const {
+                input,
+                resultados
+            } = obterElementosSelecaoHome(tipo);
+
+            if (
+                resultados &&
+                input &&
+                !resultados.contains(event.target) &&
+                !input.contains(event.target)
+            ) {
+                resultados.hidden = true;
+            }
+        });
+    });
+}
+
+/* ===================================================
+   SALVAR E RESTAURAR PADRÕES
+=================================================== */
+
+function validarConfiguracoesAdmin(
+    configuracoes
+) {
+    if (!configuracoes.geral.nomeCentral) {
+        mostrarMensagemConfiguracoes(
+            "Informe o nome da Central.",
+            "error"
+        );
+
+        abrirAbaConfiguracoes("geral");
+
+        document.getElementById(
+            "settings-site-name"
+        )?.focus();
+
+        return false;
+    }
+
+    if (!configuracoes.geral.emailSuporte) {
+        mostrarMensagemConfiguracoes(
+            "Informe o e-mail de atendimento.",
+            "error"
+        );
+
+        abrirAbaConfiguracoes("geral");
+
+        document.getElementById(
+            "settings-support-email"
+        )?.focus();
+
+        return false;
+    }
+
+    if (
+        configuracoes.conteudo.recentes.modo ===
+            "manual" &&
+        configuracoes.conteudo.recentes.artigos
+            .length > 5
+    ) {
+        mostrarMensagemConfiguracoes(
+            "Selecione no máximo 5 artigos recentes.",
+            "error"
+        );
+
+        return false;
+    }
+
+    if (
+        configuracoes.conteudo.populares.modo ===
+            "manual" &&
+        configuracoes.conteudo.populares.artigos
+            .length > 5
+    ) {
+        mostrarMensagemConfiguracoes(
+            "Selecione no máximo 5 artigos populares.",
+            "error"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+function salvarFormularioConfiguracoes() {
+    const configuracoes =
+        coletarConfiguracoesFormulario();
+
+    if (!validarConfiguracoesAdmin(configuracoes)) {
+        return;
+    }
+
+    salvarConfiguracoesAdmin(configuracoes);
+
+    aplicarTemaAdmin(
+        configuracoes.aparencia.temaPainel
+    );
+
+    mostrarMensagemConfiguracoes(
+        "Configurações salvas com sucesso."
+    );
+}
+
+function restaurarPadroesConfiguracoes() {
+    const confirmou = window.confirm(
+        "Deseja restaurar todas as configurações para os valores padrão?"
+    );
+
+    if (!confirmou) {
+        return;
+    }
+
+    const padroes =
+        structuredClone(adminDefaultSettings);
+
+    adminRecentSelectedArticles = [];
+    adminPopularSelectedArticles = [];
+
+    salvarConfiguracoesAdmin(padroes);
+    preencherFormularioConfiguracoes(padroes);
+
+    renderizarArtigosSelecionadosHome(
+        "recent"
+    );
+
+    renderizarArtigosSelecionadosHome(
+        "popular"
+    );
+
+    mostrarMensagemConfiguracoes(
+        "Configurações padrão restauradas."
+    );
+}
+
+/* ===================================================
+   URL PÚBLICA E SEO
+=================================================== */
+
+function obterUrlPublicaCentral() {
+    const urlAtual = new URL(window.location.href);
+
+    const caminhoBase = urlAtual.pathname.includes("/admin/")
+        ? urlAtual.pathname.split("/admin/")[0]
+        : "";
+
+    return `${urlAtual.origin}${caminhoBase}/`;
+}
+
+function atualizarUrlPublicaConfiguracoes() {
+    const campoUrl = document.getElementById(
+        "settings-public-url"
+    );
+
+    const previewUrl = document.getElementById(
+        "settings-seo-preview-url"
+    );
+
+    const url = obterUrlPublicaCentral();
+
+    if (campoUrl) {
+        campoUrl.value = url;
+    }
+
+    if (previewUrl) {
+        previewUrl.textContent = url
+            .replace(/^https?:\/\//, "")
+            .replace(/\/$/, "");
+    }
+}
+
+function copiarUrlPublica() {
+    const campo = document.getElementById(
+        "settings-public-url"
+    );
+
+    if (!campo) return;
+
+    navigator.clipboard.writeText(campo.value);
+
+    mostrarMensagemConfiguracoes(
+        "Link público copiado."
+    );
+}
+
+function atualizarPreviewSeo() {
+    const titulo = document.getElementById(
+        "settings-seo-title"
+    );
+
+    const descricao = document.getElementById(
+        "settings-seo-description"
+    );
+
+    const tituloPreview = document.getElementById(
+        "settings-seo-preview-title"
+    );
+
+    const descricaoPreview =
+        document.getElementById(
+            "settings-seo-preview-description"
+        );
+
+    if (tituloPreview) {
+        tituloPreview.textContent =
+            titulo?.value.trim() ||
+            "Central de Ajuda Wifire";
+    }
+
+    if (descricaoPreview) {
+        descricaoPreview.textContent =
+            descricao?.value.trim() ||
+            "Encontre guias, tutoriais e respostas sobre a plataforma Wifire.";
+    }
+}
+
+function inicializarSeo() {
+    atualizarUrlPublicaConfiguracoes();
+
+    atualizarPreviewSeo();
+
+    document
+        .getElementById("settings-copy-public-url")
+        ?.addEventListener(
+            "click",
+            copiarUrlPublica
+        );
+
+    document
+        .getElementById("settings-seo-title")
+        ?.addEventListener(
+            "input",
+            atualizarPreviewSeo
+        );
+
+    document
+        .getElementById(
+            "settings-seo-description"
+        )
+        ?.addEventListener(
+            "input",
+            atualizarPreviewSeo
+        );
+}
+
+/* ===================================================
+   INICIALIZAÇÃO
+=================================================== */
+
+function inicializarConfiguracoesAdmin() {
+    const settingsLayout = document.querySelector(
+        ".admin-settings-layout"
+    );
+
+    if (!settingsLayout) {
+        return;
+    }
+
+    const salvarButton = document.getElementById(
+        "admin-settings-save-button"
+    );
+
+    const resetButton = document.getElementById(
+        "admin-settings-reset-button"
+    );
+
+    const configuracoes =
+        obterConfiguracoesAdmin();
+
+    preencherFormularioConfiguracoes(
+        configuracoes
+    );
+
+    inicializarSeo();
+    inicializarAbasConfiguracoes();
+    inicializarModosHome();
+    inicializarSelecaoArtigosHome();
+    carregarArtigosConfiguracoes();
+
+    document
+        .querySelectorAll(
+            'input[name="settings-admin-theme"]'
+        )
+        .forEach((radio) => {
+            radio.onchange = () => {
+                if (radio.checked) {
+                    aplicarTemaAdmin(
+                        radio.value
+                    );
+                }
+            };
+        });
+
+    if (salvarButton) {
+        salvarButton.onclick =
+            salvarFormularioConfiguracoes;
+    }
+
+    if (resetButton) {
+        resetButton.onclick =
+            restaurarPadroesConfiguracoes;
+    }
+}
+
+inicializarTemaAdmin();
+inicializarConfiguracoesAdmin();

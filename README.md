@@ -1,4 +1,4 @@
-# 📖 Central de Ajuda WiFire
+# 📖 Central de Ajuda Wifire
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-orange)
 ![HTML](https://img.shields.io/badge/HTML-5-E34F26?logo=html5&logoColor=white)
@@ -10,7 +10,7 @@
 
 ## 📌 Sobre o projeto
 
-A Central de Ajuda WiFire é um projeto desenvolvido para modernizar a experiência de consulta aos artigos de suporte da plataforma WiFire.
+A Central de Ajuda Wifire é um projeto desenvolvido para modernizar a experiência de consulta aos artigos de suporte da plataforma Wifire.
 
 O objetivo é substituir uma base de conhecimento tradicional por uma interface moderna, intuitiva e preparada para futuras integrações com a infraestrutura oficial da empresa.
 
@@ -201,7 +201,7 @@ O projeto já foi estruturado para receber integração com:
 
 # 🎯 Objetivo
 
-Este projeto foi desenvolvido como proposta de modernização da Central de Ajuda WiFire.
+Este projeto foi desenvolvido como proposta de modernização da Central de Ajuda Wifire.
 
 A ideia é oferecer uma experiência mais intuitiva para clientes, reduzir o tempo de busca por informações e facilitar a manutenção da base de conhecimento através de um painel administrativo próprio.
 
@@ -211,9 +211,9 @@ A ideia é oferecer uma experiência mais intuitiva para clientes, reduzir o tem
 
 **Matheus Oliveira**
 
-Assistente Comercial - WiFire
+Assistente Comercial - Wifire
 
-Projeto desenvolvido para estudo, apresentação interna e evolução da Central de Ajuda da WiFire.
+Projeto desenvolvido para estudo, apresentação interna e evolução da Central de Ajuda da Wifire.
 
 ---
 

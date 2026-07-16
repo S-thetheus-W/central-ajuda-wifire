@@ -43,7 +43,7 @@
       "titulo": "Como configurar Login Social",
       "categoria": "Formas de Autenticação",
       "categoriaId": "autenticacao",
-      "resumo": "Aprenda a configurar métodos de autenticação por redes sociais no ambiente WiFire.",
+      "resumo": "Aprenda a configurar métodos de autenticação por redes sociais no ambiente Wifire.",
       "atualizado": "há 2 dias",
       "tempoLeitura": "4 min de leitura",
       "popular": true,
@@ -52,13 +52,13 @@
       "conteudo": {
         "introducao": "O Login Social permite que os usuários acessem a rede utilizando contas de plataformas como Facebook, Google ou Apple. Esse método reduz a fricção no cadastro e melhora a experiência do cliente no portal de acesso.",
         "antesDeComecar": [
-          "Acesso de administrador ao painel WiFire.",
+          "Acesso de administrador ao painel Wifire.",
           "Ambiente hotspot já configurado.",
           "Conta ativa na plataforma social que deseja integrar.",
           "Domínio da página de login devidamente configurado."
         ],
         "passoAPasso": [
-          "Acesse o painel WiFire.",
+          "Acesse o painel Wifire.",
           "Entre no ambiente desejado.",
           "Vá até o menu Hotspot.",
           "Acesse a área de Formas de Autenticação.",
@@ -97,14 +97,14 @@
       "likes": 0,
       "dislikes": 0,
       "conteudo": {
-        "introducao": "O voucher permite liberar acesso temporário à rede por meio de códigos gerados no painel WiFire.",
+        "introducao": "O voucher permite liberar acesso temporário à rede por meio de códigos gerados no painel Wifire.",
         "antesDeComecar": [
-          "Acesso ao painel WiFire.",
+          "Acesso ao painel Wifire.",
           "Ambiente hotspot ativo.",
           "Perfil de acesso previamente definido."
         ],
         "passoAPasso": [
-          "Acesse o painel WiFire.",
+          "Acesse o painel Wifire.",
           "Entre no ambiente desejado.",
           "Vá até Hotspot.",
           "Acesse a opção Vouchers.",
@@ -146,7 +146,7 @@
           "Serviço de envio de SMS disponível."
         ],
         "passoAPasso": [
-          "Acesse o painel WiFire.",
+          "Acesse o painel Wifire.",
           "Entre no ambiente desejado.",
           "Vá até Hotspot.",
           "Abra Formas de Autenticação.",
@@ -179,12 +179,12 @@
       "conteudo": {
         "introducao": "A autenticação por CPF permite identificar usuários por meio de um dado simples e comum no cadastro.",
         "antesDeComecar": [
-          "Acesso ao painel WiFire.",
+          "Acesso ao painel Wifire.",
           "Portal de autenticação ativo.",
           "Política de privacidade revisada."
         ],
         "passoAPasso": [
-          "Acesse o painel WiFire.",
+          "Acesse o painel Wifire.",
           "Entre no ambiente desejado.",
           "Vá até Hotspot.",
           "Acesse Formas de Autenticação.",
@@ -241,19 +241,19 @@
     },
     {
       "id": "primeiros-passos",
-      "titulo": "Primeiros passos com o WiFire",
+      "titulo": "Primeiros passos com o Wifire",
       "categoria": "Base de Conhecimento",
       "categoriaId": "base-conhecimento",
-      "resumo": "Conheça os primeiros ajustes para começar a utilizar a plataforma WiFire.",
+      "resumo": "Conheça os primeiros ajustes para começar a utilizar a plataforma Wifire.",
       "atualizado": "há 2 semanas",
       "tempoLeitura": "7 min de leitura",
       "popular": true,
       "likes": 0,
       "dislikes": 0,
       "conteudo": {
-        "introducao": "Este guia apresenta os primeiros passos para configurar e utilizar a plataforma WiFire.",
+        "introducao": "Este guia apresenta os primeiros passos para configurar e utilizar a plataforma Wifire.",
         "antesDeComecar": [
-          "Tenha acesso ao painel WiFire.",
+          "Tenha acesso ao painel Wifire.",
           "Confirme quais ambientes serão configurados.",
           "Verifique as permissões do seu usuário."
         ],
@@ -279,10 +279,10 @@
 
     {
   "id": "roteadores-compatíveis",
-  "titulo": "Quais roteadores são compatíveis com o WiFire?",
+  "titulo": "Quais roteadores são compatíveis com o Wifire?",
   "categoria": "Tipos de Roteadores",
   "categoriaId": "roteadores",
-  "resumo": "Entenda quais tipos de roteadores e equipamentos podem ser utilizados com a plataforma WiFire.",
+  "resumo": "Entenda quais tipos de roteadores e equipamentos podem ser utilizados com a plataforma Wifire.",
   "atualizado": "há 4 dias",
   "tempoLeitura": "4 min de leitura",
   "popular": true,
@@ -299,7 +299,7 @@
       "Identifique o modelo do roteador.",
       "Consulte as configurações disponíveis no equipamento.",
       "Verifique se há suporte para redirecionamento de portal.",
-      "Confirme se o ambiente WiFire está configurado corretamente.",
+      "Confirme se o ambiente Wifire está configurado corretamente.",
       "Realize um teste de acesso com um dispositivo cliente."
     ],
     "dica": "Antes de implantar em produção, sempre valide o equipamento em um ambiente de teste.",
@@ -307,7 +307,7 @@
   },
   "faq": [
     {
-      "pergunta": "Todo roteador funciona com o WiFire?",
+      "pergunta": "Todo roteador funciona com o Wifire?",
       "resposta": "Não. É necessário validar se o equipamento possui os recursos necessários para integração com hotspot ou captive portal."
     }
   ],
@@ -315,7 +315,7 @@
 },
 {
   "id": "configurar-mikrotik",
-  "titulo": "Como preparar um Mikrotik para uso com WiFire",
+  "titulo": "Como preparar um Mikrotik para uso com Wifire",
   "categoria": "Tipos de Roteadores",
   "categoriaId": "roteadores",
   "resumo": "Veja os principais cuidados antes de configurar um equipamento Mikrotik para uso com a plataforma.",
@@ -340,7 +340,7 @@
       "Teste o acesso com um dispositivo cliente."
     ],
     "dica": "Sempre faça backup antes de alterar configurações de rede em produção.",
-    "proximosPassos": "Depois da preparação, configure as formas de autenticação no painel WiFire."
+    "proximosPassos": "Depois da preparação, configure as formas de autenticação no painel Wifire."
   },
   "faq": [
     {
@@ -355,7 +355,7 @@
   "titulo": "O roteador não redireciona para a página de login",
   "categoria": "Tipos de Roteadores",
   "categoriaId": "roteadores",
-  "resumo": "Saiba o que verificar quando o usuário conecta na rede, mas não é direcionado para o portal WiFire.",
+  "resumo": "Saiba o que verificar quando o usuário conecta na rede, mas não é direcionado para o portal Wifire.",
   "atualizado": "há 2 semanas",
   "tempoLeitura": "5 min de leitura",
   "popular": false,
@@ -365,7 +365,7 @@
     "introducao": "Quando o redirecionamento não acontece, o problema pode estar relacionado ao captive portal, DNS, regras de rede ou configuração do equipamento.",
     "antesDeComecar": [
       "Confirme se o dispositivo está conectado à rede correta.",
-      "Verifique se o ambiente WiFire está ativo.",
+      "Verifique se o ambiente Wifire está ativo.",
       "Teste com mais de um navegador ou dispositivo."
     ],
     "passoAPasso": [
@@ -402,12 +402,12 @@
   "conteudo": {
     "introducao": "O Dashboard de Marketing reúne informações importantes sobre o comportamento dos usuários conectados, ajudando na análise de campanhas e estratégias.",
     "antesDeComecar": [
-      "Tenha acesso ao painel WiFire.",
+      "Tenha acesso ao painel Wifire.",
       "Confirme se o ambiente possui dados de acesso.",
       "Verifique se o período analisado possui movimentação."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Entre no ambiente desejado.",
       "Abra a área de Marketing.",
       "Visualize os indicadores disponíveis.",
@@ -444,7 +444,7 @@
       "Revise a mensagem antes de ativar o envio."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Entre na área de Marketing.",
       "Crie ou edite uma campanha.",
       "Defina a regra relacionada ao aniversário.",
@@ -476,12 +476,12 @@
   "conteudo": {
     "introducao": "Os relatórios de acesso ajudam a entender quando, como e com que frequência os usuários utilizam a rede Wi-Fi.",
     "antesDeComecar": [
-      "Tenha acesso ao painel WiFire.",
+      "Tenha acesso ao painel Wifire.",
       "Selecione o ambiente correto.",
       "Defina o período que deseja analisar."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Entre no ambiente desejado.",
       "Abra a área de relatórios.",
       "Selecione o tipo de relatório.",
@@ -567,7 +567,7 @@
   "faq": [
     {
       "pergunta": "Minha conta foi bloqueada.",
-      "resposta": "Entre em contato com o administrador responsável pelo ambiente ou com o suporte da WiFire."
+      "resposta": "Entre em contato com o administrador responsável pelo ambiente ou com o suporte da Wifire."
     }
   ],
   "relacionados": ["esqueci-senha", "primeiros-passos", "login-social"]
@@ -577,7 +577,7 @@
   "titulo": "Qual o horário de atendimento do suporte?",
   "categoria": "Perguntas Frequentes",
   "categoriaId": "faq",
-  "resumo": "Conheça os canais e horários de atendimento da equipe WiFire.",
+  "resumo": "Conheça os canais e horários de atendimento da equipe Wifire.",
   "atualizado": "há 1 semana",
   "tempoLeitura": "2 min de leitura",
   "popular": true,
@@ -609,24 +609,24 @@
 
 {
   "id": "como-acessar-painel",
-  "titulo": "Como acessar o painel WiFire",
+  "titulo": "Como acessar o painel Wifire",
   "categoria": "Base de Conhecimento",
   "categoriaId": "base-conhecimento",
-  "resumo": "Veja como acessar o painel WiFire e iniciar o gerenciamento do ambiente.",
+  "resumo": "Veja como acessar o painel Wifire e iniciar o gerenciamento do ambiente.",
   "atualizado": "há 3 dias",
   "tempoLeitura": "3 min de leitura",
   "popular": true,
   "likes": 0,
   "dislikes": 0,
   "conteudo": {
-    "introducao": "O painel WiFire é o ambiente onde são realizadas as principais configurações da plataforma, incluindo hotspot, autenticação, campanhas e relatórios.",
+    "introducao": "O painel Wifire é o ambiente onde são realizadas as principais configurações da plataforma, incluindo hotspot, autenticação, campanhas e relatórios.",
     "antesDeComecar": [
       "Tenha um usuário ativo.",
       "Confirme o endereço de acesso ao painel.",
       "Verifique se possui permissão para acessar o ambiente."
     ],
     "passoAPasso": [
-      "Acesse o endereço do painel WiFire.",
+      "Acesse o endereço do painel Wifire.",
       "Informe seu e-mail e senha.",
       "Selecione o ambiente desejado.",
       "Navegue pelos menus disponíveis conforme sua permissão."
@@ -654,14 +654,14 @@
   "likes": 0,
   "dislikes": 0,
   "conteudo": {
-    "introducao": "A organização por ambientes e estabelecimentos ajuda a separar configurações, acessos e relatórios dentro da plataforma WiFire.",
+    "introducao": "A organização por ambientes e estabelecimentos ajuda a separar configurações, acessos e relatórios dentro da plataforma Wifire.",
     "antesDeComecar": [
-      "Tenha acesso ao painel WiFire.",
+      "Tenha acesso ao painel Wifire.",
       "Conheça quais unidades ou locais serão gerenciados.",
       "Verifique se o usuário possui acesso ao grupo correto."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Identifique o grupo ou estabelecimento desejado.",
       "Revise os ambientes vinculados.",
       "Confira quais configurações são aplicadas em cada nível.",
@@ -698,7 +698,7 @@
       "Tenha o texto da política atualizado."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Abra as configurações do Hotspot.",
       "Localize a área de Política de Privacidade.",
       "Atualize o conteúdo conforme necessário.",
@@ -735,7 +735,7 @@
       "Verifique obrigações legais aplicáveis."
     ],
     "passoAPasso": [
-      "Acesse o painel WiFire.",
+      "Acesse o painel Wifire.",
       "Revise os dados armazenados.",
       "Verifique os prazos de retenção.",
       "Avalie a necessidade de manter determinadas informações.",
