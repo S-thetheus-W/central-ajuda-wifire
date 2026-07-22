@@ -494,62 +494,7 @@ if (artigo) {
         </div>
     `;
 
-    const pageSectionsList = document.getElementById(
-    "article-page-sections-list"
-);
 
-if (pageSectionsList) {
-    const secoesDisponiveis = [];
-
-    if (artigo.conteudo.antesDeComecar.length) {
-        secoesDisponiveis.push({
-            id: "antes-de-comecar",
-            titulo: "Antes de começar"
-        });
-    }
-
-    if (artigo.conteudo.passoAPasso.length) {
-        secoesDisponiveis.push({
-            id: "passo-a-passo",
-            titulo: "Passo a passo"
-        });
-    }
-
-    if (artigo.faq.length) {
-        secoesDisponiveis.push({
-            id: "problemas-comuns",
-            titulo: "Problemas comuns"
-        });
-    }
-
-    if (artigo.conteudo.proximosPassos?.trim()) {
-        secoesDisponiveis.push({
-            id: "proximos-passos",
-            titulo: "Próximos passos"
-        });
-    }
-
-    pageSectionsList.innerHTML = secoesDisponiveis
-        .map(
-            (secao) => `
-                <li>
-                    <a href="#${secao.id}">
-                        ${secao.titulo}
-                    </a>
-                </li>
-            `
-        )
-        .join("");
-
-    const pageSectionsBox = pageSectionsList.closest(
-        ".article-sidebar-box"
-    );
-
-    if (pageSectionsBox) {
-        pageSectionsBox.hidden =
-            secoesDisponiveis.length === 0;
-    }
-}
 
     return;
 }
@@ -808,6 +753,63 @@ if (feedbackLike && feedbackDislike && feedbackLikeCount && feedbackDislikeCount
         : ""
 }
     `;
+
+    const pageSectionsList = document.getElementById(
+    "article-page-sections-list"
+);
+
+if (pageSectionsList) {
+    const secoesDisponiveis = [];
+
+    if (artigo.conteudo.antesDeComecar.length) {
+        secoesDisponiveis.push({
+            id: "antes-de-comecar",
+            titulo: "Antes de começar"
+        });
+    }
+
+    if (artigo.conteudo.passoAPasso.length) {
+        secoesDisponiveis.push({
+            id: "passo-a-passo",
+            titulo: "Passo a passo"
+        });
+    }
+
+    if (artigo.faq.length) {
+        secoesDisponiveis.push({
+            id: "problemas-comuns",
+            titulo: "Problemas comuns"
+        });
+    }
+
+    if (artigo.conteudo.proximosPassos?.trim()) {
+        secoesDisponiveis.push({
+            id: "proximos-passos",
+            titulo: "Próximos passos"
+        });
+    }
+
+    pageSectionsList.innerHTML = secoesDisponiveis
+        .map(
+            (secao) => `
+                <li>
+                    <a href="#${secao.id}">
+                        ${secao.titulo}
+                    </a>
+                </li>
+            `
+        )
+        .join("");
+
+    const pageSectionsBox = pageSectionsList.closest(
+        ".article-sidebar-box"
+    );
+
+    if (pageSectionsBox) {
+        pageSectionsBox.hidden =
+            secoesDisponiveis.length === 0;
+    }
+}
 }
 
 /* -------------------------------------------------------*/

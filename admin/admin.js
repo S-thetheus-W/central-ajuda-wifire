@@ -465,6 +465,18 @@ function renderizarArtigosAdmin() {
                                 </span>
                             </a>
 
+                            <button
+                                type="button"
+                                class="admin-article-action-button"
+                                data-article-action="duplicate"
+                                data-article-id="${artigo.id}"
+                                aria-label="Duplicar artigo"
+                            >
+                                 <span class="material-symbols-outlined">
+                                 content_copy
+                                 </span>
+                             </button>
+
                             <a
                                 href="artigo-editor.html?id=${artigo.id}"
                                 aria-label="Editar artigo"
@@ -480,6 +492,13 @@ function renderizarArtigosAdmin() {
             `
         )
         .join("");
+
+        articlesList.querySelectorAll("[data-article-action='duplicate']")
+    .forEach((botao) => {
+        botao.addEventListener("click", () => {
+            duplicarArtigo(botao.dataset.articleId);
+        });
+    });
 
             inicializarSelecaoArtigos();
 
@@ -903,10 +922,11 @@ function carregarArtigoParaEdicao(artigos) {
     const parametros = new URLSearchParams(window.location.search);
     const artigoId = parametros.get("id");
 
-    // Sem ID, a tela permanece no modo "Novo artigo".
+    // Sem ID, configura a tela para criar um novo artigo.
     if (!artigoId) {
-        return;
-    }
+    atualizarSecoesOpcionaisPorConteudo();
+    return;
+}
 
     const artigo = artigos.find((item) => item.id === artigoId);
 
@@ -1018,6 +1038,7 @@ function carregarArtigoParaEdicao(artigos) {
     );
 
     preencherFaqEditor(artigo.faq || []);
+    atualizarSecoesOpcionaisPorConteudo();
 }
 
 function preencherListaDinamicaEditor(
@@ -1326,6 +1347,34 @@ inicializarFaqDinamico();
    AÇÕES DO EDITOR DE ARTIGOS
 =================================================== */
 
+let artigoPossuiAlteracoesNaoSalvas = false;
+function inicializarAvisoAlteracoesNaoSalvas() {
+    const articleForm = document.getElementById("admin-article-form");
+
+    if (!articleForm) {
+        return;
+    }
+
+    articleForm.addEventListener("input", () => {
+        artigoPossuiAlteracoesNaoSalvas = true;
+    });
+
+    articleForm.addEventListener("change", () => {
+        artigoPossuiAlteracoesNaoSalvas = true;
+    });
+
+    window.addEventListener("beforeunload", (event) => {
+        if (!artigoPossuiAlteracoesNaoSalvas) {
+            return;
+        }
+
+        event.preventDefault();
+        event.returnValue = "";
+    });
+}
+
+inicializarAvisoAlteracoesNaoSalvas();
+
 function coletarDadosEditorArtigo() {
     const titulo = document.getElementById("article-title")?.value.trim() || "";
     const resumo = document.getElementById("article-summary")?.value.trim() || "";
@@ -1496,11 +1545,13 @@ function salvarArtigoLocal(statusForcado) {
     }
 
     localStorage.setItem(
-        "Wifire-studio-artigos",
-        JSON.stringify(artigosSalvos)
+    "Wifire-studio-artigos",
+    JSON.stringify(artigosSalvos)
     );
 
-    return artigo;
+    artigoPossuiAlteracoesNaoSalvas = false;
+
+ return artigo;
 }
 
 function inicializarAcoesEditorArtigo() {
@@ -1614,6 +1665,34 @@ function salvarArtigosLocais(artigos) {
         "Wifire-studio-artigos",
         JSON.stringify(artigos)
     );
+}
+
+function duplicarArtigo(id) {
+
+    const artigoOriginal = adminArticlesData.find(
+        (artigo) => artigo.id === id
+    );
+
+    if (!artigoOriginal) {
+        return;
+    }
+
+    const artigosLocais = obterArtigosLocais();
+
+    const artigoDuplicado = structuredClone(artigoOriginal);
+
+    artigoDuplicado.id = `${artigoOriginal.id}-copia-${Date.now()}`;
+    artigoDuplicado.titulo = `${artigoOriginal.titulo} (Cópia)`;
+    artigoDuplicado.status = "rascunho";
+    artigoDuplicado.atualizado = "agora";
+    artigoDuplicado.criadoEm = "agora";
+    artigoDuplicado.atualizadoEm = new Date().toISOString();
+
+    artigosLocais.unshift(artigoDuplicado);
+
+    salvarArtigosLocais(artigosLocais);
+
+    carregarArtigosAdmin();
 }
 
 function atualizarStatusArtigosSelecionados(novoStatus) {
@@ -4839,3 +4918,223 @@ function inicializarConfiguracoesAdmin() {
 
 inicializarTemaAdmin();
 inicializarConfiguracoesAdmin();
+
+/*===================================================*/
+
+function secaoOpcionalPossuiConteudo(sectionId) {
+    switch (sectionId) {
+        case "optional-section-prerequisites":
+            return Array.from(
+                document.querySelectorAll("#prerequisites-list input")
+            ).some((input) => input.value.trim() !== "");
+
+        case "optional-section-steps":
+            return Array.from(
+                document.querySelectorAll("#steps-list textarea")
+            ).some((textarea) => textarea.value.trim() !== "");
+
+        case "optional-section-tip":
+            return Boolean(
+                document.getElementById("article-tip")?.value.trim()
+            );
+
+        case "optional-section-faq":
+            return Array.from(
+                document.querySelectorAll(".admin-faq-editor-item")
+            ).some((item) => {
+                const pergunta =
+                    item.querySelector("input")?.value.trim() || "";
+
+                const resposta =
+                    item.querySelector("textarea")?.value.trim() || "";
+
+                return pergunta !== "" || resposta !== "";
+            });
+
+        case "optional-section-next-steps":
+            return Boolean(
+                document
+                    .getElementById("article-next-steps")
+                    ?.value.trim()
+            );
+
+        default:
+            return false;
+    }
+}
+
+function limparConteudoSecaoOpcional(sectionId) {
+    switch (sectionId) {
+        case "optional-section-prerequisites": {
+            const list = document.getElementById("prerequisites-list");
+
+            if (list) {
+                list.innerHTML = "";
+            }
+
+            break;
+        }
+
+        case "optional-section-steps": {
+            const list = document.getElementById("steps-list");
+
+            if (list) {
+                list.innerHTML = "";
+            }
+
+            break;
+        }
+
+        case "optional-section-tip": {
+            const tipInput = document.getElementById("article-tip");
+
+            if (tipInput) {
+                tipInput.value = "";
+            }
+
+            break;
+        }
+
+        case "optional-section-faq": {
+            const faqList = document.getElementById("faq-editor-list");
+
+            if (faqList) {
+                faqList.innerHTML = "";
+            }
+
+            break;
+        }
+
+        case "optional-section-next-steps": {
+            const nextStepsInput = document.getElementById(
+                "article-next-steps"
+            );
+
+            if (nextStepsInput) {
+                nextStepsInput.value = "";
+            }
+
+            break;
+        }
+    }
+}
+
+/* =======================================================
+   CONTROLE DAS SEÇÕES OPCIONAIS
+======================================================= */
+
+function configurarSecoesOpcionais() {
+    const checkboxes = document.querySelectorAll(
+        ".optional-section-checkbox"
+    );
+
+    if (!checkboxes.length) {
+        return;
+    }
+
+    checkboxes.forEach((checkbox) => {
+        const sectionId = checkbox.dataset.sectionTarget;
+        const section = document.getElementById(sectionId);
+
+        if (!section) {
+            return;
+        }
+
+        function atualizarVisibilidade() {
+        section.hidden = !checkbox.checked;
+        }
+
+        checkbox.atualizarVisibilidade = atualizarVisibilidade;
+        atualizarVisibilidade();
+
+        checkbox.addEventListener("change", () => {
+    if (
+        !checkbox.checked &&
+        secaoOpcionalPossuiConteudo(sectionId)
+    ) {
+        const confirmou = window.confirm(
+            "Deseja remover esta seção?\n\n" +
+            "Todo o conteúdo preenchido nela será apagado."
+        );
+
+        if (!confirmou) {
+            checkbox.checked = true;
+            atualizarVisibilidade();
+            return;
+        }
+
+        limparConteudoSecaoOpcional(sectionId);
+    }
+
+    atualizarVisibilidade();
+});
+    });
+}
+
+document.addEventListener("DOMContentLoaded", configurarSecoesOpcionais);
+
+function atualizarSecoesOpcionaisPorConteudo() {
+
+    const configuracoes = [
+        {
+            checkbox: '[data-section-target="optional-section-prerequisites"]',
+            possuiConteudo: () =>
+            Array.from(
+               document.querySelectorAll("#prerequisites-list input")
+            ).some((input) => input.value.trim() !== "")
+        },
+
+        {
+            checkbox: '[data-section-target="optional-section-steps"]',
+            possuiConteudo: () =>
+            Array.from(
+                document.querySelectorAll("#steps-list textarea")
+            ).some((textarea) => textarea.value.trim() !== "")
+        },
+
+        {
+            checkbox: '[data-section-target="optional-section-tip"]',
+            possuiConteudo: () =>
+                document.getElementById("article-tip")?.value.trim() !== ""
+        },
+
+        {
+            checkbox: '[data-section-target="optional-section-faq"]',
+            possuiConteudo: () =>
+            Array.from(
+                document.querySelectorAll(".admin-faq-editor-item")
+            ).some((item) => {
+            const pergunta =
+            item.querySelector("input")?.value.trim() || "";
+
+            const resposta =
+            item.querySelector("textarea")?.value.trim() || "";
+
+            return pergunta !== "" || resposta !== "";
+            })
+        },
+
+        {
+            checkbox: '[data-section-target="optional-section-next-steps"]',
+            possuiConteudo: () =>
+                document.getElementById("article-next-steps")?.value.trim() !== ""
+        }
+    ];
+
+    configuracoes.forEach((item) => {
+
+        const checkbox = document.querySelector(item.checkbox);
+
+        if (!checkbox) {
+            return;
+        }
+
+        checkbox.checked = item.possuiConteudo();
+
+        if (checkbox.atualizarVisibilidade) {
+            checkbox.atualizarVisibilidade();
+        }
+
+    });
+
+}

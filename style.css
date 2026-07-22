@@ -597,6 +597,24 @@ main {
     opacity: 0.7;
 }
 
+.footer-admin-link{
+    display:block;
+    margin-top:14px;
+
+    color:rgba(255,255,255,.65);
+    font-size:.9rem;
+    font-weight:500;
+
+    text-decoration:none;
+
+    transition:var(--transition);
+}
+
+.footer-admin-link:hover{
+    color:#fff;
+    text-decoration:underline;
+}
+
 /* ============================= */
 /* BOTÃO FLUTUANTE */
 /* ============================= */

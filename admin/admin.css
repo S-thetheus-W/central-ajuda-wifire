@@ -981,11 +981,13 @@ body{
     transition: var(--transition);
 }
 
-.admin-switch-field input:checked + .admin-switch-control {
+.admin-switch-field input:checked + .admin-switch-control,
+.admin-optional-section-option input:checked + .admin-switch-control {
     background: var(--color-secondary);
 }
 
-.admin-switch-field input:checked + .admin-switch-control::after {
+.admin-switch-field input:checked + .admin-switch-control::after,
+.admin-optional-section-option input:checked + .admin-switch-control::after {
     transform: translateX(20px);
 }
 
@@ -1659,7 +1661,8 @@ padding:36px;
     gap: 8px;
 }
 
-.admin-row-actions a {
+.admin-row-actions a,
+.admin-row-actions button {
     width: 36px;
     height: 36px;
 
@@ -1670,13 +1673,18 @@ padding:36px;
     border: 1px solid #e3e7ef;
     border-radius: 10px;
 
+    background: transparent;
+    padding: 0;
+
     color: var(--color-primary);
     text-decoration: none;
 
+    cursor: pointer;
     transition: var(--transition);
 }
 
-.admin-row-actions a:hover {
+.admin-row-actions a:hover,
+.admin-row-actions button:hover {
     border-color: var(--color-secondary);
     color: var(--color-secondary);
 }
@@ -2595,6 +2603,7 @@ padding:36px;
 
 .admin-user-action-button {
     min-height: 38px;
+    min-width: 92px;
 
     display: inline-flex;
     align-items: center;
@@ -2611,6 +2620,8 @@ padding:36px;
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 800;
+
+    white-space: nowrap;
 
     cursor: pointer;
     transition: var(--transition);
@@ -4143,6 +4154,55 @@ summary .material-symbols-outlined {
     .admin-settings-copy-button {
         width: 100%;
     }
+}
+
+/* =======================================================
+   SEÇÕES OPCIONAIS
+======================================================= */
+
+.admin-optional-sections-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.admin-optional-section-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+
+    background: var(--admin-surface);
+
+    cursor: pointer;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease;
+}
+
+.admin-optional-section-option:hover {
+    border-color: var(--admin-primary);
+    transform: translateY(-2px);
+}
+
+.admin-optional-section-option input {
+    display: none;
+}
+
+.admin-optional-section-option .admin-switch-control {
+    flex-shrink: 0;
+}
+
+.admin-optional-section-option span:last-child {
+    font-weight: 600;
+    color: var(--admin-text);
 }
 
 
