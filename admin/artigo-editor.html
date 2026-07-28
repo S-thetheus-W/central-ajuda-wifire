@@ -19,12 +19,11 @@
         rel="stylesheet"
     >
 
-    <link
-    rel="stylesheet"
-    href="https://cdn.ckeditor.com/ckeditor5/48.3.1/ckeditor5.css"
->
+    <<link
+    href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"
+    rel="stylesheet">
 
-<script src="https://cdn.ckeditor.com/ckeditor5/48.3.1/ckeditor5.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 
     <link rel="stylesheet" href="admin.css">
 </head>
@@ -170,10 +169,11 @@
                     <div class="admin-editor-header-actions">
 
                         <a
-                            href="artigos.html"
-                            class="admin-secondary-button"
-                        >
-                            Cancelar
+                         href="artigos.html"
+                         id="admin-cancel-button"
+                         class="admin-secondary-button"
+                         >
+                          Cancelar
                         </a>
 
                         <button
@@ -270,25 +270,8 @@
         Conteúdo do artigo
     </label>
 
-    <div
-        id="article-content-editor"
-        name="conteudoHtml"
-        placeholder="Digite o conteúdo completo do artigo."
-    ></div>
+    <div id="article-content-editor"></div>
 </div>
-
-                                <div class="admin-form-group">
-                                    <label for="article-introduction">
-                                        Introdução
-                                    </label>
-
-                                    <textarea
-                                        id="article-introduction"
-                                        name="introducao"
-                                        rows="6"
-                                        placeholder="Apresente o objetivo do artigo e o contexto inicial."
-                                    ></textarea>
-                                </div>
 
                             </div>
 
@@ -315,31 +298,6 @@
 
                             <div class="admin-optional-sections-list">
 
-                                <label class="admin-optional-section-option">
-                                    <input
-                                        type="checkbox"
-                                        class="optional-section-checkbox"
-                                        data-section-target="optional-section-prerequisites"
-                                        checked
-                                    >
-
-                                    <span class="admin-switch-control"></span>
-
-                                    <span>Antes de começar</span>
-                                </label>
-
-                                <label class="admin-optional-section-option">
-                                    <input
-                                        type="checkbox"
-                                        class="optional-section-checkbox"
-                                        data-section-target="optional-section-steps"
-                                        checked
-                                    >
-
-                                    <span class="admin-switch-control"></span>
-
-                                    <span>Passo a passo</span>
-                                </label>
 
                                 <label class="admin-optional-section-option">
                                     <input
@@ -384,109 +342,6 @@
 
                         </article>
 
-                        <!-- ANTES DE COMEÇAR -->
-                         <article
-                            class="admin-editor-card admin-optional-content-section"
-                            id="optional-section-prerequisites"
-                             >
-
-                            <div class="admin-editor-card-header">
-                                <div>
-                                    <span class="material-symbols-outlined">checklist</span>
-
-                                    <div>
-                                        <h3>Antes de começar</h3>
-                                        <p>
-                                            Liste os requisitos ou informações necessárias.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="admin-inline-add-button"
-                                    id="add-prerequisite-button"
-                                >
-                                    <span class="material-symbols-outlined">add</span>
-                                    Adicionar item
-                                </button>
-                            </div>
-
-                            <div
-                                class="admin-dynamic-list"
-                                id="prerequisites-list"
-                            >
-                                <div class="admin-dynamic-item">
-                                    <span class="admin-dynamic-index">1</span>
-
-                                    <input
-                                        type="text"
-                                        placeholder="Digite um requisito"
-                                    >
-
-                                    <button
-                                        type="button"
-                                        class="admin-remove-item-button"
-                                        aria-label="Remover item"
-                                    >
-                                        <span class="material-symbols-outlined">delete</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                        </article>
-
-                        <!-- PASSO A PASSO -->
-                        <article
-                        class="admin-editor-card admin-optional-content-section"
-                        id="optional-section-steps"
-                         >
-
-                            <div class="admin-editor-card-header">
-                                <div>
-                                    <span class="material-symbols-outlined">format_list_numbered</span>
-
-                                    <div>
-                                        <h3>Passo a passo</h3>
-                                        <p>
-                                            Organize as instruções na ordem em que devem ser executadas.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    class="admin-inline-add-button"
-                                    id="add-step-button"
-                                >
-                                    <span class="material-symbols-outlined">add</span>
-                                    Adicionar passo
-                                </button>
-                            </div>
-
-                            <div
-                                class="admin-dynamic-list"
-                                id="steps-list"
-                            >
-                                <div class="admin-dynamic-item">
-                                    <span class="admin-dynamic-index">1</span>
-
-                                    <textarea
-                                        rows="2"
-                                        placeholder="Descreva o passo"
-                                    ></textarea>
-
-                                    <button
-                                        type="button"
-                                        class="admin-remove-item-button"
-                                        aria-label="Remover passo"
-                                    >
-                                        <span class="material-symbols-outlined">delete</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                        </article>
 
                         <!-- DICA -->
                         <article
@@ -786,78 +641,6 @@
                                 <p class="admin-editor-empty-text">
                                     Nenhum artigo relacionado selecionado.
                                 </p>
-                            </div>
-
-                        </section>
-
-                        <section class="admin-editor-card admin-editor-sidebar-card">
-
-                            <div class="admin-editor-card-header">
-                                <div>
-                                    <span class="material-symbols-outlined">search_insights</span>
-
-                                    <div>
-                                        <h3>SEO</h3>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="admin-editor-fields">
-
-                                <div class="admin-form-group">
-                                    <label for="seo-title">
-                                        Título SEO
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="seo-title"
-                                        name="seoTitulo"
-                                        placeholder="Título exibido nos mecanismos de busca"
-                                    >
-                                </div>
-
-                                <div class="admin-form-group">
-                                    <label for="seo-description">
-                                        Meta descrição
-                                    </label>
-
-                                    <textarea
-                                        id="seo-description"
-                                        name="seoDescricao"
-                                        rows="4"
-                                        placeholder="Descrição exibida abaixo do título no Google"
-                                    ></textarea>
-                                </div>
-
-                                <div class="admin-form-group">
-                                    <label for="seo-slug">
-                                        Slug da URL
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="seo-slug"
-                                        name="seoSlug"
-                                        placeholder="como-configurar-login-social"
-                                    >
-                                </div>
-
-                                <label class="admin-switch-field">
-                                    <input
-                                        type="checkbox"
-                                        id="seo-index"
-                                        name="seoIndex"
-                                        checked
-                                    >
-
-                                    <span class="admin-switch-control"></span>
-
-                                    <span>
-                                        Permitir indexação
-                                    </span>
-                                </label>
-
                             </div>
 
                         </section>

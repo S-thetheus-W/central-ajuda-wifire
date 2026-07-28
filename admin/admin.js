@@ -676,7 +676,7 @@ function inicializarRolagemInfinitaArtigos() {
 inicializarRolagemInfinitaArtigos();
 
 /* ===================================================
-   EDITOR RICO DE ARTIGOS
+   EDITOR DE ARTIGOS
 =================================================== */
 
 let articleRichEditor = null;
@@ -686,163 +686,63 @@ function inicializarEditorRicoArtigo() {
         "article-content-editor"
     );
 
-    if (!editorElement || typeof CKEDITOR === "undefined") {
+    if (!editorElement || typeof Quill === "undefined") {
         return;
     }
 
-    const {
-        ClassicEditor,
-        Essentials,
-        Paragraph,
-        Heading,
-        Bold,
-        Italic,
-        Underline,
-        Strikethrough,
-        Subscript,
-        Superscript,
-        Font,
-        Alignment,
-        BlockQuote,
-        Link,
-        List,
-        Indent,
-        IndentBlock,
-        Table,
-        TableToolbar,
-        Image,
-        ImageInsert,
-        ImageCaption,
-        ImageStyle,
-        ImageToolbar,
-        MediaEmbed,
-        HorizontalLine,
-        Code,
-        CodeBlock,
-        SourceEditing,
-        ShowBlocks,
-        SelectAll,
-        Fullscreen,
-        Undo
-    } = CKEDITOR;
-
-    ClassicEditor.create(editorElement, {
-    licenseKey: "COLE_SUA_CHAVE_AQUI",
-
-    plugins: [
-            Essentials,
-            Paragraph,
-            Heading,
-            Bold,
-            Italic,
-            Underline,
-            Strikethrough,
-            Subscript,
-            Superscript,
-            Font,
-            Alignment,
-            BlockQuote,
-            Link,
-            List,
-            Indent,
-            IndentBlock,
-            Table,
-            TableToolbar,
-            Image,
-            ImageInsert,
-            ImageCaption,
-            ImageStyle,
-            ImageToolbar,
-            MediaEmbed,
-            HorizontalLine,
-            Code,
-            CodeBlock,
-            SourceEditing,
-            ShowBlocks,
-            SelectAll,
-            Fullscreen,
-            Undo
-        ],
-
-        toolbar: {
-            items: [
-                "undo",
-                "redo",
-                "|",
-
-                "heading",
-                "fontFamily",
-                "fontSize",
-                "|",
-
-                "bold",
-                "italic",
-                "underline",
-                "strikethrough",
-                "subscript",
-                "superscript",
-                "|",
-
-                "fontColor",
-                "fontBackgroundColor",
-                "|",
-
-                "alignment",
-                "bulletedList",
-                "numberedList",
-                "outdent",
-                "indent",
-                "|",
-
-                "link",
-                "insertImage",
-                "mediaEmbed",
-                "insertTable",
-                "horizontalLine",
-                "blockQuote",
-                "code",
-                "codeBlock",
-                "|",
-
-                "showBlocks",
-                "sourceEditing",
-                "selectAll",
-                "fullscreen"
-            ],
-
-            shouldNotGroupWhenFull: false
-        },
-
-        image: {
-            toolbar: [
-                "imageTextAlternative",
-                "toggleImageCaption",
-                "imageStyle:inline",
-                "imageStyle:block",
-                "imageStyle:side"
-            ]
-        },
-
-        table: {
-            contentToolbar: [
-                "tableColumn",
-                "tableRow",
-                "mergeTableCells"
-            ]
-        },
+    articleRichEditor = new Quill(editorElement, {
+        theme: "snow",
 
         placeholder:
-            "Digite ou cole aqui o conteúdo completo do artigo..."
-    })
-        .then((editor) => {
-            articleRichEditor = editor;
-        })
-        .catch((erro) => {
-            console.error(
-                "Não foi possível iniciar o CKEditor:",
-                erro
-            );
-        });
+            "Digite ou cole aqui o conteúdo completo do artigo...",
+
+        modules: {
+            toolbar: [
+                [
+                    {
+                        header: [1, 2, 3, false]
+                    }
+                ],
+
+                [
+                    "bold",
+                    "italic",
+                    "underline",
+                    "strike"
+                ],
+
+                [
+                    {
+                        list: "ordered"
+                    },
+                    {
+                        list: "bullet"
+                    }
+                ],
+
+                [
+                    {
+                        align: []
+                    }
+                ],
+
+                [
+                    "link",
+                    "image",
+                    "blockquote",
+                    "code-block"
+                ],
+
+                [
+                    "clean"
+                ]
+            ]
+        }
+    });
+
+    articleRichEditor.on("text-change", () => {
+    artigoPossuiAlteracoesNaoSalvas = true;
+});
 }
 
 inicializarEditorRicoArtigo();
@@ -941,9 +841,6 @@ function carregarArtigoParaEdicao(artigos) {
     const pageTitle = document.querySelector(".admin-editor-header h2");
     const titleInput = document.getElementById("article-title");
     const summaryInput = document.getElementById("article-summary");
-    const introductionInput = document.getElementById(
-        "article-introduction"
-    );
     const tipInput = document.getElementById("article-tip");
     const nextStepsInput = document.getElementById(
         "article-next-steps"
@@ -953,11 +850,6 @@ function carregarArtigoParaEdicao(artigos) {
         "article-reading-time"
     );
     const popularInput = document.getElementById("article-popular");
-    const seoTitleInput = document.getElementById("seo-title");
-    const seoDescriptionInput = document.getElementById(
-        "seo-description"
-    );
-    const seoSlugInput = document.getElementById("seo-slug");
 
     if (pageTitle) {
         pageTitle.textContent = "Editar artigo";
@@ -973,9 +865,9 @@ function carregarArtigoParaEdicao(artigos) {
         summaryInput.value = artigo.resumo || "";
     }
 
-    if (introductionInput) {
-        introductionInput.value =
-            artigo.conteudo?.introducao || "";
+    if (articleRichEditor) {
+    articleRichEditor.root.innerHTML =
+        artigo.conteudoHtml || "";
     }
 
     if (tipInput) {
@@ -999,18 +891,6 @@ function carregarArtigoParaEdicao(artigos) {
         popularInput.checked = Boolean(artigo.popular);
     }
 
-    if (seoTitleInput) {
-        seoTitleInput.value = artigo.titulo || "";
-    }
-
-    if (seoDescriptionInput) {
-        seoDescriptionInput.value = artigo.resumo || "";
-    }
-
-    if (seoSlugInput) {
-        seoSlugInput.value = artigo.id || "";
-    }
-
     if (statusSelect) {
     statusSelect.value = artigo.status || "rascunho";
     }
@@ -1022,20 +902,6 @@ function carregarArtigoParaEdicao(artigos) {
     if (languageSelect) {
     languageSelect.value = artigo.idioma || "PT-BR";
     }
-
-    preencherListaDinamicaEditor(
-        "prerequisites-list",
-        artigo.conteudo?.antesDeComecar || [],
-        "input",
-        "Digite um requisito"
-    );
-
-    preencherListaDinamicaEditor(
-        "steps-list",
-        artigo.conteudo?.passoAPasso || [],
-        "textarea",
-        "Descreva o passo"
-    );
 
     preencherFaqEditor(artigo.faq || []);
     atualizarSecoesOpcionaisPorConteudo();
@@ -1327,19 +1193,6 @@ function inicializarFaqDinamico() {
     });
 }
 
-inicializarListaDinamica({
-    addButtonId: "add-prerequisite-button",
-    listId: "prerequisites-list",
-    fieldType: "input",
-    placeholder: "Digite um requisito"
-});
-
-inicializarListaDinamica({
-    addButtonId: "add-step-button",
-    listId: "steps-list",
-    fieldType: "textarea",
-    placeholder: "Descreva o passo"
-});
 
 inicializarFaqDinamico();
 
@@ -1389,17 +1242,10 @@ function coletarDadosEditorArtigo() {
         document.getElementById("article-popular")?.checked
     );
 
-    const requisitos = Array.from(
-        document.querySelectorAll("#prerequisites-list input")
-    )
-        .map((input) => input.value.trim())
-        .filter(Boolean);
-
-    const passos = Array.from(
-        document.querySelectorAll("#steps-list textarea")
-    )
-        .map((textarea) => textarea.value.trim())
-        .filter(Boolean);
+    const conteudoHtml =
+    articleRichEditor
+        ? articleRichEditor.root.innerHTML
+        : "";
 
     const faq = Array.from(
         document.querySelectorAll(".admin-faq-editor-item")
@@ -1429,29 +1275,15 @@ function coletarDadosEditorArtigo() {
         idioma,
         tempoLeitura,
         popular,
+        conteudoHtml,
+
         conteudo: {
-            introducao:
-                document.getElementById("article-introduction")?.value.trim() || "",
-            antesDeComecar: requisitos,
-            passoAPasso: passos,
-            dica:
-                document.getElementById("article-tip")?.value.trim() || "",
-            proximosPassos:
-                document.getElementById("article-next-steps")?.value.trim() || ""
-        },
+        dica:
+        document.getElementById("article-tip")?.value.trim() || "",
+        proximosPassos:
+        document.getElementById("article-next-steps")?.value.trim() || ""
+      },
         faq,
-        seo: {
-            titulo:
-                document.getElementById("seo-title")?.value.trim() || "",
-            descricao:
-                document.getElementById("seo-description")?.value.trim() || "",
-            slug:
-                document.getElementById("seo-slug")?.value.trim() ||
-                gerarSlugAdmin(titulo),
-            indexar: Boolean(
-                document.getElementById("seo-index")?.checked
-            )
-        },
         atualizadoEm: new Date().toISOString()
     };
 }
@@ -1617,6 +1449,35 @@ function inicializarAcoesEditorArtigo() {
     }
 }
 
+document.addEventListener("click", (event) => {
+    const cancelButton = event.target.closest(
+        "#admin-cancel-button"
+    );
+
+    if (!cancelButton) {
+        return;
+    }
+
+    if (!artigoPossuiAlteracoesNaoSalvas) {
+        return;
+    }
+
+    event.preventDefault();
+
+    abrirModalConfirmacao({
+        titulo: "Descartar alterações",
+        descricao:
+            "Você possui alterações não salvas. Deseja realmente sair desta página?",
+        confirmarTexto: "Sair",
+        danger: true,
+
+        onConfirm() {
+            artigoPossuiAlteracoesNaoSalvas = false;
+            window.location.href = "artigos.html";
+        }
+    });
+});
+
 inicializarAcoesEditorArtigo();
 
 function formatarStatusAdmin(status) {
@@ -1747,44 +1608,46 @@ function excluirArtigosSelecionados() {
         return;
     }
 
-    const confirmou = window.confirm(
-        `Deseja excluir ${idsSelecionados.length} artigo(s)?`
-    );
+    abrirModalConfirmacao({
+    titulo: "Excluir artigos",
+    descricao: `Deseja excluir ${idsSelecionados.length} artigo(s)? Essa ação não poderá ser desfeita.`,
+    confirmarTexto: "Excluir",
+    danger: true,
 
-    if (!confirmou) {
-        return;
+    onConfirm() {
+
+        const artigosLocais = obterArtigosLocais().filter(
+            (artigo) => !idsSelecionados.includes(artigo.id)
+        );
+
+        salvarArtigosLocais(artigosLocais);
+
+        const excluidosAtuais = JSON.parse(
+            localStorage.getItem("Wifire-studio-artigos-excluidos") || "[]"
+        );
+
+        const novosExcluidos = Array.from(
+            new Set([...excluidosAtuais, ...idsSelecionados])
+        );
+
+        localStorage.setItem(
+            "Wifire-studio-artigos-excluidos",
+            JSON.stringify(novosExcluidos)
+        );
+
+        adminArticlesData = adminArticlesData.filter(
+            (artigo) => !idsSelecionados.includes(artigo.id)
+        );
+
+        adminArticlesFiltered = adminArticlesFiltered.filter(
+            (artigo) => !idsSelecionados.includes(artigo.id)
+        );
+
+        adminArticlesVisibleCount = 10;
+
+        renderizarArtigosAdmin();
     }
-
-    const artigosLocais = obterArtigosLocais().filter(
-        (artigo) => !idsSelecionados.includes(artigo.id)
-    );
-
-    salvarArtigosLocais(artigosLocais);
-    
-    const excluidosAtuais = JSON.parse(
-    localStorage.getItem("Wifire-studio-artigos-excluidos") || "[]"
-    );
-
-    const novosExcluidos = Array.from(
-        new Set([...excluidosAtuais, ...idsSelecionados])
-    );
-
-    localStorage.setItem(
-        "Wifire-studio-artigos-excluidos",
-        JSON.stringify(novosExcluidos)
-    );
-
-    adminArticlesData = adminArticlesData.filter(
-        (artigo) => !idsSelecionados.includes(artigo.id)
-    );
-
-    adminArticlesFiltered = adminArticlesFiltered.filter(
-        (artigo) => !idsSelecionados.includes(artigo.id)
-    );
-
-    adminArticlesVisibleCount = 10;
-
-    renderizarArtigosAdmin();
+});
 }
 
 function inicializarAcoesColetivasArtigos() {
@@ -1821,7 +1684,9 @@ function inicializarAcoesColetivasArtigos() {
                 break;
         }
     });
+
 }
+
 
 inicializarAcoesColetivasArtigos();
 
@@ -2361,46 +2226,58 @@ function excluirCategoria(categoryId) {
         contarArtigosDaCategoria(categoryId);
 
     if (quantidadeArtigos > 0) {
-        window.alert(
+
+    abrirModalConfirmacao({
+        titulo: "Categoria não pode ser excluída",
+        descricao:
             `Esta categoria possui ${quantidadeArtigos} artigo(s). ` +
-            "Mova os artigos para outra categoria antes de excluí-la."
+            "Mova os artigos para outra categoria antes de excluí-la.",
+        confirmarTexto: "Entendi",
+
+        onConfirm() {}
+    });
+
+    return;
+}
+
+    abrirModalConfirmacao({
+    titulo: "Excluir categoria",
+    descricao: `Deseja excluir a categoria "${categoria.nome}"? Essa ação não poderá ser desfeita.`,
+    confirmarTexto: "Excluir",
+    danger: true,
+
+    onConfirm() {
+        const categoriasLocais = obterCategoriasLocais().filter(
+            (item) => item.id !== categoryId
         );
 
-        return;
+        salvarCategoriasLocais(categoriasLocais);
+
+        const categoriasExcluidas =
+            obterCategoriasExcluidas();
+
+        const novasExcluidas = Array.from(
+            new Set([
+                ...categoriasExcluidas,
+                categoryId
+            ])
+        );
+
+        localStorage.setItem(
+            "Wifire-studio-categorias-excluidas",
+            JSON.stringify(novasExcluidas)
+        );
+
+        adminCategoriesData = adminCategoriesData.filter(
+            (item) => item.id !== categoryId
+        );
+
+        renderizarCategoriasAdmin();
+        atualizarResumoCategorias();
     }
+});
 
-    const confirmou = window.confirm(
-        `Deseja excluir a categoria "${categoria.nome}"?`
-    );
-
-    if (!confirmou) {
-        return;
-    }
-
-    const categoriasLocais = obterCategoriasLocais().filter(
-        (item) => item.id !== categoryId
-    );
-
-    salvarCategoriasLocais(categoriasLocais);
-
-    const categoriasExcluidas =
-        obterCategoriasExcluidas();
-
-    const novasExcluidas = Array.from(
-        new Set([...categoriasExcluidas, categoryId])
-    );
-
-    localStorage.setItem(
-        "Wifire-studio-categorias-excluidas",
-        JSON.stringify(novasExcluidas)
-    );
-
-    adminCategoriesData = adminCategoriesData.filter(
-        (item) => item.id !== categoryId
-    );
-
-    renderizarCategoriasAdmin();
-    atualizarResumoCategorias();
+return;
 }
 
 function inicializarGerenciamentoCategorias() {
@@ -4717,34 +4594,36 @@ function salvarFormularioConfiguracoes() {
 }
 
 function restaurarPadroesConfiguracoes() {
-    const confirmou = window.confirm(
-        "Deseja restaurar todas as configurações para os valores padrão?"
-    );
+    abrirModalConfirmacao({
+        titulo: "Restaurar configurações",
+        descricao:
+            "Deseja restaurar todas as configurações para os valores padrão? As alterações atuais serão perdidas.",
+        confirmarTexto: "Restaurar",
+        danger: true,
 
-    if (!confirmou) {
-        return;
-    }
+        onConfirm() {
+            const padroes =
+                structuredClone(adminDefaultSettings);
 
-    const padroes =
-        structuredClone(adminDefaultSettings);
+            adminRecentSelectedArticles = [];
+            adminPopularSelectedArticles = [];
 
-    adminRecentSelectedArticles = [];
-    adminPopularSelectedArticles = [];
+            salvarConfiguracoesAdmin(padroes);
+            preencherFormularioConfiguracoes(padroes);
 
-    salvarConfiguracoesAdmin(padroes);
-    preencherFormularioConfiguracoes(padroes);
+            renderizarArtigosSelecionadosHome(
+                "recent"
+            );
 
-    renderizarArtigosSelecionadosHome(
-        "recent"
-    );
+            renderizarArtigosSelecionadosHome(
+                "popular"
+            );
 
-    renderizarArtigosSelecionadosHome(
-        "popular"
-    );
-
-    mostrarMensagemConfiguracoes(
-        "Configurações padrão restauradas."
-    );
+            mostrarMensagemConfiguracoes(
+                "Configurações padrão restauradas."
+            );
+        }
+    });
 }
 
 /* ===================================================
@@ -5052,18 +4931,23 @@ function configurarSecoesOpcionais() {
         !checkbox.checked &&
         secaoOpcionalPossuiConteudo(sectionId)
     ) {
-        const confirmou = window.confirm(
-            "Deseja remover esta seção?\n\n" +
-            "Todo o conteúdo preenchido nela será apagado."
-        );
+        abrirModalConfirmacao({
+    titulo: "Remover seção",
+    descricao:
+        "Todo o conteúdo preenchido nesta seção será apagado. Deseja continuar?",
+    confirmarTexto: "Remover",
+    danger: true,
 
-        if (!confirmou) {
-            checkbox.checked = true;
-            atualizarVisibilidade();
-            return;
-        }
+    onConfirm() {
+    checkbox.checked = false;
+    limparConteudoSecaoOpcional(sectionId);
+    atualizarVisibilidade();
+}
+});
 
-        limparConteudoSecaoOpcional(sectionId);
+checkbox.checked = true;
+atualizarVisibilidade();
+return;
     }
 
     atualizarVisibilidade();
@@ -5137,4 +5021,140 @@ function atualizarSecoesOpcionaisPorConteudo() {
 
     });
 
+}
+
+/* ===================================================
+   MODAL DE CONFIRMAÇÃO
+=================================================== */
+
+let adminConfirmCallback = null;
+
+function inicializarModalConfirmacao() {
+    if (document.getElementById("admin-confirm-modal")) {
+        return;
+    }
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+<div
+    id="admin-confirm-modal"
+    class="admin-modal-overlay"
+    hidden
+>
+    <div
+        class="admin-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admin-confirm-title"
+    >
+        <div class="admin-modal-content">
+
+            <div class="admin-modal-icon">
+                <span class="material-symbols-outlined">
+                    warning
+                </span>
+            </div>
+
+            <h3
+                id="admin-confirm-title"
+                class="admin-modal-title"
+            >
+                Confirmação
+            </h3>
+
+            <p
+                id="admin-confirm-description"
+                class="admin-modal-description"
+            >
+            </p>
+
+        </div>
+
+        <div class="admin-modal-actions">
+
+            <button
+                type="button"
+                class="admin-modal-button cancel"
+                id="admin-confirm-cancel"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                class="admin-modal-button confirm"
+                id="admin-confirm-ok"
+            >
+                Confirmar
+            </button>
+
+        </div>
+    </div>
+</div>
+`
+    );
+
+    const modal = document.getElementById("admin-confirm-modal");
+
+    document
+        .getElementById("admin-confirm-cancel")
+        .addEventListener("click", () => {
+            modal.hidden = true;
+            adminConfirmCallback = null;
+        });
+
+    document
+        .getElementById("admin-confirm-ok")
+        .addEventListener("click", () => {
+
+            modal.hidden = true;
+
+            const callback = adminConfirmCallback;
+
+adminConfirmCallback = null;
+modal.hidden = true;
+
+if (typeof callback === "function") {
+    callback();
+}
+        });
+
+    modal.addEventListener("click", (event) => {
+
+        if (event.target === modal) {
+            modal.hidden = true;
+            adminConfirmCallback = null;
+        }
+
+    });
+}
+
+function abrirModalConfirmacao({
+    titulo,
+    descricao,
+    confirmarTexto = "Confirmar",
+    danger = false,
+    onConfirm
+}) {
+
+    inicializarModalConfirmacao();
+
+    const modal = document.getElementById("admin-confirm-modal");
+
+    document.getElementById("admin-confirm-title").textContent =
+        titulo;
+
+    document.getElementById("admin-confirm-description").textContent =
+        descricao;
+
+    const botao = document.getElementById("admin-confirm-ok");
+
+    botao.textContent = confirmarTexto;
+
+    botao.classList.toggle("danger", danger);
+
+    adminConfirmCallback = onConfirm;
+
+    modal.hidden = false;
 }

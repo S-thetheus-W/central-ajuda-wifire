@@ -8,194 +8,406 @@
 
 ---
 
-## 📌 Sobre o projeto
+# 📌 Sobre o projeto
 
-A Central de Ajuda Wifire é um projeto desenvolvido para modernizar a experiência de consulta aos artigos de suporte da plataforma Wifire.
+A Central de Ajuda Wifire é um projeto desenvolvido com o objetivo de modernizar a experiência de suporte da plataforma Wifire.
 
-O objetivo é substituir uma base de conhecimento tradicional por uma interface moderna, intuitiva e preparada para futuras integrações com a infraestrutura oficial da empresa.
+Além da nova Central Pública, o projeto também contempla um Painel Administrativo (CMS) responsável pelo gerenciamento completo da base de conhecimento.
 
-Atualmente o projeto utiliza HTML, CSS, JavaScript puro e um arquivo JSON para simular o carregamento dinâmico dos artigos, permitindo que toda a interface funcione como uma aplicação real.
+O projeto foi desenvolvido utilizando HTML, CSS e JavaScript puro, simulando toda a experiência de uso antes da implementação da camada de backend.
+
+Atualmente o sistema utiliza arquivos JSON e LocalStorage apenas para simular persistência de dados e permitir a validação dos fluxos de navegação.
+
+---
+
+> [!IMPORTANT]
+> Este projeto representa o front-end funcional da nova Central de Ajuda Wifire.
+>
+> A experiência de uso (UX), os fluxos de navegação e a interface já estão definidos.
+>
+> A implementação da camada de backend (API, banco de dados, autenticação e integrações) deverá utilizar este projeto como base.
+
+---
+
+# 🏗 Estrutura do projeto
+
+O projeto é dividido em dois módulos principais.
+
+## 🌐 Central Pública
+
+- Home
+- Busca
+- Categorias
+- Artigos
+- Página de erro
+- Navegação completa entre conteúdos
+
+---
+
+## 🛠 Painel Administrativo (CMS)
+
+- Login
+- Dashboard
+- Gestão de Artigos
+- Editor de Artigos
+- Gestão de Categorias
+- Gestão de Usuários
+- Configurações Gerais
 
 ---
 
 # ✨ Funcionalidades implementadas
 
-## Home
+## 🌐 Central Pública
 
-- Busca de artigos
+### Home
+
+- Busca inteligente
 - Categorias dinâmicas
 - Artigos recentes
 - Artigos populares
 - Assuntos populares
-- Footer com redes sociais oficiais
+- Footer institucional
 - Preparação para múltiplos idiomas
 
 ---
 
-## Categorias
-
-- Carregamento dinâmico
-- Busca dentro da categoria
-- Sidebar dinâmica
-- Carregar mais artigos
-- Tratamento para categorias inexistentes
-
----
-
-## Artigos
-
-- Conteúdo carregado via JSON
-- FAQ
-- Artigos relacionados
-- Feedback (Curtir / Não curtir)
-- Navegação entre artigos
-- Botão de suporte preparado
-
----
-
-## Busca
+### Busca
 
 - Pesquisa em tempo real
 - Pesquisa por categoria
+- Carregamento dinâmico
 - Estado sem resultados
 - Sidebar dinâmica
 - Carregar mais resultados
 
 ---
 
-## Sistema
+### Categorias
 
-- Loading Screen
-- Tratamento de erros
-- Estrutura preparada para API
-- Estrutura preparada para internacionalização
-- Preparação para Chat Online
-- Preparação para abertura de chamados
+- Carregamento dinâmico
+- Busca interna
+- Sidebar dinâmica
+- Carregar mais artigos
+- Tratamento para categorias inexistentes
 
 ---
 
-# 🛠 Tecnologias
+### Artigos
+
+- Conteúdo carregado dinamicamente
+- FAQ
+- Artigos relacionados
+- Feedback do usuário
+- Navegação entre artigos
+- Tempo de leitura
+- Botão de suporte preparado
+
+---
+
+# 🛠 Painel Administrativo
+
+## Login
+
+- Interface preparada
+- Estrutura pronta para autenticação
+- Preparado para integração com login corporativo
+
+---
+
+## Dashboard
+
+- Cards de resumo
+- Estatísticas gerais
+- Últimos artigos
+- Navegação rápida
+
+---
+
+## Gestão de Artigos
+
+- Listagem dinâmica
+- Pesquisa
+- Ordenação
+- Filtros
+- Scroll infinito
+- Seleção múltipla
+- Ações em massa
+- Exclusão
+- Publicação
+- Rascunhos
+- Suspensão
+
+---
+
+## Editor de Artigos
+
+- Editor Rich Text (Quill)
+- Título
+- Resumo
+- Categoria
+- Status
+- Idioma
+- Tempo de leitura
+- Conteúdo HTML
+- FAQ
+- Dicas
+- Próximos passos
+- Validações
+- Detecção de alterações não salvas
+
+---
+
+## Gestão de Categorias
+
+- Cadastro
+- Edição
+- Exclusão
+- Busca
+- Contagem de artigos
+- Proteção para categorias em uso
+
+---
+
+## Gestão de Usuários
+
+- Cadastro
+- Edição
+- Exclusão
+- Estrutura preparada para autenticação e permissões
+
+---
+
+## Configurações
+
+- Geral
+- Aparência
+- Conteúdo da Home
+- SEO
+- Segurança
+- Pré-visualizações
+- Tema
+
+---
+
+# 🎨 Recursos de interface
+
+- Loading Screen
+- Skeleton Loading
+- Toasts
+- Modais personalizados
+- Infinite Scroll
+- Sidebar responsiva
+- Responsividade completa
+- Mensagens de validação
+- Empty States
+- Aviso de alterações não salvas
+
+---
+
+# 💻 Tecnologias
 
 - HTML5
 - CSS3
 - JavaScript ES6
-- JSON
+- Quill.js
+- JSON (simulação de API)
+- LocalStorage (simulação de persistência)
 
 ---
 
 # 📂 Estrutura do projeto
 
-```
+```text
 Central de Ajuda
+│
+├── admin/
+│   ├── dashboard
+│   ├── artigos
+│   ├── categorias
+│   ├── usuários
+│   ├── configurações
+│   └── login
 │
 ├── data/
 │   └── artigos.json
 │
-├── imagens/
-│
 ├── js/
-│   └── main.js
-│
+├── css/
 ├── pages/
-│   ├── artigo.html
-│   ├── busca.html
-│   └── categoria.html
 │
-├── index.html
-├── style.css
-└── README.md
+└── index.html
 ```
 
 ---
 
-# ⚙ Funcionamento
+# ⚙ Funcionamento atual
 
-A aplicação é totalmente dinâmica.
+Durante o desenvolvimento, o projeto utiliza um fluxo totalmente simulado.
 
-O arquivo `artigos.json` funciona atualmente como uma simulação da futura API.
-
-Fluxo da aplicação:
-
-```
-Usuário
+```text
+Painel Administrativo
 
 ↓
 
-Pesquisa
+JSON + LocalStorage
 
 ↓
 
-main.js
+Renderização da aplicação
 
 ↓
 
-artigos.json
-
-↓
-
-Renderização da página
+Central Pública
 ```
 
-Toda a navegação da Central é construída utilizando esses dados.
+Essa abordagem permitiu validar toda a experiência da aplicação antes da implementação do backend.
 
 ---
 
-# 📄 Estrutura dos artigos
+# 📄 Estrutura dos dados
 
-Cada artigo possui informações como:
+Os artigos atualmente possuem informações como:
 
 - ID
 - Categoria
 - Título
 - Resumo
-- Conteúdo
+- Conteúdo HTML
 - FAQ
 - Artigos relacionados
-- Likes
-- Dislikes
 - Tempo de leitura
-- Data de atualização
+- Status
+- Visibilidade
+- Idioma
+- Autor
+- Datas de criação e atualização
 
-Essa estrutura foi desenvolvida pensando em facilitar uma futura integração com banco de dados ou API.
+A estrutura foi planejada para futura integração com API e banco de dados.
 
 ---
 
-# 🚀 Próximas etapas
+# 🔌 Integrações necessárias
+
+A experiência de uso já está definida.
+
+A próxima etapa consiste em substituir os dados simulados pelas integrações oficiais da plataforma.
+
+## Autenticação
+
+- Login
+- Logout
+- Sessão
+- Controle de permissões
+- Login corporativo
+- MFA
+
+---
+
+## Artigos
+
+Substituir o carregamento via JSON por API.
+
+Operações esperadas:
+
+- GET
+- POST
+- PUT
+- DELETE
+
+---
+
+## Categorias
+
+CRUD completo via API.
+
+---
+
+## Usuários
+
+Integração com autenticação e permissões.
+
+---
+
+## Configurações
+
+Persistência em banco de dados.
+
+Aplicação das configurações na Central Pública.
+
+---
+
+## Dashboard
+
+Substituição dos indicadores simulados por métricas reais.
+
+---
 
 ## Central Pública
 
-- Revisão geral
-- Limpeza do código
-- Otimizações
+Toda alteração realizada no Painel Administrativo deverá ser refletida automaticamente na Central Pública.
 
-## Painel Administrativo
+Exemplos:
 
-Planejado para a próxima fase do projeto.
-
-O painel permitirá:
-
-- Criar artigos
-- Editar artigos
-- Excluir artigos
-- Salvar rascunhos
-- Publicar artigos
-- Gerenciar categorias
-- Dashboard
-- Controle de usuários
-- Integração com API
+- novos artigos;
+- edição de artigos;
+- exclusão;
+- categorias;
+- configurações da Home;
+- SEO.
 
 ---
 
-# 🔌 Integrações futuras
+## Migração de conteúdo
 
-O projeto já foi estruturado para receber integração com:
+Está prevista a migração dos artigos atualmente existentes no Movidesk para a nova Central de Ajuda, utilizando os recursos de exportação e integração disponibilizados pela plataforma.
 
-- API da Central de Ajuda
-- Chat Online (Oráculo)
-- Sistema de Chamados
-- Banco de Dados
-- CMS Administrativo
-- Internacionalização (PT-BR, EN e ES)
+---
+
+# 🔄 Fluxo esperado da aplicação
+
+```text
+Painel Administrativo
+
+↓
+
+API
+
+↓
+
+Banco de Dados
+
+↓
+
+Central Pública
+```
+
+---
+
+# 📊 Status do projeto
+
+| Módulo | Status |
+|----------|--------|
+| Central Pública | ✅ Concluído |
+| Dashboard | ✅ Concluído |
+| Gestão de Artigos | ✅ Concluído |
+| Editor | ✅ Concluído |
+| Categorias | ✅ Concluído |
+| Usuários | ✅ Concluído |
+| Configurações | 🟡 Estrutura pronta |
+| Integração Backend | 🔴 Pendente |
+
+---
+
+# 🚀 Próximos passos
+
+- Implementação da API
+- Integração com banco de dados
+- Sistema de autenticação
+- Controle de permissões
+- Integração entre CMS e Central Pública
+- Migração da base do Movidesk
+- Publicação em ambiente de produção
 
 ---
 
@@ -203,22 +415,12 @@ O projeto já foi estruturado para receber integração com:
 
 Este projeto foi desenvolvido como proposta de modernização da Central de Ajuda Wifire.
 
-A ideia é oferecer uma experiência mais intuitiva para clientes, reduzir o tempo de busca por informações e facilitar a manutenção da base de conhecimento através de um painel administrativo próprio.
+Além da melhoria na experiência dos clientes, o projeto busca oferecer uma plataforma própria para gerenciamento da base de conhecimento, reduzindo dependências externas e facilitando futuras evoluções do sistema.
 
 ---
 
-# 👨‍💻 Desenvolvedor
+# 👨‍💻 Desenvolvimento
 
-**Matheus Oliveira**
+Projeto desenvolvido por **Matheus Oliveira** como proposta interna para evolução da Central de Ajuda da Wifire.
 
-Assistente Comercial - Wifire
-
-Projeto desenvolvido para estudo, apresentação interna e evolução da Central de Ajuda da Wifire.
-
----
-
-## 📌 Status do projeto
-
-🟢 Central Pública praticamente concluída.
-
-🔵 Próxima etapa: desenvolvimento do Painel Administrativo (CMS).
+A implementação da camada de backend (API, banco de dados, autenticação e integrações) ficará sob responsabilidade da equipe de desenvolvimento, utilizando este projeto como base para continuidade da aplicação.
